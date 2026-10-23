@@ -4,11 +4,10 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import javax.swing.Action;
-
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
 
+import org.incontroll.addressables.Item;
 import org.incontroll.exceptions.DuplicateInitException;
 
 public class ConfigLoader {
@@ -47,6 +46,7 @@ public class ConfigLoader {
         loaded = true;
 
         loadObject("/config/Actions.json", ActionParser.class);
+        loadConfigDir("/config/items/", Item.class);
 
         return true;
     }

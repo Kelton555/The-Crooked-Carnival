@@ -1,0 +1,9 @@
+{
+    "id": "example-item",
+    "name": "Example Item",
+    "aliases": ["example", "item"],
+    "dialog": {
+        "examine": "You examine the example item. It's not very interesting.",
+        "use": "Trying to use the example item only ends up making you an example."
+    }
+}

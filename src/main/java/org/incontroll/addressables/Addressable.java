@@ -1,14 +1,45 @@
 package org.incontroll.addressables;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 public abstract class Addressable {
-    private String id;
-    private String name;
-    private Set<String> aliases;
-    private Map<String, String> dialog;
+    protected String id;
+    protected String name;
+    protected Set<String> aliases = new HashSet<>();
+    protected Map<String, String> dialog = new HashMap<>();
+
+    // used by config loader internally; sets up default values
+    protected Addressable() {
+        dialog.put("examine", "There's nothing special about the %s.");
+        dialog.put("use", "You can't seem to figure out how to use the %s.");
+    }
+
+    // Used by config loader internally
+    protected void setAliases(List<String> aliasList) {
+        aliasList.forEach(alias -> {
+            aliases.add(alias.toLowerCase());
+        });
+    }
+
+    // Also used by config loader internally
+    protected void setDialog(Map<String, String> dialogMap) {
+        dialogMap.forEach((key, value) -> {
+            dialog.put(key, value);
+        });
+    }
+
+    /**
+     * Gets the addressable's ID
+     * @return String id
+     */
+    public String getId() {
+        return id;
+    }
 
     /**
      * Gets the addressable's name
