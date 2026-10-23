@@ -10,6 +10,10 @@ import org.incontroll.exceptions.DuplicateInitException;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 
+/**
+ * This class takes the user's input, parses it, and executes it.
+ * ActionParser
+ */
 public class ActionParser {
     // aliases for different verb actions used in parsing user input
     private static Map<String, Set<String>> aliases = new HashMap<>();

@@ -7,6 +7,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * Abstract class denoting objects that can be addressed by the user (i.e. rooms, items, monsters)
+ * Essentially 'nouns'
+ * Addressable
+ */
 public abstract class Addressable {
     protected String id;
     protected String name;
