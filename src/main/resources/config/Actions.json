@@ -1,0 +1,5 @@
+{
+    "fillerWords": ["a", "the"],
+    "walk": ["run", "go"],
+    "examine": ["check", "look"]
+}

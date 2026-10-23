@@ -1,0 +1,53 @@
+package org.incontroll;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+import javax.swing.Action;
+
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.exc.ValueInstantiationException;
+
+import org.incontroll.exceptions.DuplicateInitException;
+
+public class ConfigLoader {
+    private static boolean loaded = false;
+
+    private static ObjectMapper mapper = new ObjectMapper();
+    
+    private static void loadObject(String filePath, Class<?> destClass) {
+        try {
+            mapper.readValue(Main.class.getResourceAsStream(filePath).readAllBytes(), destClass);
+        } catch (IOException e) {
+            System.out.println(String.format("Exception getting file: %s",e.getMessage()));
+        } catch (DuplicateInitException | ValueInstantiationException e) {
+            System.out.println(String.format("Exception reading file: %s",e.getMessage()));
+        }
+    }
+
+    private static void loadConfigDir(String configDir, Class<?> destClass) {
+        try (BufferedReader lineReader = new BufferedReader(new InputStreamReader(Main.class.getResourceAsStream(configDir)))) {
+            lineReader.lines().forEachOrdered(itemFilePath -> loadObject(configDir+itemFilePath, destClass));
+        } catch (IOException e) {
+            System.out.println(String.format("Exception walking dir: %s",e.getMessage()));
+        } catch (DuplicateInitException | ValueInstantiationException e) {
+            System.out.println(String.format("Exception reading file: %s",e.getMessage()));
+        }
+    }
+
+    /**
+     * Loads all configuration files and initializes needed information to run the game
+     * @return True if successful, false if not (probably called twice)
+     */
+    public static boolean loadConfig() {
+        if (loaded) { // no double loading
+            return false;
+        }
+        loaded = true;
+
+        loadObject("/config/Actions.json", ActionParser.class);
+
+        return true;
+    }
+}
