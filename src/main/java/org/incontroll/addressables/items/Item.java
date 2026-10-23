@@ -35,6 +35,14 @@ public class Item extends Addressable {
         this.id = id;
     }
 
+    // used by config loader
+    @SuppressWarnings("unused")
+    private void setActionsOnUse(List<List<Object>> actionList) {
+        actionList.forEach(action -> {
+            actionsOnUse.add(action);
+        });
+    }
+
     // used by config loader to make each item once
     //  and add it to the static map without issues
     @JsonCreator
@@ -70,6 +78,7 @@ public class Item extends Addressable {
     public String use() {
         boolean allSucceeded = true;
 
+        // try to execute all the actions
         for (List<Object> action: actionsOnUse) {
             try {
                 List<Class<?>> paramTypes = new LinkedList<>();
@@ -101,6 +110,8 @@ public class Item extends Addressable {
             }
         }
         
+        // TODO: debug log if allSucceeded is false
+
         return String.format(dialog.get("use"), name);
     }
 }

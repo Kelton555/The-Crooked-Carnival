@@ -1,5 +1,7 @@
 package org.incontroll.addressables.items;
 
+import org.incontroll.GameState;
+
 // Primarily to be used in a static context; a singleton exists purely for reflection
 public class ItemActions {
     private static ItemActions singleton = null;
@@ -25,5 +27,29 @@ public class ItemActions {
      */
     public static Boolean exampleAction(Double param1, Double param2) {
         return param1.equals(param2);
+    }
+    
+    /**
+     * Sets a flag in the game state which can be read by other objects
+     * E.g. for unlocking doors/permanent unlocks, etc.
+     * @param flag The flag to set
+     * @param value The value to set the flag to
+     * @return True on success
+     */
+    public static Boolean setFlag(String flag, Boolean value) {
+        GameState.setFlag(flag, value);
+
+        return true;
+    }
+
+    /**
+     * Sets a flag in the gamestate to true
+     * @param flag Flag to set
+     * @return True on successful setting
+     */
+    public static Boolean setFlag(String flag) {
+        setFlag(flag, true);
+
+        return true;
     }
 }

@@ -1,0 +1,56 @@
+package org.incontroll;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class GameState {
+    // potentially required for reflection; all methods and members should be static
+    private static GameState singleton = null;
+
+    public static GameState getSingleton() {
+        if (singleton == null) {
+            singleton = new GameState();
+        }
+
+        return singleton;
+    }
+
+    // the actual class begins now
+    public static int turn = 0;
+
+    private static Map<String, Boolean> flags = new HashMap<>();
+
+    /**
+     * Returns whether a flag is true or false; unset flags default to false
+     * @param flag What flag to check
+     * @return Whether the flag is set or not
+     */
+    public static Boolean getFlag(String flag) {
+        return flags.getOrDefault(flag, false);
+    }
+
+    /**
+     * Sets a gamestate flag and returns its previous value (false if there wasn't one)
+     * @param flag What flag to set
+     * @param value WHat to set it to
+     * @return Previous flag state, or false if previously unset
+     */
+    public static Boolean setFlag(String flag, Boolean value) {
+        Boolean previous = flags.put(flag, value);
+
+        if (previous == null) {
+            return false;
+        } else {
+            return previous;
+        }
+    }
+
+    /**
+     * Sets the specified gamestate flag to true
+     * @param flag Which flag to set
+     * @return Previous value or false if previously unset
+     */
+    public static Boolean setFlag(String flag) {
+        return setFlag(flag, true);
+    }
+}

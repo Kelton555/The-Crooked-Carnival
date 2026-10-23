@@ -7,7 +7,7 @@ import java.io.InputStreamReader;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
 
-import org.incontroll.addressables.Item;
+import org.incontroll.addressables.items.Item;
 import org.incontroll.exceptions.DuplicateInitException;
 
 public class ConfigLoader {

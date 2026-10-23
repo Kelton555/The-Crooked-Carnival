@@ -5,7 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
-import org.incontroll.addressables.Item;
+import org.incontroll.addressables.items.Item;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -34,5 +34,26 @@ public class ItemTesting {
         // verify that dialog is properly overridden in the example item
         assertEquals(exampleItem.getDialog("examine").orElse("INVALID"), "You examine the example item. It's not very interesting.");
         assertEquals(exampleItem.getDialog("use").orElse("INVALID"), "Trying to use the example item only ends up making you an example.");
+    }
+
+    @Test 
+    public void ItemActions() {
+        Item exampleItem = Item.getItemById("example-item").orElse(null);
+
+        assertNotNull(exampleItem);
+
+        exampleItem.use();
+
+        // should be set implicitly to true
+        assertTrue(GameState.getFlag("example-item-used1"));
+
+        // should be set explicitly to true
+        assertTrue(GameState.getFlag("example-item-used2"));
+
+        // should be set explicitly to false
+        assertFalse(GameState.getFlag("example-item-used-false"));
+
+        // should be implicitly false as it is not set
+        assertFalse(GameState.getFlag("example-item-unused-flag"));
     }
 }
