@@ -1,5 +1,6 @@
 package org.incontroll;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -50,19 +51,105 @@ public class ActionParser {
      * @return A string informing the user of the results
      */
     private static String executeAction(String action, Addressable noun) {
-        // executing an action generally increments the turn count
-        //   turn-free actions can simply decrement before returning
-        GameState.turn++;
+        try {
+            // finds a method named _action_{actionName} in this class with an Addressable parameter
+            // calls it and returns the result as a string
+            Object result = ActionParser.class.getDeclaredMethod("_action_"+action, Addressable.class)
+            .invoke(singleton, noun);
+            return (String) result;
+        } catch (NoSuchMethodException e) {
+            return "{INVALID ACTION, INFORM DEVS}";
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            return "{ERROR RUNNING ACTION, INFORM DEVS}";
+        }
+    }
 
-        // the if-elseif-elseif-elseif-... chain. nothing rivals the value of the if-elseif-elseif-elseif-... chain
-        // anyone with better ideas feel free to implement or scream real loud
+    /**
+     * Parses the user's input, executes actions (updating game state) 
+     *    and returns a string to print to console
+     * @param userInput The user's inputted line, verbatim
+     * @return A string that should be printed to console, created based on the user's action
+     */
+    public static String parseInput(String userInput) {
+        String action = null;
+        Set<Addressable> nouns = new HashSet<>();
 
-        // TODO: some of this could probably go in config
-        // TODO: this really needs to be cleaned up
-        if (action.equals("examine")) {
+        for (String word: userInput.toLowerCase().split(" ")) {
+            // first, check if the word is recognized as an action
+            // if so, add that action to the set being taken
+            if (aliases.containsKey(word)) {
+                String dAction = aliases.get(word);
+                
+                if (action == null) {
+                    action = dAction;
+                } else if (!dAction.equals(action)) {
+                    // multiple different verbs in the same input
+                    return "I'm not sure what you want to do";
+                }
+            } else {
+                // otherwise add any matching accessible objects to our noun set
+                nouns.addAll(GameState.queryAccessableObjects(word));
+            }
+        }
+
+        // Now we can sanity check our results
+        if (action == null) {
+            // who knows what the user wants
+            // they're just like clients and customers
+            return "I'm not sure what you want to do.";
+        }
+
+         if (nouns.size() > 1) {
+            // again it's impossible to tell if there are multiple nouns
+            return "I'm not sure what you're referring to.";
+        }
+
+        // if there's only one noun, we use that
+        // otherwise, we use null
+        Addressable noun = null;
+        for (Addressable n: nouns) {
+            noun = n;
+            break;
+        }
+
+        // If we had noticeable bad data, we've exited out
+        // Now we can run a singular action based on a singular noun
+
+        String returned = executeAction(action, noun);
+        return "\nTurn " + GameState.turn + ":\n" + returned;
+    }
+
+    // Each action has been separated into its own method called through reflection
+    
+    // method for examining things
+    // should work for any addressable
+    @SuppressWarnings("unused")
+    private static String _action_examine(Addressable noun) {
+        // examine with no arguments is interpreted as examining the current room
+        if (noun == null) {
+            noun = GameState.currentRoom;
+        }
+
+        if (noun == null) {
+            return "You can't examine nothing!";
+        } else {
+            GameState.turn++;
             return noun.examine();
-        } else if (action.equals("walk")) {
+        }
+    }
+
+    // method for walking places
+    // will consume a turn when any non-null addressable is passed in
+    // only causes gameplay impact when the noun is a room
+    @SuppressWarnings("unused")
+    private static String _action_walk(Addressable noun) {
+        if (noun == null) {
+            return "Where do you want to go?";
+        } else {
+            GameState.turn++;
+
             if (noun instanceof Room) {
+                // the player gets an entry message and the examine text when they enter a room
                 GameState.currentRoom = (Room) noun;
 
                 StringBuilder sb = new StringBuilder();
@@ -74,117 +161,65 @@ public class ActionParser {
             } else {
                 return String.format("You started approaching the %s but decided against it and just went back to where you were.", noun.getName());
             }
-        } else if (action.equals("help")) {
-            // TODO: add help
-            GameState.turn--;
-            return "Help does not yet exist.";
-        } else if (action.equals("talk")) {
-            // TODO: add talk
-            GameState.turn--;
-            return "You do not yet have a mouth.";
-        } else if (action.equals("pickup")) {
+        }
+    }
+
+    // provies help message for the user
+    // doesn't consume a turn; noun may be null
+    @SuppressWarnings("unused")
+    private static String _action_help(Addressable noun) {
+        return "Help does not yet exist."; // TODO: add help
+    }
+
+    // lets the user talk to certain monsters
+    // if noun is null, the player talks to themselves and eats a turn
+    @SuppressWarnings("unused")
+    private static String _action_talk(Addressable noun) {
+        if (noun == null) {
+            GameState.turn++;
+            return "You talk to yourself.";
+        } else {
+            // TODO: add talking
+            return "You do not yet have a mouth, other than to talk to yourself.";
+        }
+    }
+
+    // lets the user pick up grabbable items in their vicinity
+    // consumes a turn if it's an item, even if it can't be picked up
+    // does not consume a turn if used on a non-item
+    @SuppressWarnings("unused")
+    private static String _action_pickup(Addressable noun) {
+        if (noun == null) {
+            return "What do you want to pick up?";
+        } else {
             if (noun instanceof Item) {
-                if (((Item) noun).isGrabbable()) {
-                    if (GameState.currentRoom != null) {
-                        if (GameState.currentRoom.removeItem((Item) noun)) {
-                            GameState.inventory.add((Item) noun);
-                            return noun.getDialog("pickup").orElse(String.format("You pick up the %s.", noun.getName()));
-                        } else {
-                            return noun.getDialog("pickup-fail").orElse(String.format("You can't manage to pick up the %s.", noun.getName()));
-                        }
-                    }
+                GameState.turn++;
+                if (((Item) noun).isGrabbable() 
+                    && GameState.currentRoom != null 
+                    && GameState.currentRoom.removeItem((Item) noun)) 
+                {
+                        GameState.inventory.add((Item) noun);
+                        return noun.getDialog("pickup").orElse(String.format("You pick up the %s.", noun.getName()));
                 } else {
                     return noun.getDialog("pickup-fail").orElse(String.format("You can't manage to pick up the %s.", noun.getName()));
                 }
             } else {
-                return "You cannot take that with you.";
-            }
-        } else if (action.equals("use")) {
-            if (noun instanceof Item && GameState.inventory.contains((Item) noun)) {
-                return ((Item) noun).use();
+                return String.format("You can't pick the %s up.", noun.getName());
             }
         }
-
-        GameState.turn--;
-        return "{ACTION NOT HANDLED, INFORM DEVS}";
     }
 
-    /**
-     * Parses the user's input, executes actions (updating game state) 
-     *    and returns a string to print to console
-     * @param userInput The user's inputted line, verbatim
-     * @return A string that should be printed to console, created based on the user's action
-     */
-    public static String parseInput(String userInput) {
-        Set<String> actions = new HashSet<>();
-        Set<Addressable> nouns = new HashSet<>();
-
-        for (String word: userInput.toLowerCase().split(" ")) {
-            // first, check if the word is recognized as an action
-            // if so, add that action to the set being taken
-            if (aliases.containsKey(word)) {
-                actions.add(aliases.get(word));
-            } else {
-                // otherwise check if it's in the inventory or the room
-                GameState.matchInventoryItems(word).forEach(item -> {
-                    nouns.add(item);
-                });
-
-                if (GameState.currentRoom != null) {
-                    if (word.equals("room")) {
-                        nouns.add(GameState.currentRoom);
-                    }
-
-                    GameState.currentRoom.query(word).forEach(obj -> {
-                        nouns.add(obj);
-                    });
-                }
-            }
+    // lets the player use an item
+    // currently only works for inventory items, can be modified to allow less restricted
+    // use in the future
+    @SuppressWarnings("unused")
+    private static String _action_use(Addressable noun) {
+        if (noun == null) {
+            return "What do you want to use?";
+        } else if (noun instanceof Item && GameState.inventory.contains((Item) noun)) {
+            return ((Item) noun).use();
+        } else {
+            return String.format("You cannot currently use the %s.", noun.getName());
         }
-
-        // Now we can sanity check our results
-        if (actions.size() != 1) {
-            // who knows what the user wants
-            // they're just like clients and customers
-            return "I'm not sure what you want to do.";
-        }
-
-         if (nouns.size() > 1) {
-            // again it's impossible to tell if there are multiple nouns
-            return "I'm not sure what you're referring to.";
-        }
-
-        // but if there are 0 nouns, we can do some checking and add something if reasonable
-        if (nouns.size() == 0) {
-            if (actions.contains("examine") && GameState.currentRoom != null) {
-                nouns.add(GameState.currentRoom);
-            } else if (actions.contains("help")) {
-                // just add something to get the later lines off our back
-                // fine if it's null
-                // TODO: clean this up
-                nouns.add(GameState.currentRoom); 
-            }
-        }
-
-        // finally, if we still have no noun, we exit
-        if (nouns.size() != 1) {
-            // again it's impossible to tell if there are multiple nouns
-            return "I'm not sure what you're referring to.";
-        }
-
-        // If we had bad data, we've exited out
-        // Now we can run a singular action based on a singular noun
-
-        // TODO: this is ugly because i used sets; could be refactored to not use them
-        for (String action: actions) {
-            for (Addressable noun: nouns) {
-                String returned = executeAction(action, noun);
-
-                return "\nTurn " + GameState.turn + ":\n" + returned;
-            }  
-        }
-
-        // real head scratcher if this ever gets reached
-        return "{ERROR PARSING ACTION, INFORM DEVS}";
     }
 }

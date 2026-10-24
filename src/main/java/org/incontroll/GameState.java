@@ -1,10 +1,13 @@
 package org.incontroll;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
 import org.incontroll.addressables.rooms.Room;
 
@@ -76,6 +79,29 @@ public class GameState {
                 matches.add(item);
             }
         });
+
+        return matches;
+    }
+
+    /**
+     * Returns a set of all the currently accessible Addressables matching toMatch
+     * @param toMatch String to match to accessibles
+     * @return A set of all the addressables that match
+     */
+    public static Set<Addressable> queryAccessableObjects(String toMatch) {
+        Set<Addressable> matches = new HashSet<>();
+
+        // match any items in the inventory
+        matchInventoryItems(toMatch).forEach(item -> {
+            matches.add(item);
+        });
+
+        // match anything in the current room
+        if (currentRoom != null) {
+            currentRoom.query(toMatch).forEach(obj -> {
+                matches.add(obj);
+            });
+        }
 
         return matches;
     }
