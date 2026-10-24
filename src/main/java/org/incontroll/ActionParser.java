@@ -58,6 +58,7 @@ public class ActionParser {
         // anyone with better ideas feel free to implement or scream real loud
 
         // TODO: some of this could probably go in config
+        // TODO: this really needs to be cleaned up
         if (action.equals("examine")) {
             return noun.examine();
         } else if (action.equals("walk")) {
