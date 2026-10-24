@@ -8,6 +8,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
 
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;
 
 public class ConfigLoader {
@@ -47,6 +48,10 @@ public class ConfigLoader {
 
         loadObject("/config/Actions.json", ActionParser.class);
         loadConfigDir("/config/items/", Item.class);
+
+        // note that rooms need to be loaded after items and monsters since they can contain both of those
+        // and may attempt to grab references when created
+        loadConfigDir("/config/rooms/", Room.class);        
 
         return true;
     }

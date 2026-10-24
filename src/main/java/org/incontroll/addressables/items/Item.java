@@ -30,8 +30,12 @@ public class Item extends Addressable {
     // e.g. a sublist may be [ModifyCatchChance, 0.5]
     private List<List<Object>> actionsOnUse = new ArrayList<>();
 
+    // whether the item can be picked up into inventory
+    private boolean grabbable = true;
+
     // will only be used by makeItem()
     private Item(String id) {
+        dialog.put("use", "You can't seem to figure out how to use the %s.");
         this.id = id;
     }
 
@@ -113,5 +117,13 @@ public class Item extends Addressable {
         // TODO: debug log if allSucceeded is false
 
         return String.format(dialog.get("use"), name);
+    }
+
+    /**
+     * Returns whether the object can be picked up into inventory or not
+     * @return True if it can, false if it cannot
+     */
+    public boolean isGrabbable() {
+        return grabbable;
     }
 }

@@ -1,5 +1,8 @@
 {
-    "fillerWords": ["a", "the"],
     "walk": ["run", "go"],
-    "examine": ["check", "look"]
+    "examine": ["check", "look", "x"],
+    "talk": ["ask"],
+    "help": ["h"],
+    "pickup": ["pick", "grab", "take"],
+    "use": []
 }

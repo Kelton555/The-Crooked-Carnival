@@ -21,7 +21,6 @@ public abstract class Addressable {
     // used by config loader internally; sets up default values
     protected Addressable() {
         dialog.put("examine", "There's nothing special about the %s.");
-        dialog.put("use", "You can't seem to figure out how to use the %s.");
     }
 
     // Used by config loader internally
@@ -74,5 +73,13 @@ public abstract class Addressable {
         } else {
             return Optional.empty();
         }
+    }
+
+    /**
+     * Returns a string telling the user what they gather from examining this object
+     * @return A string that can be printed to the user
+     */
+    public String examine() {
+        return String.format(dialog.get("examine"), name);
     }
 }

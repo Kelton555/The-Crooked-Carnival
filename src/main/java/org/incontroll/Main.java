@@ -2,6 +2,8 @@ package org.incontroll;
 
 import java.util.Scanner;
 
+import org.incontroll.addressables.rooms.Room;
+
 /**
  * Main class to launch the game
  */
@@ -12,8 +14,12 @@ public class Main
         // load all the config before starting the game
         ConfigLoader.loadConfig();
 
+        // set the starting room
+        GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
+
         System.out.println("Welcome to The Crooked Carnival");
-        System.out.println("Enter \"Quit game\" at any time to exit the game");
+        System.out.println("Enter \"Quit game\" at any time to exit the game\n\nTurn 0:");
+        System.out.println(GameState.currentRoom.examine());
 
         String userInput = "";
 

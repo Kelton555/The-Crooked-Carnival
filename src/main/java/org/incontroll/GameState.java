@@ -1,7 +1,12 @@
 package org.incontroll;
 
 import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
+
+import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.rooms.Room;
 
 public class GameState {
     // potentially required for reflection; all methods and members should be static
@@ -17,6 +22,10 @@ public class GameState {
 
     // the actual class begins now
     public static int turn = 0;
+    public static double catchChance = 0.00;
+
+    public static Room currentRoom = null;
+    public static List<Item> inventory = new LinkedList<>();
 
     private static Map<String, Boolean> flags = new HashMap<>();
 
@@ -52,5 +61,22 @@ public class GameState {
      */
     public static Boolean setFlag(String flag) {
         return setFlag(flag, true);
+    }
+    
+    /**
+     * Returns a list of items in the player's inventory that match a given string
+     * @param toMatch The matching string to test
+     * @return A list of all items that match
+     */
+    public static List<Item> matchInventoryItems(String toMatch) {
+        List<Item> matches = new LinkedList<>();
+
+        inventory.forEach(item -> {
+            if (item.matches(toMatch)) {
+                matches.add(item);
+            }
+        });
+
+        return matches;
     }
 }
