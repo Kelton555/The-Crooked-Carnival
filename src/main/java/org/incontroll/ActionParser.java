@@ -146,19 +146,10 @@ public class ActionParser {
         if (noun == null) {
             return "Where do you want to go?";
         } else {
-            GameState.turn++;
-
             if (noun instanceof Room) {
-                // the player gets an entry message and the examine text when they enter a room
-                GameState.currentRoom = (Room) noun;
-
-                StringBuilder sb = new StringBuilder();
-                sb.append(String.format(noun.getDialog("enter").orElse("You enter the %s."), noun.getName().toLowerCase()));
-                sb.append("\n\n");
-                sb.append(noun.examine());
-
-                return sb.toString();
+                return ((Room) noun).enter();
             } else {
+                GameState.turn++;
                 return String.format("You started approaching the %s but decided against it and just went back to where you were.", noun.getName());
             }
         }

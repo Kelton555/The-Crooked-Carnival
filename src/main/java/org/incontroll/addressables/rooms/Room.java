@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
 import org.incontroll.exceptions.DuplicateInitException;
@@ -98,6 +99,17 @@ public class Room extends Addressable {
 
         // hand back the result
         return matches;
+    }
+
+    /**
+     * Enters this room, setting it to the current room
+     * Can be overridden for more complicated rooms
+     * @return A string describing the entry
+     */
+    public String enter() {
+        GameState.currentRoom = this;
+
+        return String.format(this.getDialog("enter").orElse("You enter the %s."), this.getName().toLowerCase());
     }
 
     @Override 
