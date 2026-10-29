@@ -1,0 +1,153 @@
+package org.incontroll.addressables.rooms;
+
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import org.incontroll.GameState;
+import org.incontroll.addressables.Addressable;
+import org.incontroll.addressables.items.Item;
+import org.incontroll.exceptions.DuplicateInitException;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import tools.jackson.databind.annotation.JsonDeserialize;
+
+public class Room extends Addressable {
+    private static Map<String, Room> rooms = new HashMap<>();
+
+    private List<Item> items = new LinkedList<>();
+
+    // special internal class is used to store relevant information
+    // description is text to be printed to tell the user 
+    @JsonDeserialize 
+    private List<Neighbor> neighbors = new LinkedList<>();
+    protected static class Neighbor extends Addressable {
+        public String description = "{UNSET, PLEASE TELL DEVS}";
+    }
+
+    // only used in makeRoom()
+    private Room(String id) {
+        this.id = id;
+    }
+
+    // used by config loader
+    @SuppressWarnings("unused")
+    private void setItems(List<String> itemIds) {
+        itemIds.forEach(id -> {
+            Item.getItemById(id).ifPresent(item -> {
+                items.add(item);
+            });
+        });
+    }
+
+    // used by config loader to make each room once
+    //  and add it to the static map without issues
+    @JsonCreator
+    private static Room makeRoom(@JsonProperty("id") String id) {
+        id = id.toLowerCase();
+
+        if (rooms.containsKey(id)) {
+            throw new DuplicateInitException(String.format("Room id '%s' already registered!", id));
+        }
+
+        Room createdRoom = new Room(id);
+        rooms.put(id, createdRoom);
+        return createdRoom;
+    }
+
+    /**
+     * Gets a statically constructed room by its id
+     * @param id The id of the desired room
+     * @return An optional containing the room, or an empty optional if the id doesn't yield a result
+     */
+    public static Optional<Room> getRoomById(String id) {
+        if (rooms.containsKey(id)) {
+            return Optional.of(rooms.get(id));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Queries the contents of this room and returns Addressable objects
+     *   matching the provided term
+     * @param matchTerm the term to match (the 'noun')
+     * @return A list of Addressables that match the provided term
+     */
+    public List<Addressable> query(String matchTerm) {
+        List<Addressable> matches = new LinkedList<>();
+
+        // check our neighboring rooms
+        for (Neighbor n: neighbors) {
+            if (n.matches(matchTerm)) {
+                Room.getRoomById(n.getId()).ifPresent(neighborRoom -> {
+                    matches.add(neighborRoom);
+                });;
+            }
+        }
+
+        // check the contained items
+        for (Item it: items) {
+            if (it.matches(matchTerm)) {
+                matches.add(it);
+            }
+        }
+
+        // hand back the result
+        return matches;
+    }
+
+    /**
+     * Enters this room, setting it to the current room
+     * Can be overridden for more complicated rooms
+     * @return A string describing the entry
+     */
+    public String enter() {
+        GameState.currentRoom = this;
+
+        return String.format(this.getDialog("enter").orElse("You enter the %s."), this.getName().toLowerCase());
+    }
+
+    @Override 
+    public String examine() {
+        StringBuilder sb = new StringBuilder();
+
+        getDialog("examine").ifPresent(text -> {
+            sb.append(text);
+            sb.append(" ");
+        });
+
+        neighbors.forEach(neighbor -> {
+            sb.append(neighbor.description);
+            sb.append(" ");
+        });
+
+        // TODO: this really needs some attention
+        // extra comma, potential improper sentence structure, etc.
+        if (items.size() > 0) {
+            sb.append("Scattered around the room you see: ");
+
+            items.forEach(item -> {
+                sb.append(item.getName());
+                sb.append(", ");
+            });
+
+            sb.append(".");
+        }
+
+        return sb.toString();
+    }
+
+    /**
+     * Removes the provided item from this room if in it
+     * @param toRemove Item to remove
+     * @return True if removed, false if wasn't present
+     */
+    public boolean removeItem(Item toRemove) {
+        return items.remove(toRemove);
+    }
+}

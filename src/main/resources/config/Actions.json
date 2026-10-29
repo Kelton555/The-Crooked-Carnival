@@ -1,0 +1,8 @@
+{
+    "walk": ["run", "go"],
+    "examine": ["check", "look", "x"],
+    "talk": ["ask"],
+    "help": ["h"],
+    "pickup": ["pick", "grab", "take"],
+    "use": []
+}

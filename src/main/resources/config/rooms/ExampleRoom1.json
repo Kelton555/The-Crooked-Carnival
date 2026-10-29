@@ -1,0 +1,14 @@
+{
+    "name": "Example Room 1",
+    "id": "example-room-1",
+    "dialog": {
+        "examine": "There's not much special about this room; it's 1 of many."
+    },
+    "neighbors": [
+        {
+            "id": "example-room-2",
+            "description": "There's an opening to the north that you might be able to squeeze through.",
+            "aliases": ["north", "up", "n", "opening", "northern"] 
+        }
+    ]
+}
