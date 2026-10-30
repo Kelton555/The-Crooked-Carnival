@@ -4,11 +4,13 @@
     "aliases": ["example", "item", "1"],
     "dialog": {
         "examine": "You examine the example item. It's not very interesting.",
-        "use": "Trying to use the example item only ends up making you an example."
+        "use-succeed": "Trying to use the example item only ends up making you an example."
     },
-    "actionsOnUse": [
-        ["setFlag", "example-item-used1"],
-        ["setFlag", "example-item-used2", true],
-        ["setFlag", "example-item-used-false", false]
-    ]
+    "actions": {
+        "use": [
+            ["setFlag", "example-item-used-1"],
+            ["setFlag", "example-item-used-2", true],
+            ["setFlag", "example-item-used-false", false]
+        ]
+    }
 }

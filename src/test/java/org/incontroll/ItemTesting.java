@@ -16,7 +16,7 @@ public class ItemTesting {
     }
 
     @Test
-    public void exampleItemTests() {
+    public void exampleItemConfigTests() {
         Item exampleItem = Item.getItemById("example-item").orElse(null);
 
         // the example item should exist
@@ -33,7 +33,7 @@ public class ItemTesting {
 
         // verify that dialog is properly overridden in the example item
         assertEquals(exampleItem.getDialog("examine").orElse("INVALID"), "You examine the example item. It's not very interesting.");
-        assertEquals(exampleItem.getDialog("use").orElse("INVALID"), "Trying to use the example item only ends up making you an example.");
+        assertEquals(exampleItem.getDialog("use-succeed").orElse("INVALID"), "Trying to use the example item only ends up making you an example.");
     }
 
     @Test 
@@ -45,15 +45,15 @@ public class ItemTesting {
         exampleItem.use();
 
         // should be set implicitly to true
-        assertTrue(GameState.getFlag("example-item-used1"));
+        assertTrue(GameState.getFlagBool("example-item-used-1"));
 
         // should be set explicitly to true
-        assertTrue(GameState.getFlag("example-item-used2"));
+        assertTrue(GameState.getFlagBool("example-item-used-2"));
 
         // should be set explicitly to false
-        assertFalse(GameState.getFlag("example-item-used-false"));
+        assertFalse(GameState.getFlagBool("example-item-used-false"));
 
         // should be implicitly false as it is not set
-        assertFalse(GameState.getFlag("example-item-unused-flag"));
+        assertFalse(GameState.getFlagBool("example-item-unused-flag"));
     }
 }
