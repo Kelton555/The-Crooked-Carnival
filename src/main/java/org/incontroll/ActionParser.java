@@ -9,6 +9,7 @@ import java.util.Set;
 
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;
 
@@ -167,11 +168,22 @@ public class ActionParser {
     @SuppressWarnings("unused")
     private static String _action_talk(Addressable noun) {
         if (noun == null) {
-            GameState.turn++;
-            return "You talk to yourself.";
+            return "What do you want to speak to?";
         } else {
-            // TODO: add talking
-            return "You do not yet have a mouth, other than to talk to yourself.";
+            GameState.turn++;
+
+            if (noun instanceof Monster) {
+                StringBuilder sb = new StringBuilder();
+
+                sb.append(String.format("You speak to the %s:\n", noun.getName()));
+                sb.append(((Monster) noun).talk());
+
+                return sb.toString();
+            } else if (noun instanceof Item) {
+                return String.format("You talk to the %s. It doesn't seem to hear you.", noun.getName());
+            } else {
+                return "You talk to yourself.";
+            }
         }
     }
 

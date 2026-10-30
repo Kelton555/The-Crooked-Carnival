@@ -1,0 +1,63 @@
+package org.incontroll.addressables.monsters;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+import org.incontroll.addressables.Addressable;
+import org.incontroll.exceptions.DuplicateInitException;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public class Monster extends Addressable {
+    private static Map<String, Monster> monsters = new HashMap<>();
+
+    
+
+    // only to be called by makeMonster, used by config loader
+    private Monster(String id) {
+        this.id = id;
+    }
+    
+    // used by config loader to make each monster once
+    //  and add it to the static map without issues
+    @JsonCreator
+    private static Monster makeMonster(@JsonProperty("id") String id) {
+        id = id.toLowerCase();
+
+        if (monsters.containsKey(id)) {
+            throw new DuplicateInitException(String.format("Monster id '%s' already registered!", id));
+        }
+
+        Monster createdMonster = new Monster(id);
+        monsters.put(id, createdMonster);
+        return createdMonster;
+    }
+
+    /**
+     * Gets a statically constructed monster by its id
+     * @param id The id of the desired monster
+     * @return An optional containing the monster, or an empty optional if the id doesn't yield a result
+     */
+    public static Optional<Monster> getMonsterById(String id) {
+        if (monsters.containsKey(id)) {
+            return Optional.of(monsters.get(id));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    /**
+     * Initiate conversation with the monster
+     *   Provides a string response from the monster, e.g. 
+     *     > "HEHEHEHE.... i am a GOBLIN!!!"
+     *   Quotes should generally be included; output will be printed to a new line and quotes
+     *     disambiguate that the monster is talking to the player
+     * @return
+     */
+    public String talk() {
+        return this.getDialog("talk")
+        .orElse(String.format("\"My name is %s and I am not programmed. Please tell the developers about me.\"", this.getName()));
+    }
+}

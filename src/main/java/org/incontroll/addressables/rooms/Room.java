@@ -9,6 +9,7 @@ import java.util.Optional;
 import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.exceptions.DuplicateInitException;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -20,6 +21,7 @@ public class Room extends Addressable {
     private static Map<String, Room> rooms = new HashMap<>();
 
     private List<Item> items = new LinkedList<>();
+    private List<Monster> monsters = new LinkedList<>();
 
     // special internal class is used to store relevant information
     // description is text to be printed to tell the user 
@@ -40,6 +42,16 @@ public class Room extends Addressable {
         itemIds.forEach(id -> {
             Item.getItemById(id).ifPresent(item -> {
                 items.add(item);
+            });
+        });
+    }
+
+    // also used by config loader
+    @SuppressWarnings("unused")
+    private void setMonsters(List<String> monsterIds) {
+        monsterIds.forEach(id -> {
+            Monster.getMonsterById(id).ifPresent(monster -> {
+                monsters.add(monster);
             });
         });
     }
@@ -97,16 +109,25 @@ public class Room extends Addressable {
             }
         }
 
+        // check our monsters
+        for (Monster m: monsters) {
+            if (m.matches(matchTerm)) {
+                matches.add(m);
+            }
+        }
+
         // hand back the result
         return matches;
     }
 
     /**
      * Enters this room, setting it to the current room
-     * Can be overridden for more complicated rooms
-     * @return A string describing the entry
+     * Can be overridden for more complicated 
+     * NOTE: This method handles increasing the game turn, allowing more flexibility with overrides
+     * @return A string printed to the player upon entering
      */
     public String enter() {
+        GameState.turn++;
         GameState.currentRoom = this;
 
         return String.format(this.getDialog("enter").orElse("You enter the %s."), this.getName().toLowerCase());
@@ -123,6 +144,11 @@ public class Room extends Addressable {
 
         neighbors.forEach(neighbor -> {
             sb.append(neighbor.description);
+            sb.append(" ");
+        });
+
+        monsters.forEach(monster -> {
+            sb.append(monster.getDialog("in-room").orElse(String.format("%s is in the room with you.", monster.getName())));
             sb.append(" ");
         });
 

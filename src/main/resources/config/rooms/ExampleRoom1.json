@@ -10,5 +10,8 @@
             "description": "There's an opening to the north that you might be able to squeeze through.",
             "aliases": ["north", "up", "n", "opening", "northern"] 
         }
+    ],
+    "items": [
+        "example-item-2"
     ]
 }

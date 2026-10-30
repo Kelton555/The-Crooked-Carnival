@@ -13,5 +13,8 @@
     ],
     "items": [
         "example-item"
+    ],
+    "monsters": [
+        "example-monster"
     ]
 }
