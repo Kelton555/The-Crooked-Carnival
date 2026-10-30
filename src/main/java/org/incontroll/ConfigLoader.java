@@ -8,6 +8,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
 
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;
 
@@ -23,6 +24,8 @@ public class ConfigLoader {
             System.out.println(String.format("Exception getting file: %s",e.getMessage()));
         } catch (DuplicateInitException | ValueInstantiationException e) {
             System.out.println(String.format("Exception reading file: %s",e.getMessage()));
+        } catch (NullPointerException e) {
+            System.out.printf("Null exception reading file: %s%n", filePath);
         }
     }
 
@@ -48,6 +51,7 @@ public class ConfigLoader {
 
         loadObject("/config/Actions.json", ActionParser.class);
         loadConfigDir("/config/items/", Item.class);
+        loadConfigDir("/config/monsters/", Monster.class);
 
         // note that rooms need to be loaded after items and monsters since they can contain both of those
         // and may attempt to grab references when created
