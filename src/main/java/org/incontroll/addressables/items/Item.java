@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.exceptions.DuplicateInitException;
 
@@ -28,7 +29,8 @@ public class Item extends Addressable {
 
     // will only be used by makeItem()
     private Item(String id) {
-        dialog.put("use", "You can't seem to figure out how to use the %s.");
+        dialog.put("use-succeed", "You can't seem to figure out how to use the %s.");
+        dialog.put("use-fail", "You can't seem to figure out how to use the %s.");
         this.id = id;
     }
 
@@ -61,13 +63,16 @@ public class Item extends Addressable {
     }
 
     /**
-     * Uses the item, potentially updating game state
+     * Uses the item if flag requirements are met, potentially updating game state
      * @return A string directed to the player about the item usage
      */
     public String use() {
-        executeActions("use");
-
-        return String.format(dialog.get("use"), name);
+        if (verifyFlags("use")) {
+            executeActions("use");
+            return String.format(dialog.get("use-succeed"), name);
+        } else {
+            return String.format(dialog.get("use-fail"), name);
+        }
     }
 
     /**

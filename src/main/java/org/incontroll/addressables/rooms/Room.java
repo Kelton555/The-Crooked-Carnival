@@ -33,6 +33,8 @@ public class Room extends Addressable {
 
     // only used in makeRoom()
     private Room(String id) {
+        dialog.put("enter", "You enter the %s.");
+        dialog.put("enter-fail", "You fail to enter the %s.");
         this.id = id;
     }
 
@@ -127,12 +129,16 @@ public class Room extends Addressable {
      * @return A string printed to the player upon entering
      */
     public String enter() {
-        executeActions("enterRoom");
+        if (verifyFlags("enterRoom")) {
+            executeActions("enterRoom");
 
-        GameState.turn++;
-        GameState.currentRoom = this;
+            GameState.turn++;
+            GameState.currentRoom = this;
 
-        return String.format(this.getDialog("enter").orElse("You enter the %s."), this.getName().toLowerCase());
+            return this.getDialog("enter").orElse("");
+        } else {
+            return this.getDialog("enter-fail").orElse("");
+        }
     }
 
     @Override 

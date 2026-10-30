@@ -83,6 +83,35 @@ public class GameState {
     public static Boolean setFlag(String flag) {
         return isTruthlike(setFlag(flag, true)); // otherwise true
     }
+
+    /**
+     * Verifies that a list of flags all hold truth-like values, returning true if they do
+     *   Truthfulness values can be negated by prefixing the flag with "!"
+     * @param flags A list of string flags to check
+     * @return True if all flags hold truth-like values, false if not
+     */
+    public static Boolean checkBoolFlags(List<String> flags) {
+        if (flags == null) {
+            return true;
+        }
+
+        for (String flag: flags) {
+            boolean negate = flag.startsWith("!");
+            
+            // remove !
+            if (negate) {
+                flag = flag.substring(1);
+            }
+
+            boolean flagValue = getFlagBool(flag);
+
+            if ((getFlagBool(flag) && negate) || (!getFlagBool(flag) && !negate)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
     
     /**
      * Returns a list of items in the player's inventory that match a given string

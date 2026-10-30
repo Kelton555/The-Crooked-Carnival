@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import org.incontroll.GameState;
+
 import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
@@ -27,6 +29,12 @@ public abstract class Addressable {
     //   e.g. for an item {use: [[setFlag, used], [modifyCatchChance, -1]]}
     @JsonDeserialize 
     private Map<String, List<List<Object>>> actions = new HashMap<>();
+
+    // a map from an action type to a list of strings referring to flags
+    // these flags must hold truthful values (or be negated by ! prefix and hold untruthful values)
+    // for an action to be allowed (under default implementation)
+    @JsonDeserialize
+    private Map<String, List<String>> requiredFlags = new HashMap<>();
 
     // used by config loader internally; sets up default values
     protected Addressable() {
@@ -175,6 +183,16 @@ public abstract class Addressable {
     }
 
     /**
+     * Verifies that the flags required for a specific action to proceed are met
+     *  Returns true if the action is good to proceed, false if a flag prevents it
+     * @param action Action to check (e.g. "use")
+     * @return True if the action can proceed, false if flags should prevent it
+     */
+    protected boolean verifyFlags(String action) {
+        return GameState.checkBoolFlags(requiredFlags.get(action));
+    }
+
+    /**
      * Gets the addressable's ID
      * @return String id
      */
@@ -206,7 +224,7 @@ public abstract class Addressable {
      */
     public Optional<String> getDialog(String id) {
         if (dialog.containsKey(id)) {
-            return Optional.of(dialog.get(id));
+            return Optional.of(String.format(dialog.get(id), name));
         } else {
             return Optional.empty();
         }
