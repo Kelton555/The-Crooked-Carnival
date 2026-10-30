@@ -45,15 +45,15 @@ public class ItemTesting {
         exampleItem.use();
 
         // should be set implicitly to true
-        assertTrue(GameState.getFlag("example-item-used1"));
+        assertTrue(GameState.getFlagBool("example-item-used1"));
 
         // should be set explicitly to true
-        assertTrue(GameState.getFlag("example-item-used2"));
+        assertTrue(GameState.getFlagBool("example-item-used2"));
 
         // should be set explicitly to false
-        assertFalse(GameState.getFlag("example-item-used-false"));
+        assertFalse(GameState.getFlagBool("example-item-used-false"));
 
         // should be implicitly false as it is not set
-        assertFalse(GameState.getFlag("example-item-unused-flag"));
+        assertFalse(GameState.getFlagBool("example-item-unused-flag"));
     }
 }

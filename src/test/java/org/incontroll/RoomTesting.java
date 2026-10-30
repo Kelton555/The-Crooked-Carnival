@@ -2,6 +2,7 @@ package org.incontroll;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertTrue;
 
 import org.incontroll.addressables.rooms.Room;
 import org.junit.Before;
@@ -25,7 +26,8 @@ public class RoomTesting {
 
         // we should have moved
         assertNotSame(example1, GameState.currentRoom);
-    }
 
-    
+        // also, the entry actions should run for example room 2
+        assertTrue(GameState.getFlagBool("example-room-2-entered"));
+    }
 }

@@ -30,40 +30,58 @@ public class GameState {
     public static Room currentRoom = null;
     public static List<Item> inventory = new LinkedList<>();
 
-    private static Map<String, Boolean> flags = new HashMap<>();
+    private static Map<String, Object> flags = new HashMap<>();
 
     /**
-     * Returns whether a flag is true or false; unset flags default to false
+     * Returns the value (object) associated with a flag
      * @param flag What flag to check
-     * @return Whether the flag is set or not
+     * @return What the flag is set to, null if it's unset
      */
-    public static Boolean getFlag(String flag) {
-        return flags.getOrDefault(flag, false);
+    public static Object getFlag(String flag) {
+        return flags.getOrDefault(flag, null);
     }
 
     /**
-     * Sets a gamestate flag and returns its previous value (false if there wasn't one)
+     * Sets a gamestate flag and returns its previous value (null if there wasn't one)
      * @param flag What flag to set
      * @param value WHat to set it to
-     * @return Previous flag state, or false if previously unset
+     * @return Previous flag state, or null if it was unset
      */
-    public static Boolean setFlag(String flag, Boolean value) {
-        Boolean previous = flags.put(flag, value);
+    public static Object setFlag(String flag, Object value) {
+        return flags.put(flag, value);
+    }
 
-        if (previous == null) {
+    /**
+     * Coerces an object into true/false based on presence and/or boolean value
+     * @param obj
+     * @return
+     */
+    private static Boolean isTruthlike(Object obj) {
+        if (obj == null) { // if null, not truthlike
             return false;
-        } else {
-            return previous;
+        } else if ((obj instanceof Boolean) && !((Boolean) obj)) { // if false, false
+            return false;
         }
+
+        return true; // otherwise true
+    }
+
+    /**
+     * Returns whether a flag is truth-like (exists, not false, not null)
+     * @param flag The flag to check
+     * @return Whether the associated value is truth-like
+     */
+    public static Boolean getFlagBool(String flag) {
+        return isTruthlike(getFlag(flag));
     }
 
     /**
      * Sets the specified gamestate flag to true
      * @param flag Which flag to set
-     * @return Previous value or false if previously unset
+     * @return If flag was previously set to a non-false/null value, returns true. Otherwise returns false
      */
     public static Boolean setFlag(String flag) {
-        return setFlag(flag, true);
+        return isTruthlike(setFlag(flag, true)); // otherwise true
     }
     
     /**

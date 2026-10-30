@@ -127,6 +127,8 @@ public class Room extends Addressable {
      * @return A string printed to the player upon entering
      */
     public String enter() {
+        executeActions("enterRoom");
+
         GameState.turn++;
         GameState.currentRoom = this;
 
@@ -135,6 +137,8 @@ public class Room extends Addressable {
 
     @Override 
     public String examine() {
+        executeActions("examine");
+
         StringBuilder sb = new StringBuilder();
 
         getDialog("examine").ifPresent(text -> {

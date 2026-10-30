@@ -1,19 +1,19 @@
-package org.incontroll.addressables.items;
+package org.incontroll.addressables;
 
 import org.incontroll.GameState;
 
 // Primarily to be used in a static context; a singleton exists purely for reflection
-public class ItemActions {
-    private static ItemActions singleton = null;
+public class AddressableActions {
+    private static AddressableActions singleton = null;
 
     /**
-     * Returns the singleton ItemActions. Since this class only has static methods,
+     * Returns the singleton AddressableActions. Since this class only has static methods,
      *   this is only useful for working with reflection
      * @return
      */
-    public static ItemActions getSingleton() {
+    public static AddressableActions getSingleton() {
         if (singleton == null) {
-            singleton = new ItemActions();
+            singleton = new AddressableActions();
         } 
 
         return singleton;
@@ -36,7 +36,7 @@ public class ItemActions {
      * @param value The value to set the flag to
      * @return True on success
      */
-    public static Boolean setFlag(String flag, Boolean value) {
+    public static Boolean setFlag(String flag, Object value) {
         GameState.setFlag(flag, value);
 
         return true;

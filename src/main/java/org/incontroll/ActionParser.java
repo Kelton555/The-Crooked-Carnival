@@ -219,10 +219,12 @@ public class ActionParser {
     private static String _action_use(Addressable noun) {
         if (noun == null) {
             return "What do you want to use?";
-        } else if (noun instanceof Item && GameState.inventory.contains((Item) noun)) {
-            return ((Item) noun).use();
-        } else {
-            return String.format("You cannot currently use the %s.", noun.getName());
-        }
+        } else if (noun instanceof Item) {
+            if (GameState.inventory.contains(noun) || ((Item) noun).isUsableOnGround()) {
+                return ((Item) noun).use();
+            }
+        } 
+
+        return String.format("You cannot use the %s.", noun.getName());
     }
 }

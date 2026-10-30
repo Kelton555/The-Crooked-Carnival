@@ -16,5 +16,10 @@
     ],
     "monsters": [
         "example-monster"
-    ]
+    ],
+    "actions": {
+        "enterRoom": [
+            ["setFlag", "example-room-2-entered"]
+        ]
+    }
 }

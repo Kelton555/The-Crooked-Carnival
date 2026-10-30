@@ -6,5 +6,6 @@
         "examine": "You examine the example item 2. It's not very interesting.",
         "use": "Trying to use the example item 2 only ends up making you an example."
     },
-    "grabbable": false
+    "grabbable": false,
+    "usableOnGround": true
 }
