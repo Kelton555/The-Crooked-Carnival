@@ -29,5 +29,11 @@ public class RoomTesting {
 
         // also, the entry actions should run for example room 2
         assertTrue(GameState.getFlagBool("example-room-2-entered"));
+
+        // now examine the room
+        GameState.currentRoom.examine();
+
+        // and assert that the flag got set
+        assertTrue(GameState.getFlagBool("example-room-2-examined"));
     }
 }

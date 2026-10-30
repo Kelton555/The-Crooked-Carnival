@@ -20,6 +20,9 @@
     "actions": {
         "enterRoom": [
             ["setFlag", "example-room-2-entered"]
+        ],
+        "examine": [
+            ["setFlag", "example-room-2-examined"]
         ]
     }
 }
