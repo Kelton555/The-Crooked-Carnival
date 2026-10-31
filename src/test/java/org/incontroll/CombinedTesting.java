@@ -92,4 +92,53 @@ public class CombinedTesting {
         assertTrue(GameState.getFlag("pre-ominous-pulls").equals(2));
         assertTrue(GameState.getFlag("extra-ominous-pulls").equals(2));
     }
+
+    @Test 
+    public void neighborFlagsToEnter() {
+        GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
+
+        assertNotNull(GameState.currentRoom);
+        
+        // we enter room 2
+        assertTrue(ActionParser.parseInput("go n").contains("You enter the"));
+        
+        // check that the way back is closed
+        assertTrue(ActionParser.parseInput("x").contains("You have a feeling that an opening may appear"));
+
+        // try to go back; it fails
+        assertTrue(ActionParser.parseInput("go s").contains("There's no way you can get through"));
+
+        // grab the item and use it
+        ActionParser.parseInput("pickup item");
+        ActionParser.parseInput("use item");
+
+        // going back now works
+        assertTrue(ActionParser.parseInput("go s").contains("You enter the"));
+
+    }
+
+    @Test 
+    public void enteringTheVault() {
+        GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
+
+        assertNotNull(GameState.currentRoom);
+
+        // enter room 2
+        ActionParser.parseInput("go n");
+
+        // make sure that we can't enter the vault
+        assertTrue(ActionParser.parseInput("x").contains("There's a locked door to the north"));
+        assertTrue(ActionParser.parseInput("go n").contains("it doesn't budge"));
+
+        // take actions to unlock vault
+        ActionParser.parseInput("take item");
+        ActionParser.parseInput("use item");
+        ActionParser.parseInput("go s");
+        ActionParser.parseInput("use switch");
+        ActionParser.parseInput("go n");
+        
+        // now make sure vault is open and we can enter
+        assertTrue(ActionParser.parseInput("x").contains("There's an unlocked door to the north"));
+        assertTrue(ActionParser.parseInput("go n").contains("you notice vast displays of wealth adorning every"));    
+    }
 }

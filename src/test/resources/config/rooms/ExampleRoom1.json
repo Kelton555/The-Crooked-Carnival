@@ -7,7 +7,9 @@
     "neighbors": [
         {
             "id": "example-room-2",
-            "description": "There's an opening to the north that you might be able to squeeze through.",
+            "dialog": {
+                "accessible-text": "There's an opening to the north that you might be able to squeeze through. "
+            },
             "aliases": ["north", "up", "n", "opening", "northern"] 
         }
     ],
