@@ -27,8 +27,42 @@ public class Room extends Addressable {
     // description is text to be printed to tell the user 
     @JsonDeserialize 
     private List<Neighbor> neighbors = new LinkedList<>();
-    protected static class Neighbor extends Addressable {
-        public String description = "{UNSET, PLEASE TELL DEVS}";
+    public static class Neighbor extends Addressable {
+        public Neighbor() {
+
+        }
+
+        public boolean hideIfInaccessible = false;
+
+        public boolean canEnter() {
+            return verifyFlags("enterRoom");
+        }
+
+        public String getExamineText() {
+            if (getDialog("inaccessible-text").isEmpty()) {
+                return getDialog("accessible-text").orElse("");
+            }
+
+            if (canEnter()) {
+                return getDialog("accessible-text").orElse("");
+            } else {
+                return getDialog("inaccessible-text").orElse("");
+            }
+        }
+
+        public String enter() {
+            executeActions("preEnterRoom");
+
+            String rString = this.getDialog("enter-fail").orElse("");
+            if (canEnter()) {                
+                Room ref = Room.getRoomById(id).orElse(null);
+                executeActions("enterRoom");
+                rString = ref.enter();
+            }
+
+            executeActions("postEnterRoom");
+            return rString;
+        }
     }
 
     // only for use in unit testing
@@ -103,9 +137,11 @@ public class Room extends Addressable {
         // check our neighboring rooms
         for (Neighbor n: neighbors) {
             if (n.matches(matchTerm)) {
-                Room.getRoomById(n.getId()).ifPresent(neighborRoom -> {
-                    matches.add(neighborRoom);
-                });;
+                // the player can only mention a neighbor if it's 'visible when inaccessible'
+                // or is enterable
+                if (!n.hideIfInaccessible || n.canEnter()) {
+                    matches.add(n);
+                }
             }
         }
 
@@ -163,8 +199,7 @@ public class Room extends Addressable {
         });
 
         neighbors.forEach(neighbor -> {
-            sb.append(neighbor.description);
-            sb.append(" ");
+            sb.append(neighbor.getExamineText());
         });
 
         monsters.forEach(monster -> {
