@@ -24,6 +24,29 @@ public class ActionParser {
     //   keys are various words that map to the internal action name (which maps to itself)
     private static Map<String, String> aliases = new HashMap<>();
 
+    // dialog for the help message
+    private static String helpDialog = """
+    Help menu:
+    Your goal is to escape the carnival.
+
+    At any point, you may attempt to take these actions:
+      1. Examine ("x" is an alias)
+        You can examine anything visible to you; examining without specifying an object will examine your current room
+      2. Walk
+        You can walk to another neighboring room
+      3. Pick up
+        You can attempt to pick up an item in the current room
+      4. Use
+        You can attempt to use an item in your inventory or in the current room
+      5. Talk
+        You can talk to something in the current room
+      6. Inventory ("e" is an alias)
+        You can see the items currently in your inventory
+      7. Help
+        You can bring up this help message
+    If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.
+    """;
+
     // only for use for unit testing
     private static void uninitialize() {
         aliases = new HashMap<>();
@@ -162,11 +185,11 @@ public class ActionParser {
         }
     }
 
-    // provies help message for the user
+    // provides help message for the user
     // doesn't consume a turn; noun may be null
     @SuppressWarnings("unused")
     private static String _action_help(Addressable noun) {
-        return "Help does not yet exist."; // TODO: add help
+        return helpDialog;
     }
 
     // lets the user talk to certain monsters
@@ -219,8 +242,6 @@ public class ActionParser {
     }
 
     // lets the player use an item
-    // currently only works for inventory items, can be modified to allow less restricted
-    // use in the future
     @SuppressWarnings("unused")
     private static String _action_use(Addressable noun) {
         if (noun == null) {
@@ -232,5 +253,25 @@ public class ActionParser {
         } 
 
         return String.format("You cannot use the %s.", noun.getName());
+    }
+
+    // displays the player's current inventory
+    // the noun may be null
+    @SuppressWarnings("unused")
+    private static String _action_inventory(Addressable noun) {
+        if (GameState.inventory.size() == 0) {
+            return "You aren't holding anything.";
+        } else {
+            StringBuilder sb = new StringBuilder();
+
+            sb.append("You are currently holding:\n");
+            GameState.inventory.forEach(item -> {
+                sb.append(" - ");
+                sb.append(item.getName());
+                sb.append("\n");
+            });
+
+            return sb.toString();
+        }
     }
 }
