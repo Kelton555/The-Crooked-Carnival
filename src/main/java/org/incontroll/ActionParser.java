@@ -49,6 +49,7 @@ public class ActionParser {
     """;
 
     // only for use for unit testing
+    @SuppressWarnings("unused")
     private static void uninitialize() {
         aliases = new HashMap<>();
         singleton = null;

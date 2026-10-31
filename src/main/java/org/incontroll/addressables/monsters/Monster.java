@@ -14,6 +14,7 @@ public class Monster extends Addressable {
     private static Map<String, Monster> monsters = new HashMap<>();
 
     // only to be used for unit testing
+    @SuppressWarnings("unused")
     private static void uninitialize() {
         monsters = new HashMap<>();
     }

@@ -66,6 +66,7 @@ public class Room extends Addressable {
     }
 
     // only for use in unit testing
+    @SuppressWarnings("unused")
     private static void uninitialize() {
         rooms = new HashMap<>();
     }

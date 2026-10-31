@@ -21,6 +21,7 @@ public class Item extends Addressable {
     private static Map<String, Item> items = new HashMap<>();
 
     // only to be used for unit testing
+    @SuppressWarnings("unused")
     private static void uninitialize() {
         items = new HashMap<>();
     }
