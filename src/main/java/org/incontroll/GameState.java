@@ -13,6 +13,7 @@ import org.incontroll.addressables.rooms.Room;
 
 public class GameState {
      // only to be used for unit testing
+    @SuppressWarnings("unused")
     private static void uninitialize() {
         turn = 0;
         catchChance = 0.00;
