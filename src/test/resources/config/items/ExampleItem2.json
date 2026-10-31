@@ -1,0 +1,23 @@
+{
+    "id": "example-item-2",
+    "name": "The ominous switch",
+    "aliases": ["switch", "ominous", "lever"],
+    "dialog": {
+        "examine": "The switch does seem really ominous.",
+        "use-succeed": "You toggle the ominous switch.",
+        "use-fail": "You can't seem to toggle the switch."
+    },
+    "grabbable": false,
+    "usableOnGround": true,
+    "actions": {
+        "use": [
+            ["setFlag", "ominous-switch-pulled"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "!ominous-switch-pulled",
+            "example-item-used-1"
+        ]
+    }
+}
