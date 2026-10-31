@@ -105,7 +105,7 @@ public class GameState {
 
             boolean flagValue = getFlagBool(flag);
 
-            if ((getFlagBool(flag) && negate) || (!getFlagBool(flag) && !negate)) {
+            if ((flagValue && negate) || (!flagValue && !negate)) {
                 return false;
             }
         }
