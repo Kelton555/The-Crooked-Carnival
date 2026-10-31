@@ -12,15 +12,13 @@ import org.incontroll.addressables.items.Item;
 import org.incontroll.addressables.rooms.Room;
 
 public class GameState {
-    // potentially required for reflection; all methods and members should be static
-    private static GameState singleton = null;
-
-    public static GameState getSingleton() {
-        if (singleton == null) {
-            singleton = new GameState();
-        }
-
-        return singleton;
+     // only to be used for unit testing
+    private static void uninitialize() {
+        turn = 0;
+        catchChance = 0.00;
+        currentRoom = null;
+        inventory = new LinkedList<>();
+        flags = new HashMap<>();
     }
 
     // the actual class begins now
@@ -68,11 +66,19 @@ public class GameState {
 
     /**
      * Returns whether a flag is truth-like (exists, not false, not null)
+     *  If a flag starts with !, it's remove and the opposite truthfulness of the remaining flag is returned
+     * (e.g. flag "!flag-name" returns the negation of the value in "flag-name")
      * @param flag The flag to check
      * @return Whether the associated value is truth-like
      */
     public static Boolean getFlagBool(String flag) {
-        return isTruthlike(getFlag(flag));
+        boolean negate = false;
+        if (flag.startsWith("!")) {
+            negate = true;
+            flag = flag.substring(1);
+        }
+
+        return negate ^ isTruthlike(getFlag(flag));
     }
 
     /**
@@ -82,6 +88,25 @@ public class GameState {
      */
     public static Boolean setFlag(String flag) {
         return isTruthlike(setFlag(flag, true)); // otherwise true
+    }
+
+    /**
+     * Increments an integer flag by 1; sets an unset flag to 1; returns false and does nothing to a
+     * pre-set non-integer flag
+     * @param flag Flag to increment
+     * @return True if successfully incremented, false otherwise
+     */
+    public static Boolean incrementFlag(String flag) {
+        Object value = getFlag(flag);
+        if (value == null) {
+            setFlag(flag, 1);
+            return true;
+        } else if (value instanceof Integer) {
+            setFlag(flag, (Integer) value + 1);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -96,16 +121,7 @@ public class GameState {
         }
 
         for (String flag: flags) {
-            boolean negate = flag.startsWith("!");
-            
-            // remove !
-            if (negate) {
-                flag = flag.substring(1);
-            }
-
-            boolean flagValue = getFlagBool(flag);
-
-            if ((flagValue && negate) || (!flagValue && !negate)) {
+            if (!getFlagBool(flag)) {
                 return false;
             }
         }

@@ -13,7 +13,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Monster extends Addressable {
     private static Map<String, Monster> monsters = new HashMap<>();
 
-
+    // only to be used for unit testing
+    private static void uninitialize() {
+        monsters = new HashMap<>();
+    }
 
     // only to be called by makeMonster, used by config loader
     private Monster(String id) {
@@ -57,9 +60,13 @@ public class Monster extends Addressable {
      * @return
      */
     public String talk() {
+        executeActions("preTalk");
         executeActions("talk");
 
-        return this.getDialog("talk")
+        String rString = this.getDialog("talk")
         .orElse(String.format("\"My name is %s and I am not programmed. Please tell the developers about me.\"", this.getName()));
+
+        executeActions("postTalk");
+        return rString;
     }
 }

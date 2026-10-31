@@ -10,6 +10,10 @@
     "grabbable": false,
     "usableOnGround": true,
     "actions": {
+        "preUse": [
+            ["ifFlags", ["ominous-switch-pulled"], ["incrementFlag", "extra-ominous-pulls"]],
+            ["ifFlags", ["!ominous-switch-pulled", "!example-item-used-1"], ["incrementFlag", "pre-ominous-pulls"]]
+        ],
         "use": [
             ["setFlag", "ominous-switch-pulled"]
         ]

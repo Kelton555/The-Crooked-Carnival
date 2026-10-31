@@ -10,7 +10,8 @@
         "use": [
             ["setFlag", "example-item-used-1"],
             ["setFlag", "example-item-used-2", true],
-            ["setFlag", "example-item-used-false", false]
+            ["setFlag", "example-item-used-false", false],
+            ["incrementFlag", "example-item-times-used"]
         ]
     }
 }

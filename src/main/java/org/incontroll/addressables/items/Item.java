@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.exceptions.DuplicateInitException;
 
@@ -20,6 +19,11 @@ public class Item extends Addressable {
     // maps from item ids to item objects
     // all items are initialized on startup and are singular objects
     private static Map<String, Item> items = new HashMap<>();
+
+    // only to be used for unit testing
+    private static void uninitialize() {
+        items = new HashMap<>();
+    }
 
     // whether the item can be picked up into inventory
     private boolean grabbable = true;
@@ -67,12 +71,16 @@ public class Item extends Addressable {
      * @return A string directed to the player about the item usage
      */
     public String use() {
+        executeActions("preUse");
+        
+        String rString = String.format(dialog.get("use-fail"), name);
         if (verifyFlags("use")) {
             executeActions("use");
-            return String.format(dialog.get("use-succeed"), name);
-        } else {
-            return String.format(dialog.get("use-fail"), name);
+            rString = String.format(dialog.get("use-succeed"), name);
         }
+
+        executeActions("postUse");
+        return rString;
     }
 
     /**
