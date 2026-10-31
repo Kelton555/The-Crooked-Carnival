@@ -6,18 +6,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.incontroll.ActionResult;
 import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
 import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.exceptions.DuplicateInitException;
+import org.incontroll.interfaces.Enterable;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import tools.jackson.databind.annotation.JsonDeserialize;
 
-public class Room extends Addressable {
+public class Room extends Addressable implements Enterable {
     private static Map<String, Room> rooms = new HashMap<>();
 
     private List<Item> items = new LinkedList<>();
@@ -27,7 +29,7 @@ public class Room extends Addressable {
     // description is text to be printed to tell the user 
     @JsonDeserialize 
     private List<Neighbor> neighbors = new LinkedList<>();
-    public static class Neighbor extends Addressable {
+    public static class Neighbor extends Addressable implements Enterable {
         public Neighbor() {
 
         }
@@ -50,18 +52,18 @@ public class Room extends Addressable {
             }
         }
 
-        public String enter() {
+        public ActionResult enter() {
             executeActions("preEnterRoom");
 
-            String rString = this.getDialog("enter-fail").orElse("");
+            ActionResult ret = new ActionResult(false, getDialog("enter-fail").orElse(""));
             if (canEnter()) {                
                 Room ref = Room.getRoomById(id).orElse(null);
                 executeActions("enterRoom");
-                rString = ref.enter();
+                ret = ref.enter();
             }
 
             executeActions("postEnterRoom");
-            return rString;
+            return ret;
         }
     }
 
@@ -73,7 +75,7 @@ public class Room extends Addressable {
 
     // only used in makeRoom()
     private Room(String id) {
-        dialog.put("enter", "You enter the %s.");
+        dialog.put("enter-succeed", "You enter the %s.");
         dialog.put("enter-fail", "You fail to enter the %s.");
         this.id = id;
     }
@@ -165,26 +167,41 @@ public class Room extends Addressable {
     }
 
     /**
+     * Determines if the given object is contained strictly within the room
+     *  (i.e. inside the room itself, not in the player's inventory who is in the room)
+     * @param obj Object to check for
+     * @return True if in the room, false if not
+     */
+    public boolean contains(Addressable obj) {
+        if (obj instanceof Item) {
+            return items.contains(obj);
+        } else if (obj instanceof Monster) {
+            return monsters.contains(obj);
+        } else if (obj instanceof Neighbor) {
+            return neighbors.contains(obj);
+        }
+
+        return false;
+    }
+
+    /**
      * Enters this room, setting it to the current room
      * Can be overridden for more complicated 
-     * NOTE: This method handles increasing the game turn, allowing more flexibility with overrides
      * @return A string printed to the player upon entering
      */
-    public String enter() {
+    public ActionResult enter() {
         executeActions("preEnterRoom");
 
-        String rString = this.getDialog("enter-fail").orElse("");
+        ActionResult ret = new ActionResult(false, getDialog("enter-fail").orElse(""));
         if (verifyFlags("enterRoom")) {
             executeActions("enterRoom");
 
-            GameState.turn++;
             GameState.currentRoom = this;
-
-            rString = this.getDialog("enter").orElse("");
+            ret = new ActionResult(true, getDialog("enter-succeed").orElse(""));
         }
 
         executeActions("postEnterRoom");
-        return rString;
+        return ret;
     }
 
     @Override 
@@ -204,7 +221,7 @@ public class Room extends Addressable {
         });
 
         monsters.forEach(monster -> {
-            sb.append(monster.getDialog("in-room").orElse(String.format("%s is in the room with you.", monster.getName())));
+            sb.append(monster.getDialog("in-room").orElse(""));
             sb.append(" ");
         });
 

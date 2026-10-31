@@ -9,10 +9,11 @@ import java.util.Set;
 
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
-import org.incontroll.addressables.monsters.Monster;
-import org.incontroll.addressables.rooms.Room;
-import org.incontroll.addressables.rooms.Room.Neighbor;
 import org.incontroll.exceptions.DuplicateInitException;
+import org.incontroll.interfaces.Enterable;
+import org.incontroll.interfaces.Pickupable;
+import org.incontroll.interfaces.Talkable;
+import org.incontroll.interfaces.Usable;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 
@@ -178,12 +179,11 @@ public class ActionParser {
         if (noun == null) {
             return "Where do you want to go?";
         } else {
-            if (noun instanceof Room) {
-                return ((Room) noun).enter();
-            } else if (noun instanceof Neighbor) {
-                return ((Neighbor) noun).enter();
+            GameState.turn++;
+
+            if (noun instanceof Enterable) {
+                return ((Enterable) noun).enter().message;
             } else {
-                GameState.turn++;
                 return String.format("You started approaching the %s but decided against it and just went back to where you were.", noun.getName());
             }
         }
@@ -205,11 +205,11 @@ public class ActionParser {
         } else {
             GameState.turn++;
 
-            if (noun instanceof Monster) {
+            if (noun instanceof Talkable) {
                 StringBuilder sb = new StringBuilder();
 
                 sb.append(String.format("You speak to the %s:\n", noun.getName()));
-                sb.append(((Monster) noun).talk());
+                sb.append(((Talkable) noun).talk().message);
 
                 return sb.toString();
             } else if (noun instanceof Item) {
@@ -228,17 +228,10 @@ public class ActionParser {
         if (noun == null) {
             return "What do you want to pick up?";
         } else {
-            if (noun instanceof Item) {
+            if (noun instanceof Pickupable) {
                 GameState.turn++;
-                if (((Item) noun).isGrabbable() 
-                    && GameState.currentRoom != null 
-                    && GameState.currentRoom.removeItem((Item) noun)) 
-                {
-                        GameState.inventory.add((Item) noun);
-                        return noun.getDialog("pickup").orElse(String.format("You pick up the %s.", noun.getName()));
-                } else {
-                    return noun.getDialog("pickup-fail").orElse(String.format("You can't manage to pick up the %s.", noun.getName()));
-                }
+
+                return ((Pickupable) noun).pickup().message;
             } else {
                 return String.format("You can't pick the %s up.", noun.getName());
             }
@@ -250,10 +243,9 @@ public class ActionParser {
     private static String _action_use(Addressable noun) {
         if (noun == null) {
             return "What do you want to use?";
-        } else if (noun instanceof Item) {
-            if (GameState.inventory.contains(noun) || ((Item) noun).isUsableOnGround()) {
-                return ((Item) noun).use();
-            }
+        } else if (noun instanceof Usable) {
+            GameState.turn++;
+            return ((Usable) noun).use().message;
         } 
 
         return String.format("You cannot use the %s.", noun.getName());
