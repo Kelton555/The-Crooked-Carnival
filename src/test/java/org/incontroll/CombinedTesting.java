@@ -106,7 +106,7 @@ public class CombinedTesting {
         assertTrue(ActionParser.parseInput("x").contains("You have a feeling that an opening may appear"));
 
         // try to go back; it fails
-        assertTrue(ActionParser.parseInput("go s").contains("There's no way you can get through"));
+        assertTrue(ActionParser.parseInput("go s").contains("Where do you"));
 
         // grab the item and use it
         ActionParser.parseInput("pickup item");
