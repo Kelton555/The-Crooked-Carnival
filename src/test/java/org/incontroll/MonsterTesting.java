@@ -4,6 +4,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import org.incontroll.addressables.monsters.Monster;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -11,6 +12,11 @@ public class MonsterTesting {
     @Before
     public void setupConfig() {
         ConfigLoader.loadConfig();
+    }
+
+    @After 
+    public void uninitializeConfig() {
+        ConfigLoader.unloadConfig();
     }
 
     @Test 

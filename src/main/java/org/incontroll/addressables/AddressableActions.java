@@ -1,24 +1,16 @@
 package org.incontroll.addressables;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+
 import org.incontroll.GameState;
 
-// Primarily to be used in a static context; a singleton exists purely for reflection
+// Only static methods are present in this class
 public class AddressableActions {
-    private static AddressableActions singleton = null;
-
-    /**
-     * Returns the singleton AddressableActions. Since this class only has static methods,
-     *   this is only useful for working with reflection
-     * @return
-     */
-    public static AddressableActions getSingleton() {
-        if (singleton == null) {
-            singleton = new AddressableActions();
-        } 
-
-        return singleton;
-    }
-
     /**
      * An example action to be used for testing. Returns whether param1.equals(param2)
      * @param param1 Double input 1
@@ -51,5 +43,139 @@ public class AddressableActions {
         setFlag(flag, true);
 
         return true;
+    }
+
+    /**
+     * Increments an integer flag by 1; sets an unset flag to 1; fails on a non-integer already set flag
+     * @param flag Flag to increment
+     * @return True if successfully incremented, false if not
+     */
+    public static Boolean incrementFlag(String flag) {
+        return GameState.incrementFlag(flag);
+    }
+
+    public static Boolean ifFlags(List<String> flags, List<Object> followingAction) {
+        if (GameState.checkBoolFlags(flags)) {
+            return executeAction(followingAction);
+        } else {
+            return false;
+        }
+    }
+
+
+    /**
+     * Helper function to get an action method corresponding to the method name and parameters
+     *  Preferentially returns a method with exactly matching parameter types; will return a method that takes
+     *  base types if that's all it finds
+     * Required because base functionality does not find methods with base class parameters when using derived classes
+     * 
+     * @param methodName Name of method to search for
+     * @param parameters Parameter types to search for
+     * @return
+     */
+    private static Method getActionMethod(String methodName, Class<?>[] parameters) throws NoSuchMethodException {
+        Method[] list = AddressableActions.class.getMethods();
+
+        Set<Method> candidates = new HashSet<>();
+
+        // collect all potential candidates
+        for (Method m: list) {
+            if (m.getName().equals(methodName)) {
+                Class<?>[] mParams = m.getParameterTypes();
+
+                if (mParams.length == parameters.length) {
+                    boolean valid = true;
+
+                    for (int i = 0; i < mParams.length; i++) {
+                        // if mParams[i] is not the same as or a super class of parameters[i]
+                        //  then this is an invalid method
+                        if (!(mParams[i].isAssignableFrom(parameters[i]))) {
+                            valid = false;
+                            break;
+                        }
+                    }
+
+                    if (valid) {
+                        candidates.add(m);
+                    }
+                }
+            }
+        }
+
+        if (candidates.size() == 0) {
+            // we found NOTHING!!!
+            throw new NoSuchMethodException(String.format("Method '%s' doesn't exist", methodName));
+        } else if (candidates.size() == 1) {
+            // we found ONETHING!!!
+            for (Method m: candidates) {
+                return m;
+            }
+        } else {
+            // oh crap we gotta try harder
+            // let's match the method with the *most* exact parameter matcher
+            // just randomly pick the first one if there's a tie
+
+            int bestMatchingCount = -1;
+            Method bestMatch = null;
+
+            for (Method m: candidates) {
+                int matches = 0;
+                Class<?>[] mParams = m.getParameterTypes();
+
+                for (int i = 0; i < mParams.length; i++) {
+                    if (mParams[i] == parameters[i]) {
+                        matches++;
+                    }
+                }
+
+                if (matches > bestMatchingCount) {
+                    bestMatchingCount = matches;
+                    bestMatch = m;
+                }
+            }
+
+            return bestMatch;
+        }
+
+        // not reached, but the parser's not smart enough for that
+        return null;
+    }
+
+    public static boolean executeAction(List<Object> action) {
+        try {
+            List<Class<?>> paramTypes = new LinkedList<>();
+            List<Object> params = new LinkedList<>();
+
+            // the list is a string of the method to call, then all the arguments
+            // parse the argument types and the arguments themselves into separate lists
+            for (int i = 1; i < action.size(); i++) {
+                paramTypes.add(action.get(i).getClass());
+                params.add(action.get(i));
+            }
+
+            String methodName = (String) action.get(0);
+            Class<?>[] methodParamTypes = paramTypes.toArray(new Class<?>[0]);
+
+            Method toCall = getActionMethod(methodName, methodParamTypes);
+
+            // the method will be static, so it can be called on a null object
+            Object result = toCall.invoke(null, params.toArray());
+
+            // let's check the result
+            if (result == null || result instanceof Boolean) {
+                return (Boolean) result;
+            }
+
+            // and if we made it this far, the method returned a non-null non-false value
+            // so it succeeded
+            return true;
+        } catch (NoSuchMethodException e) {
+            // TODO: debug log
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            System.out.println(e.getCause());
+            // TODO: debug log
+        }
+
+        return false;
     }
 }

@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import org.incontroll.addressables.items.Item;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -13,6 +14,11 @@ public class ItemTesting {
     @Before
     public void setupConfig() {
         ConfigLoader.loadConfig();
+    }
+
+    @After 
+    public void uninitializeConfig() {
+        ConfigLoader.unloadConfig();
     }
 
     @Test

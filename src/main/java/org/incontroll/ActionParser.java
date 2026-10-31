@@ -24,6 +24,12 @@ public class ActionParser {
     //   keys are various words that map to the internal action name (which maps to itself)
     private static Map<String, String> aliases = new HashMap<>();
 
+    // only for use for unit testing
+    private static void uninitialize() {
+        aliases = new HashMap<>();
+        singleton = null;
+    }
+
     private static ActionParser singleton = null;
     // private constructor for a singleton, only to be called on startup by config loader
     private ActionParser() {

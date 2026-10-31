@@ -5,6 +5,7 @@ import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
 import org.incontroll.addressables.rooms.Room;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -12,6 +13,11 @@ public class RoomTesting {
     @Before
     public void setupConfig() {
         ConfigLoader.loadConfig();
+    }
+
+    @After 
+    public void uninitializeConfig() {
+        ConfigLoader.unloadConfig();
     }
 
     @Test 

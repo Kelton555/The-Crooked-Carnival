@@ -31,6 +31,11 @@ public class Room extends Addressable {
         public String description = "{UNSET, PLEASE TELL DEVS}";
     }
 
+    // only for use in unit testing
+    private static void uninitialize() {
+        rooms = new HashMap<>();
+    }
+
     // only used in makeRoom()
     private Room(String id) {
         dialog.put("enter", "You enter the %s.");
@@ -129,20 +134,25 @@ public class Room extends Addressable {
      * @return A string printed to the player upon entering
      */
     public String enter() {
+        executeActions("preEnterRoom");
+
+        String rString = this.getDialog("enter-fail").orElse("");
         if (verifyFlags("enterRoom")) {
             executeActions("enterRoom");
 
             GameState.turn++;
             GameState.currentRoom = this;
 
-            return this.getDialog("enter").orElse("");
-        } else {
-            return this.getDialog("enter-fail").orElse("");
+            rString = this.getDialog("enter").orElse("");
         }
+
+        executeActions("postEnterRoom");
+        return rString;
     }
 
     @Override 
     public String examine() {
+        executeActions("preExamine");
         executeActions("examine");
 
         StringBuilder sb = new StringBuilder();
@@ -174,6 +184,8 @@ public class Room extends Addressable {
 
             sb.append(".");
         }
+
+        executeActions("postExamine");
 
         return sb.toString();
     }

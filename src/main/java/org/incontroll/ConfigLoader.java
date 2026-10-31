@@ -3,6 +3,7 @@ package org.incontroll;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.Method;
 
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
@@ -58,5 +59,34 @@ public class ConfigLoader {
         loadConfigDir("/config/rooms/", Room.class);        
 
         return true;
+    }
+
+    // only for unit tests
+    public static void unloadConfig() {
+        try {
+            Method actionUnload = ActionParser.class.getDeclaredMethod("uninitialize");
+            actionUnload.setAccessible(true);
+            actionUnload.invoke(null);
+
+            Method roomUnload = Room.class.getDeclaredMethod("uninitialize");
+            roomUnload.setAccessible(true);
+            roomUnload.invoke(null);
+
+            Method monsterUnload = Monster.class.getDeclaredMethod("uninitialize");
+            monsterUnload.setAccessible(true);
+            monsterUnload.invoke(null);
+
+            Method itemUnload = Item.class.getDeclaredMethod("uninitialize");
+            itemUnload.setAccessible(true);
+            itemUnload.invoke(null);
+
+            Method gameUnload = GameState.class.getDeclaredMethod("uninitialize");
+            gameUnload.setAccessible(true);
+            gameUnload.invoke(null);
+            
+            loaded = false;
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 }
