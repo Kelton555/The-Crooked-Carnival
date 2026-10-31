@@ -7,7 +7,14 @@
     "neighbors": [
         {
             "id": "example-room-1",
-            "description": "There's an opening to the south that you might be able to squeeze through.",
+            "hideIfInaccessible": true,
+            "dialog": {
+                "accessible-text": "There's an opening to the south that you might be able to squeeze through. ",
+                "inaccessible-text": "You have a feeling that an opening may appear if you use an item. "
+            },
+            "requiredFlags": {
+                "enterRoom": ["example-item-used-1"]
+            },
             "aliases": ["south", "down", "s", "opening", "southern"] 
         }
     ],

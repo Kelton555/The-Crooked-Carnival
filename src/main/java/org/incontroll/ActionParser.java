@@ -11,6 +11,7 @@ import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
 import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.addressables.rooms.Room;
+import org.incontroll.addressables.rooms.Room.Neighbor;
 import org.incontroll.exceptions.DuplicateInitException;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
@@ -178,6 +179,8 @@ public class ActionParser {
         } else {
             if (noun instanceof Room) {
                 return ((Room) noun).enter();
+            } else if (noun instanceof Neighbor) {
+                return ((Neighbor) noun).enter();
             } else {
                 GameState.turn++;
                 return String.format("You started approaching the %s but decided against it and just went back to where you were.", noun.getName());
