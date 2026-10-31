@@ -4,5 +4,6 @@
     "talk": ["ask"],
     "help": ["h"],
     "pickup": ["pick", "grab", "take"],
-    "use": []
+    "use": [],
+    "inventory": ["e", "inv"]
 }
