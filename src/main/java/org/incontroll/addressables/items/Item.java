@@ -4,8 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import org.incontroll.ActionResult;
+import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.exceptions.DuplicateInitException;
+import org.incontroll.interfaces.Pickupable;
+import org.incontroll.interfaces.Usable;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -15,7 +19,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Can be extended for complicated items that need to have personalized implementations for their use method
  * Item
  */
-public class Item extends Addressable {
+public class Item extends Addressable implements Usable, Pickupable {
     // maps from item ids to item objects
     // all items are initialized on startup and are singular objects
     private static Map<String, Item> items = new HashMap<>();
@@ -36,6 +40,8 @@ public class Item extends Addressable {
     private Item(String id) {
         dialog.put("use-succeed", "You can't seem to figure out how to use the %s.");
         dialog.put("use-fail", "You can't seem to figure out how to use the %s.");
+        dialog.put("pickup-succeed", "You pick up the %s.");
+        dialog.put("pickup-fail", "You can't manage to pick up the %s.");
         this.id = id;
     }
 
@@ -68,20 +74,47 @@ public class Item extends Addressable {
     }
 
     /**
-     * Uses the item if flag requirements are met, potentially updating game state
-     * @return A string directed to the player about the item usage
+     * Checks gamestate and item properties and returns whether the item is currently usable or not
+     * @return True if usable, false if not
      */
-    public String use() {
+    private boolean isCurrentlyUsable() {
+        return (GameState.inventory.contains(this)) || (usableOnGround && GameState.currentRoom != null && GameState.currentRoom.contains(this));
+    }
+
+    /**
+     * Uses the item if flag requirements are met, potentially updating game state
+     * @return An action result containing information on whether the use succeeded and a message to player
+     */
+    public ActionResult use() {
         executeActions("preUse");
+        ActionResult ret = new ActionResult(false, getDialog("use-fail").orElse(""));
         
-        String rString = String.format(dialog.get("use-fail"), name);
-        if (verifyFlags("use")) {
+        if (isCurrentlyUsable() && verifyFlags("use")) {
             executeActions("use");
-            rString = String.format(dialog.get("use-succeed"), name);
+            ret = new ActionResult(true, getDialog("use-succeed").orElse(""));
         }
 
         executeActions("postUse");
-        return rString;
+        return ret;
+    }
+
+    /**
+     * Puts the item into the player's inventory if allowed
+     * Returns an ActionResult with a message to the player and a boolean field indicating whether the item was picked up or not
+     * @return
+     */
+    public ActionResult pickup() {
+        executeActions("prePickup");
+        ActionResult ret = new ActionResult(false, getDialog("pickup-fail").orElse(""));
+
+        if (isGrabbable() && GameState.currentRoom != null && GameState.currentRoom.removeItem(this)) {
+            executeActions("pickup");
+            GameState.inventory.add(this);
+            ret = new ActionResult(true, getDialog("pickup-succeed").orElse(""));
+        }
+
+        executeActions("postPickup");
+        return ret;
     }
 
     /**

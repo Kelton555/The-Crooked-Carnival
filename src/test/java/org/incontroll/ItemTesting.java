@@ -48,6 +48,7 @@ public class ItemTesting {
 
         assertNotNull(exampleItem);
 
+        GameState.inventory.add(exampleItem);
         exampleItem.use();
 
         // should be set implicitly to true

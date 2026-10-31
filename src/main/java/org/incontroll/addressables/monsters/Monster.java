@@ -4,13 +4,15 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import org.incontroll.ActionResult;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.exceptions.DuplicateInitException;
+import org.incontroll.interfaces.Talkable;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class Monster extends Addressable {
+public class Monster extends Addressable implements Talkable {
     private static Map<String, Monster> monsters = new HashMap<>();
 
     // only to be used for unit testing
@@ -21,6 +23,7 @@ public class Monster extends Addressable {
 
     // only to be called by makeMonster, used by config loader
     private Monster(String id) {
+        dialog.put("talk", "Hello, my name is %s.");
         this.id = id;
     }
     
@@ -60,14 +63,13 @@ public class Monster extends Addressable {
      *     disambiguate that the monster is talking to the player
      * @return
      */
-    public String talk() {
+    public ActionResult talk() {
         executeActions("preTalk");
         executeActions("talk");
 
-        String rString = this.getDialog("talk")
-        .orElse(String.format("\"My name is %s and I am not programmed. Please tell the developers about me.\"", this.getName()));
+        ActionResult ret = new ActionResult(true, this.getDialog("talk").orElse(""));
 
         executeActions("postTalk");
-        return rString;
+        return ret;
     }
 }
