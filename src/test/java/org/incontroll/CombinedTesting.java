@@ -57,8 +57,6 @@ public class CombinedTesting {
         assertTrue(GameState.getFlag("example-item-times-used").equals(2));
     }
 
-    // NOTE: THIS TEST WILL FAIL IF RUN AT THE SAME TIME AS THE TEST ABOVE
-    // I WOULD LIKE TO FIX THIS ISSUE, BUT IT SEEMS LIKE A PAIN
     @Test 
     public void ifFlagActions() {
         GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
