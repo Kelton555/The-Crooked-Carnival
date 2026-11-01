@@ -143,26 +143,27 @@ public class ActionParser {
         }
 
         // if the action is null, we'll reparse with custom action aliases for a found noun
+        // or for the current room if there is no noun provided
         if (action == null) {
-            if (noun == null) {
-                // who knows what the user wants
-                // they're just like clients and customers
-                return dontKnowAction;
-            } else {
-                // re-parse the input looking for new action words
-                // returns 'not sure' if multiple different actions are indicated
-                for (String word: userInput.toLowerCase().split(" ")) {
-                    String newAction = noun.getActionFromAlias(word).orElse(action);
-                    if (action != null && !action.equals(newAction)) {
-                        return dontKnowAction;
-                    }
-                    action = newAction;
-                }
+            Addressable aliasNoun = noun;
 
-                // at the end, if the action is still null, we still don't know what to do
-                if (action == null) {
+            if (aliasNoun == null) {
+                aliasNoun = GameState.currentRoom;
+            } 
+
+            // re-parse the input looking for new action words
+            // returns 'not sure' if multiple different actions are indicated
+            for (String word : userInput.toLowerCase().split(" ")) {
+                String newAction = aliasNoun.getActionFromAlias(word).orElse(action);
+                if (action != null && !action.equals(newAction)) {
                     return dontKnowAction;
                 }
+                action = newAction;
+            }
+
+            // at the end, if the action is still null, we still don't know what to do
+            if (action == null) {
+                return dontKnowAction;
             }
         }
 
