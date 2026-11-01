@@ -36,6 +36,11 @@ public class Main
 
             // parse the user's input, execute actions, and print the returned string
             System.out.println(ActionParser.parseInput(userInput));
+
+            // if the player died, the game exits
+            if (!GameState.alive) {
+                break;
+            }
         }
 
         inputScnr.close();
