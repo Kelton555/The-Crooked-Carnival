@@ -48,7 +48,7 @@ public class CombinedTesting {
         assertTrue(ActionParser.parseInput("use switch").contains("You toggle the"));
 
         // and now it shouldn't work
-        assertTrue(ActionParser.parseInput("use switch").contains("You can't seem to toggle"));
+        assertTrue(ActionParser.parseInput("pull switch").contains("You can't seem to toggle"));
 
         // use example item 1 again
         assertTrue(ActionParser.parseInput("use item").contains("Trying to use the example item"));
@@ -81,10 +81,10 @@ public class CombinedTesting {
         ActionParser.parseInput("take item");
         ActionParser.parseInput("use item");
         ActionParser.parseInput("go s");
-        ActionParser.parseInput("use switch");
+        ActionParser.parseInput("pull switch");
 
         // check that the switch counts post pulls and not pre-pulls
-        ActionParser.parseInput("use switch");
+        ActionParser.parseInput("pull switch");
         assertTrue(GameState.getFlag("pre-ominous-pulls").equals(2));
         assertTrue(GameState.getFlag("extra-ominous-pulls").equals(1));
 

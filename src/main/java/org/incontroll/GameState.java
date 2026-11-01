@@ -20,11 +20,13 @@ public class GameState {
         currentRoom = null;
         inventory = new LinkedList<>();
         flags = new HashMap<>();
+        alive = true;
     }
 
     // the actual class begins now
     public static int turn = 0;
     public static double catchChance = 0.00;
+    public static boolean alive = true;
 
     public static Room currentRoom = null;
     public static List<Item> inventory = new LinkedList<>();

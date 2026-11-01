@@ -7,6 +7,7 @@
     "neighbors": [
         {
             "id": "example-room-1",
+            "name": "South Opening",
             "hideIfInaccessible": true,
             "dialog": {
                 "accessible-text": "There's an opening to the south that you might be able to squeeze through. ",
@@ -19,6 +20,7 @@
         },
         {
             "id": "locked-example-room-1",
+            "name": "North Door",
             "dialog": {
                 "accessible-text": "There's an unlocked door to the north. ",
                 "inaccessible-text": "There's a locked door to the north. ",

@@ -33,6 +33,22 @@ public abstract class Addressable {
     @JsonDeserialize
     private Map<String, List<String>> requiredFlags = new HashMap<>();
 
+    // custom action aliases for a specific object
+    private Map<String, String> customActionAliases = new HashMap<>();
+
+    // used by config loader
+    @SuppressWarnings("unused")
+    private void setCustomActionAliases(Map<String, List<String>> customActionMap) {
+        customActionMap.forEach((action, aliasList) -> {
+            String lAction = action.toLowerCase();
+            customActionAliases.put(lAction, lAction);
+
+            aliasList.forEach(alias -> {
+                customActionAliases.put(alias.toLowerCase(), lAction);
+            });
+        });
+    }
+
     // used by config loader internally; sets up default values
     protected Addressable() {
         dialog.put("examine", "There's nothing special about the %s.");
@@ -140,5 +156,17 @@ public abstract class Addressable {
         String rString = String.format(dialog.get("examine"), name);
         executeActions("postExamine");
         return rString;
+    }
+
+    /**
+     * Attempts to coerce a word into an action contained in this object's custom action aliases
+     * @return An optional containing either a String action or nothing
+     */
+    public Optional<String> getActionFromAlias(String potentialAlias) {
+        if (customActionAliases.containsKey(potentialAlias)) {
+            return Optional.of(customActionAliases.get(potentialAlias));
+        } else {
+            return Optional.empty();
+        }
     }
 }

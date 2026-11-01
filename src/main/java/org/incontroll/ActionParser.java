@@ -49,6 +49,9 @@ public class ActionParser {
     If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.
     """;
 
+    // used if conflicting or no action words are parsed in a given input
+    private static String dontKnowAction = "I'm not sure what you want to do.";
+
     // only for use for unit testing
     @SuppressWarnings("unused")
     private static void uninitialize() {
@@ -117,7 +120,7 @@ public class ActionParser {
                     action = dAction;
                 } else if (!dAction.equals(action)) {
                     // multiple different verbs in the same input
-                    return "I'm not sure what you want to do";
+                    return dontKnowAction;
                 }
             } else {
                 // otherwise add any matching accessible objects to our noun set
@@ -126,14 +129,8 @@ public class ActionParser {
         }
 
         // Now we can sanity check our results
-        if (action == null) {
-            // who knows what the user wants
-            // they're just like clients and customers
-            return "I'm not sure what you want to do.";
-        }
-
-         if (nouns.size() > 1) {
-            // again it's impossible to tell if there are multiple nouns
+        if (nouns.size() > 1) {
+            // if there are multiple nouns, we can't know what the player wants for sure
             return "I'm not sure what you're referring to.";
         }
 
@@ -143,6 +140,31 @@ public class ActionParser {
         for (Addressable n: nouns) {
             noun = n;
             break;
+        }
+
+        // if the action is null, we'll reparse with custom action aliases for a found noun
+        // or for the current room if there is no noun provided
+        if (action == null) {
+            Addressable aliasNoun = noun;
+
+            if (aliasNoun == null) {
+                aliasNoun = GameState.currentRoom;
+            } 
+
+            // re-parse the input looking for new action words
+            // returns 'not sure' if multiple different actions are indicated
+            for (String word : userInput.toLowerCase().split(" ")) {
+                String newAction = aliasNoun.getActionFromAlias(word).orElse(action);
+                if (action != null && !action.equals(newAction)) {
+                    return dontKnowAction;
+                }
+                action = newAction;
+            }
+
+            // at the end, if the action is still null, we still don't know what to do
+            if (action == null) {
+                return dontKnowAction;
+            }
         }
 
         // If we had noticeable bad data, we've exited out
