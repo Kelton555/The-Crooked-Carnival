@@ -3,12 +3,16 @@
     "name": "The ominous switch",
     "aliases": ["switch", "ominous", "lever"],
     "dialog": {
-        "examine": "The switch does seem really ominous.",
-        "use-succeed": "You toggle the ominous switch.",
-        "use-fail": "You can't seem to toggle the switch."
+        "examine": "The switch does seem really ominous. ",
+        "use-succeed": "You toggle the ominous switch. ",
+        "use-fail": "You can't seem to toggle the switch. ",
+        "in-room": "There's an ominous switch on the east wall. "
     },
     "grabbable": false,
     "usableOnGround": true,
+    "customActionAliases": {
+        "use": ["pull", "flip", "toggle"]
+    },
     "actions": {
         "preUse": [
             ["ifFlags", ["ominous-switch-pulled"], ["incrementFlag", "extra-ominous-pulls"]],
