@@ -213,7 +213,6 @@ public class Room extends Addressable implements Enterable {
 
         getDialog("examine").ifPresent(text -> {
             sb.append(text);
-            sb.append(" ");
         });
 
         neighbors.forEach(neighbor -> {
@@ -222,21 +221,11 @@ public class Room extends Addressable implements Enterable {
 
         monsters.forEach(monster -> {
             sb.append(monster.getDialog("in-room").orElse(""));
-            sb.append(" ");
         });
 
-        // TODO: this really needs some attention
-        // extra comma, potential improper sentence structure, etc.
-        if (items.size() > 0) {
-            sb.append("Scattered around the room you see: ");
-
-            items.forEach(item -> {
-                sb.append(item.getName());
-                sb.append(", ");
-            });
-
-            sb.append(".");
-        }
+        items.forEach(item -> {
+            sb.append(item.getDialog("in-room").orElse(""));
+        });
 
         executeActions("postExamine");
 

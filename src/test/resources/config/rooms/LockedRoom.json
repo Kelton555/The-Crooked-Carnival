@@ -8,6 +8,7 @@
     "neighbors": [
         {
             "id": "example-room-2",
+            "name": "South Door",
             "dialog": {
                 "accessible-text": "There's an unlocked door to the south. "
             },

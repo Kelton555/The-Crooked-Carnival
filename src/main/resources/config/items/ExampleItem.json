@@ -3,8 +3,9 @@
     "name": "Example Item",
     "aliases": ["example", "item", "1"],
     "dialog": {
-        "examine": "You examine the example item. It's not very interesting.",
-        "use-succeed": "Trying to use the example item only ends up making you an example."
+        "examine": "You examine the example item. It's not very interesting. ",
+        "use-succeed": "Trying to use the example item only ends up making you an example. ",
+        "in-room": "On the floor in the corner of the room you see an Example Item. "
     },
     "actions": {
         "use": [
