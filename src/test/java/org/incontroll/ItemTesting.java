@@ -67,10 +67,10 @@ public class ItemTesting {
 
     @Test 
     public void PlayerItemText() {
-        Room example1 = Room.getRoomById("example-room-2").orElse(null);
+        Room example2 = Room.getRoomById("example-room-2").orElse(null);
 
-        assertNotNull(example1);
-        GameState.currentRoom = example1;
+        assertNotNull(example2);
+        GameState.currentRoom = example2;
 
         // we can examine it on the ground
         assertTrue(ActionParser.parseInput("x item").contains("You examine the"));
@@ -86,6 +86,20 @@ public class ItemTesting {
 
         // we can use it in our inventory
         assertTrue(ActionParser.parseInput("use item").contains("Trying to use the example item"));
+    }
 
+    @Test 
+    public void FlagBasedText() {
+        Room example1 = Room.getRoomById("example-room-1").orElse(null);
+
+        assertNotNull(example1);
+        GameState.currentRoom = example1;
+
+        // ominous-flipped is false; the switch should be 'stuck'
+        assertTrue(ActionParser.parseInput("pull switch").contains("The switch seems stuck"));
+
+        // set ominous flipped true; then the switch should be 'already pulled'
+        GameState.setFlag("ominous-switch-pulled");
+        assertTrue(ActionParser.parseInput("pull switch").contains("You already pulled the switch"));
     }
 }
