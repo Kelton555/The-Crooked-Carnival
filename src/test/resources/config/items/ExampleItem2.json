@@ -4,8 +4,12 @@
     "aliases": ["switch", "ominous", "lever"],
     "dialog": {
         "examine": "The switch does seem really ominous. ",
-        "use-succeed": "You toggle the ominous switch. ",
-        "use-fail": "You can't seem to toggle the switch. ",
+        "use-succeed": "You toggle the ominous switch. It locks into its new position. ",
+        "use-fail": [
+            [["!ominous-switch-pulled"], "The switch seems stuck; maybe you could do something to free it. "],
+            [["ominous-switch-pulled"], "You already pulled the switch and it locked itself. "],
+            [[], "Default use-fail would go here; this is unused because, by the law of the excluded middle, one of the two earlier dialogs triggers. "]
+        ],
         "in-room": "There's an ominous switch on the east wall. "
     },
     "grabbable": false,
