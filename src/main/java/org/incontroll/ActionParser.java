@@ -27,27 +27,27 @@ public class ActionParser {
     private static Map<String, String> aliases = new HashMap<>();
 
     // dialog for the help message
-    private static String helpDialog = """
-    Help menu:
-    Your goal is to escape the carnival.
-
-    At any point, you may attempt to take these actions:
-      1. Examine ("x" is an alias)
-        You can examine anything visible to you; examining without specifying an object will examine your current room
-      2. Walk
-        You can walk to another neighboring room
-      3. Pick up
-        You can attempt to pick up an item in the current room
-      4. Use
-        You can attempt to use an item in your inventory or in the current room
-      5. Talk
-        You can talk to something in the current room
-      6. Inventory ("e" is an alias)
-        You can see the items currently in your inventory
-      7. Help
-        You can bring up this help message
-    If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.
-    """;
+    private static String helpDialog = 
+    "Help menu:\n"
+    + "Your goal is to escape the carnival.\n"
+    + "\n"
+    + "At any point, you may attempt to take these actions:\n"
+    + "  1. Examine (\"x\" is an alias)\n"
+    + "    You can examine anything visible to you; examining without specifying an object will examine your current room\n"
+    + "  2. Walk\n"
+    + "    You can walk to another neighboring room\n"
+    + "  3. Pick up\n"
+    + "    You can attempt to pick up an item in the current room\n"
+    + "  4. Use\n"
+    + "    You can attempt to use an item in your inventory or in the current room\n"
+    + "  5. Talk\n"
+    + "    You can talk to something in the current room\n"
+    + "  6. Inventory (\"e\" is an alias)\n"
+    + "    You can see the items currently in your inventory\n"
+    + "  7. Help\n"
+    + "    You can bring up this help message\n"
+    + "\n"
+    + "If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.";
 
     // used if conflicting or no action words are parsed in a given input
     private static String dontKnowAction = "I'm not sure what you want to do.";
