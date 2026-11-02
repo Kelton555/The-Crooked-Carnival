@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import org.incontroll.GameState;
@@ -54,6 +55,12 @@ public class AddressableActions {
         return GameState.incrementFlag(flag);
     }
 
+    /**
+     * Executes the action described by the second parameter if all flags in the first parameter have truthful values
+     * @param flags A list of flag names to check (prefix with ! to invert)
+     * @param followingAction A list describing the action to take if the flag check passes
+     * @return The result of the following action if taken, or false if tha action isn't taken
+     */
     public static Boolean ifFlags(List<String> flags, List<Object> followingAction) {
         if (GameState.checkBoolFlags(flags)) {
             return executeAction(followingAction);
@@ -62,6 +69,70 @@ public class AddressableActions {
         }
     }
 
+    /**
+     * Executes the action described by the third parameter if the flag is less than the provided number
+     * Only works for numbers
+     * @param flag Flag to check
+     * @param value Number to compare flag value to
+     * @param followingAction Action to execute if flag < value
+     * @return Result of the following action if taken, otherwise false
+     */
+    public static Boolean flagLessThan(String flag, Number value, List<Object> followingAction) {
+        Object flagValue = GameState.getFlag(flag);
+        if (flagValue == null) {
+            return false;
+        }
+
+        if (flagValue instanceof Number) {
+            // ¯\_(ツ)_/¯
+            if (((Number) GameState.getFlag(flag)).doubleValue() < value.doubleValue()) {
+                return executeAction(followingAction);
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Executes the action described by the third parameter if the flag is greater than the provided number
+     * Only works for numbers
+     * @param flag Flag to check
+     * @param value Number to compare flag value to
+     * @param followingAction Action to execute if flag > value
+     * @return Result of the following action if taken, otherwise false
+     */
+    public static Boolean flagGreaterThan(String flag, Number value, List<Object> followingAction) {
+        Object flagValue = GameState.getFlag(flag);
+        if (flagValue == null) {
+            return false;
+        }
+
+        if (flagValue instanceof Number) {
+            // ¯\_(ツ)_/¯
+            if (((Number) GameState.getFlag(flag)).doubleValue() > value.doubleValue()) {
+                return executeAction(followingAction);
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Executes the action described by the third parameter if the flag value is equal to the provided value
+     * @param flag Flag to check
+     * @param value Value to compare flag to
+     * @param followingAction Action to execute if flag.equals(value)
+     * @return Result of the following action if taken, otherwise false
+     */
+    public static Boolean flagEqualTo(String flag, Object value, List<Object> followingAction) {
+        Object flagValue = GameState.getFlag(flag);
+        
+        if (Objects.equals(flagValue, value)) {
+            return executeAction(followingAction);
+        }
+
+        return false;
+    }
 
     /**
      * Helper function to get an action method corresponding to the method name and parameters
