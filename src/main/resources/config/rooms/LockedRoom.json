@@ -1,0 +1,18 @@
+{
+    "id": "locked-example-room-1",
+    "name": "Vault",
+    "dialog": {
+        "enter-succeed": "As you enter into the room, you notice vast displays of wealth adorning every feature. Gold walls, gold floors, diamond encrusted trout statues, etc., etc. ",
+        "examine": "If you could take even an ounce of material from this room, your debt problem'd be gone for good! "
+    },
+    "neighbors": [
+        {
+            "id": "example-room-2",
+            "name": "South Door",
+            "dialog": {
+                "accessible-text": "There's an unlocked door to the south. "
+            },
+            "aliases": ["south", "down", "s", "door", "southern"] 
+        }
+    ]
+}
