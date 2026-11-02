@@ -178,7 +178,7 @@ public abstract class Addressable {
     public String examine() {
         executeActions("preExamine");
         executeActions("examine");
-        String rString = getDialog(id).orElse("");
+        String rString = getDialog("examine").orElse("");
         executeActions("postExamine");
         return rString;
     }
