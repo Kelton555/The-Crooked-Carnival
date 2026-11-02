@@ -22,6 +22,11 @@
             "id": "locked-example-room-1",
             "name": "North Door",
             "dialog": {
+                "examine": [
+                    [["!ominous-switch-pulled"], "The door is locked shut; it won't budge. "],
+                    [["ominous-switch-pulled"], "The door is slightly ajar, you can see the extremities of a complicated mechanism in the wall where it latches. "],
+                    [[], "<<Always include a default case for safety.>> "]
+                ],
                 "accessible-text": "There's an unlocked door to the north. ",
                 "inaccessible-text": "There's a locked door to the north. ",
                 "enter-fail": "You try to enter the locked door, but it doesn't budge. "

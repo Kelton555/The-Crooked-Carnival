@@ -20,7 +20,7 @@ public abstract class Addressable {
     protected String id;
     protected String name;
     protected Set<String> aliases = new HashSet<>();
-    protected Map<String, String> dialog = new HashMap<>();
+    protected Map<String, Object> dialog = new HashMap<>();
 
     // a map from an action type to a list of lists of objects of actions to execute
     //   e.g. for an item {use: [[setFlag, used], [modifyCatchChance, -1]]}
@@ -62,7 +62,7 @@ public abstract class Addressable {
     }
 
     // Also used by config loader internally
-    protected void setDialog(Map<String, String> dialogMap) {
+    protected void setDialog(Map<String, Object> dialogMap) {
         dialogMap.forEach((key, value) -> {
             dialog.put(key, value);
         });
@@ -138,9 +138,34 @@ public abstract class Addressable {
      * @param id The id of the dialog to get (e.g. 'examine' or 'use')
      * @return An optional containing a string to print as dialog. If no dialog with the given id exists, the optional is empty.
      */
+    @SuppressWarnings("unchecked") // comment this out when making changes; only the specially commented line should have a warning
     public Optional<String> getDialog(String id) {
         if (dialog.containsKey(id)) {
-            return Optional.of(String.format(dialog.get(id), name));
+            Object value = dialog.get(id);
+            String selectedDialog = "";
+
+            if (value instanceof String) {
+                selectedDialog = (String) value;
+            } else if (value instanceof List<?>) { 
+                // value is a List<List<Object>>, where List<Object>[0] = List<String> (flags), List<Object>[1] = String (dialog)
+                for (Object subValue: (List<?>) value) {
+                    if (subValue instanceof List<?>) {
+                        try {
+                            // at this point i'm just assuming that we've passed enough checks that it's good
+                            // we'll catch an error if it's thrown (this is the line that should have a warning)
+                            if (GameState.checkBoolFlags((List<String>) ((List<?>) subValue).get(0))) {
+                                // i.e. this dialog is valid to display based on flags
+                                selectedDialog = (String) ((List<?>) subValue).get(1);
+                                break; // we found our dialog we're done
+                            };
+                        } catch (IndexOutOfBoundsException | ClassCastException e) {
+                            // TODO: debug log
+                        }
+                    }
+                }
+            }
+
+            return Optional.of(String.format(selectedDialog, name));
         } else {
             return Optional.empty();
         }
@@ -153,7 +178,7 @@ public abstract class Addressable {
     public String examine() {
         executeActions("preExamine");
         executeActions("examine");
-        String rString = String.format(dialog.get("examine"), name);
+        String rString = getDialog("examine").orElse("");
         executeActions("postExamine");
         return rString;
     }

@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.rooms.Room;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -62,5 +63,43 @@ public class ItemTesting {
 
         // should be implicitly false as it is not set
         assertFalse(GameState.getFlagBool("example-item-unused-flag"));
+    }
+
+    @Test 
+    public void PlayerItemText() {
+        Room example2 = Room.getRoomById("example-room-2").orElse(null);
+
+        assertNotNull(example2);
+        GameState.currentRoom = example2;
+
+        // we can examine it on the ground
+        assertTrue(ActionParser.parseInput("x item").contains("You examine the"));
+
+        // we cannot use it on the ground
+        assertTrue(ActionParser.parseInput("use item").contains("You can't seem to figure out"));
+
+        // we can pick it up
+        assertTrue(ActionParser.parseInput("pickup item").contains("You pick up the"));
+
+        //  we can examine it in our inventory
+        assertTrue(ActionParser.parseInput("x item").contains("You examine the"));
+
+        // we can use it in our inventory
+        assertTrue(ActionParser.parseInput("use item").contains("Trying to use the example item"));
+    }
+
+    @Test 
+    public void FlagBasedText() {
+        Room example1 = Room.getRoomById("example-room-1").orElse(null);
+
+        assertNotNull(example1);
+        GameState.currentRoom = example1;
+
+        // ominous-flipped is false; the switch should be 'stuck'
+        assertTrue(ActionParser.parseInput("pull switch").contains("The switch seems stuck"));
+
+        // set ominous flipped true; then the switch should be 'already pulled'
+        GameState.setFlag("ominous-switch-pulled");
+        assertTrue(ActionParser.parseInput("pull switch").contains("You already pulled the switch"));
     }
 }

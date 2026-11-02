@@ -27,7 +27,7 @@ public class CombinedTesting {
         assertNotNull(GameState.currentRoom);
 
         // test the switch, it should fail
-        assertTrue(ActionParser.parseInput("use switch").contains("You can't seem to toggle"));
+        assertTrue(ActionParser.parseInput("use switch").contains("The switch seems stuck"));
 
         // move into room 2
         assertTrue(ActionParser.parseInput("go n").contains("You enter the"));
@@ -48,7 +48,7 @@ public class CombinedTesting {
         assertTrue(ActionParser.parseInput("use switch").contains("You toggle the"));
 
         // and now it shouldn't work
-        assertTrue(ActionParser.parseInput("pull switch").contains("You can't seem to toggle"));
+        assertTrue(ActionParser.parseInput("pull switch").contains("You already pulled the switch"));
 
         // use example item 1 again
         assertTrue(ActionParser.parseInput("use item").contains("Trying to use the example item"));
