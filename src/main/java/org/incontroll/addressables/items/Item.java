@@ -108,7 +108,7 @@ public class Item extends Addressable implements Usable, Pickupable {
         executeActions("prePickup");
         ActionResult ret = new ActionResult(false, getDialog("pickup-fail").orElse(""));
 
-        if (isGrabbable() && GameState.currentRoom != null && GameState.currentRoom.removeItem(this)) {
+        if (isGrabbable() && verifyFlags("pickup") && GameState.currentRoom != null && GameState.currentRoom.removeItem(this)) {
             executeActions("pickup");
             GameState.inventory.add(this);
             ret = new ActionResult(true, getDialog("pickup-succeed").orElse(""));
