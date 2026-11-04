@@ -1,0 +1,23 @@
+{
+    "id": "corn-key",
+    "name": "Corn-shaped key",
+    "aliases": ["corn", "corn-shaped", "key"],
+    "dialog": {
+        "use-succeed": "You unlock the corn-shaped lock with the corn-shaped key. ",
+        "use-fail": [
+            [["in-hub"], "The corn-shaped key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the corn-shaped key here. "]
+        ]
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "key-corn-used"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "in-hub",
+            "!key-corn-used"
+        ]
+    }
+}

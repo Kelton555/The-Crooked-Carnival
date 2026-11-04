@@ -1,0 +1,21 @@
+{
+    "id": "carnie-alley-1",
+    "name": "Carnie Alley",
+    "dialog": {
+
+    },
+    "neighbors": [
+        {
+            "id": "plaza-main",
+            "name": "The Plaza",
+            "dialog": {
+                "accessible-text": "There's an archway indicating the path to the plaza. "
+            },
+            "aliases": ["archway", "arch", "plaza", "hub"],
+            "customActionAliases": {
+                "use": ["follow"]
+            }
+        }
+    ],
+    "items": ["alley-key", "ferris-key", "fun-key", "zoo-key"]
+}

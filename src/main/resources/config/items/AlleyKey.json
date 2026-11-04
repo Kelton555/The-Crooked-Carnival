@@ -1,0 +1,23 @@
+{
+    "id": "alley-key",
+    "name": "Prize-wheel key",
+    "aliases": ["Prize", "wheel", "Prize-wheel", "key"],
+    "dialog": {
+        "use-succeed": "You unlock a wheel-shaped lock with the prize-wheel-shaped key. ",
+        "use-fail": [
+            [["in-hub"], "The prize-wheel-shaped key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the prize-wheel-shaped key here. "]
+        ]
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "key-alley-used"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "in-hub",
+            "!key-alley-used"
+        ]
+    }
+}

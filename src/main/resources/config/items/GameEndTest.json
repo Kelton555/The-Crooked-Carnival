@@ -1,0 +1,10 @@
+{
+    "id": "game-end-test-item",
+    "name": "the game ender",
+    "aliases": ["kill", "end", "game"],
+    "actions": {
+        "use": [
+            ["endGame"]
+        ]
+    }
+}

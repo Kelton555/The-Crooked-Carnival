@@ -1,0 +1,26 @@
+{
+    "id": "ferris-key",
+    "name": "Ferris Wheel key",
+    "aliases": ["ferris", "wheel", "key"],
+    "dialog": {
+        "use-succeed": "You unlock a wheel shaped lock with the Ferris Wheel key. ",
+        "use-fail": [
+            [["in-hub"], "The Ferris Wheel key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the Ferris Wheel key here. "]
+        ],
+        "pickup-fail": "You cannot yet acquire the Ferris Wheel key. You are not worthy. ",
+        "pickup-succeed": "You pick up the Ferris Wheel key. It's time to leave. "
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "key-ferris-used"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "in-hub",
+            "!key-ferris-used"
+        ],
+        "pickup": ["key-corn-used", "key-fun-used", "key-zoo-used", "key-alley-used"]
+    }
+}

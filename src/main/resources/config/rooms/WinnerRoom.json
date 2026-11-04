@@ -1,0 +1,12 @@
+{
+    "id": "winner-room",
+    "name": "Winner room",
+    "dialog": {
+        "enter-succeed": "Congratulations, you escaped the carnival! "
+    },
+    "actions": {
+        "postEnterRoom": [
+            ["endGame"]
+        ]
+    }
+}
