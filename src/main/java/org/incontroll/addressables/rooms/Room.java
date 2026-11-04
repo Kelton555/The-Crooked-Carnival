@@ -31,7 +31,8 @@ public class Room extends Addressable implements Enterable {
     private List<Neighbor> neighbors = new LinkedList<>();
     public static class Neighbor extends Addressable implements Enterable {
         public Neighbor() {
-
+            dialog.put("enter-succeed", "You enter the %s. ");
+            dialog.put("enter-fail", "You fail to enter the %s. ");
         }
 
         public boolean hideIfInaccessible = false;
