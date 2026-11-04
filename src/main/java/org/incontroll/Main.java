@@ -38,7 +38,7 @@ public class Main
             System.out.println(ActionParser.parseInput(userInput));
 
             // if the player died, the game exits
-            if (!GameState.alive) {
+            if (!GameState.gameActive) {
                 break;
             }
         }

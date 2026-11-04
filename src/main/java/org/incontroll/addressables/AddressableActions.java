@@ -135,6 +135,16 @@ public class AddressableActions {
     }
 
     /**
+     * Ends the game by disabling further play; program will exit after the end of the turn
+     * @return True
+     */
+    public static Boolean endGame() {
+        GameState.gameActive = false;
+
+        return true;
+    }
+
+    /**
      * Helper function to get an action method corresponding to the method name and parameters
      *  Preferentially returns a method with exactly matching parameter types; will return a method that takes
      *  base types if that's all it finds
@@ -212,6 +222,13 @@ public class AddressableActions {
         return null;
     }
 
+    /**
+     * Executes an action from a list of objects describing it
+     * The first element is a string with the action name, following elements are parameters
+     *   dependent on the action selected
+     * @param action Object list describing action to take
+     * @return The return value of the action; generally true for success, false for failure
+     */
     public static boolean executeAction(List<Object> action) {
         try {
             List<Class<?>> paramTypes = new LinkedList<>();
