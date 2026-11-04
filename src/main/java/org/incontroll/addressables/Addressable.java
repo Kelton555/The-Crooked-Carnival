@@ -51,7 +51,7 @@ public abstract class Addressable {
 
     // used by config loader internally; sets up default values
     protected Addressable() {
-        dialog.put("examine", "There's nothing special about the %s.");
+        dialog.put("examine", "There's nothing special about the %s. ");
     }
 
     // Used by config loader internally

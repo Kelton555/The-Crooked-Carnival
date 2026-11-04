@@ -75,8 +75,8 @@ public class Room extends Addressable implements Enterable {
 
     // only used in makeRoom()
     private Room(String id) {
-        dialog.put("enter-succeed", "You enter the %s.");
-        dialog.put("enter-fail", "You fail to enter the %s.");
+        dialog.put("enter-succeed", "You enter the %s. ");
+        dialog.put("enter-fail", "You fail to enter the %s. ");
         this.id = id;
     }
 

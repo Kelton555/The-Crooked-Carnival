@@ -23,7 +23,7 @@ public class Monster extends Addressable implements Talkable {
 
     // only to be called by makeMonster, used by config loader
     private Monster(String id) {
-        dialog.put("talk", "Hello, my name is %s.");
+        dialog.put("talk", "\"Hello, my name is %s. \"");
         this.id = id;
     }
     
