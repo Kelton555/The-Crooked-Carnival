@@ -1,0 +1,23 @@
+{
+    "id": "fun-key",
+    "name": "Mirror key",
+    "aliases": ["mirror", "key"],
+    "dialog": {
+        "use-succeed": "You unlock the mirror lock with the mirror key. ",
+        "use-fail": [
+            [["in-hub"], "The mirror key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the mirror key here. "]
+        ]
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "key-fun-used"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "in-hub",
+            "!key-fun-used"
+        ]
+    }
+}

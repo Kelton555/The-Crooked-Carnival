@@ -1,0 +1,23 @@
+{
+    "id": "zoo-key",
+    "name": "Animal key",
+    "aliases": ["animal", "key"],
+    "dialog": {
+        "use-succeed": "You unlock the animal lock with the animal key. ",
+        "use-fail": [
+            [["in-hub"], "The animal key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the animal key here. "]
+        ]
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "key-zoo-used"]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "in-hub",
+            "!key-zoo-used"
+        ]
+    }
+}

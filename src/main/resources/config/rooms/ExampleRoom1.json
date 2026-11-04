@@ -12,6 +12,14 @@
                 "accessible-text": "There's an opening to the north that you might be able to squeeze through. "
             },
             "aliases": ["north", "up", "n", "opening", "northern"] 
+        },
+        {
+            "id": "plaza-main",
+            "name": "The Plaza",
+            "dialog": {
+                "accessible-text": "There's a mystical doorway to the hub of a carnival. "
+            },
+            "aliases": ["doorway", "carnival", "hub"]
         }
     ],
     "items": [
