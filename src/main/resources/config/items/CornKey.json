@@ -10,6 +10,9 @@
         ]
     },
     "actions": {
+        "pickup": [
+            ["setFlag", "maze-key-collected"]
+        ],
         "use": [
             ["setFlag", "key-corn-used"]
         ]

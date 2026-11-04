@@ -1,0 +1,24 @@
+{
+    "name": "Corn Maze Center",
+    "id": "corn-maze-center",
+    "dialog": {
+        "enter-succeed": "As you get closer, the corn parts way until you are left standing in a circular clearing. A key rests on a stump, like its been waiting for you to arrive. ",
+        "examine": "The corn parts before you, revealing a path back to the plaza. "
+    },
+    "items": ["corn-key"],
+    "neighbors": [
+        {
+            "id": "plaza-main",
+            "name": "Parted Corn",
+            "aliases": ["path", "exit", "parting", "plaza"],
+            "dialog": {
+                "accessible-text": "The path provides safe passage back to the plaza. ",
+                "inaccessible-text": "The key becons you back to it. You feel an unnatural urge to pick it up. ",
+                "enter-fail": "The key is unhappy that you tried to leave it behind... Don't do it again. "
+            },
+            "requiredFlags": {
+                "enterRoom": ["maze-key-collected"]
+            }
+        }
+    ]
+}
