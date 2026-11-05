@@ -74,6 +74,19 @@
                 ]
             },
             "aliases": ["carnie", "alley", "archway", "arch"]
+        },
+        {
+            "id": "corn-maze",
+            "name": "Corn Maze Enterance",
+            "aliases": ["maze"],
+            "dialog": {
+                "accessible-text": "A weathered sign, too damaged to read, dangles from an old scarecrow marks the enterance of the corn maze. "
+            },
+            "actions": {
+                "enterRoom": [
+                    ["setFlag", "in-hub", false]
+                ]
+            }
         }
     ],
     "actions": {
@@ -81,5 +94,5 @@
             ["setFlag", "in-hub"]
         ]
     },
-    "items": ["corn-key"]
+    "items": []
 }

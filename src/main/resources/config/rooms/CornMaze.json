@@ -1,0 +1,93 @@
+{
+    "name": "Corn Maze",
+    "id": "corn-maze",
+    "dialog": {
+        "enter-succeed": "The corn looms over you like an organic corridor. The path ahead splits into two junctions, one left, one right. ",
+        "examine": [
+            [
+                ["maze-center-reached"],
+                "As you trudge down the path, you see the stocks give way to an opening. You've reached the center. "
+            ],
+            [
+                [],
+                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the left. "
+            ]
+        ]
+    },
+    "actions": {
+        "enterRoom": [
+            [
+                "ifFlags",
+                ["!maze-initialized"],
+                ["setFlag", "maze-correct-turns", 0]
+            ],
+            [
+                "ifFlags",
+                ["!maze-initialized"],
+                ["setFlag", "maze-wrong-turns", 0]
+            ],
+            ["setFlag", "maze-initialized"]
+        ]
+    },
+    "neighbors": [
+        {
+            "id" : "corn-maze",
+            "name": "Left Path",
+            "aliases": ["left", "l"],
+            "dialog": {
+                "accessible-text": "A narrow path to your left. "
+            },
+            "actions": {
+                "enterRoom": [
+                    [
+                        "ifFlags",
+                        ["!maze-center-reached"],
+                        ["incrementFlag", "maze-correct-turns"]
+                    ],
+                    [
+                        "flagGreaterThan",
+                        "maze-correct-turns",
+                        4,
+                        ["setFlag", "maze-center-reached"]
+                    ]
+                ]
+            }
+        },
+                {
+            "id" : "corn-maze",
+            "name": "Right Path",
+            "aliases": ["right", "r"],
+            "dialog": {
+                "accessible-text": "A narrow path to your right. "
+            },
+            "actions": {
+                "enterRoom": [
+                    [
+                        "ifFlags",
+                        ["!maze-center-reached"],
+                        ["incrementFlag", "maze-wrong-turns"]
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "corn-maze-center",
+            "name": "Center Clearing",
+            "aliases": ["center", "clearing"],
+            "hideIfInaccessible": true,
+            "dialog": {
+                "accessible-text": [
+                    [
+                        ["maze-center-reached"],
+                        "An opening in the corn leads to a center clearing. "
+                    ],
+                    [[], ""]
+                ],
+                "enter-fail": "You've yet to find the center of the maze. "
+            },
+            "requiredFlags": {
+                "enterRoom": ["maze-center-reached"]
+            }
+        }
+    ]
+}
