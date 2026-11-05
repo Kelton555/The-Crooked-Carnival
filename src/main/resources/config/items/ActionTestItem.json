@@ -1,0 +1,11 @@
+{
+    "id": "action-test-item",
+    "name": "Action Test item",
+    "actions": {
+        "use": [
+            ["flagLessThan", "test-number", 10, ["setFlag", "test-number-lt10"]],
+            ["flagGreaterThan", "test-number", 10, ["setFlag", "test-number-gt10"]],
+            ["flagEqualTo", "test-number", 10.25, ["setFlag", "test-number-equals-10.25"]]
+        ]
+    }
+}
