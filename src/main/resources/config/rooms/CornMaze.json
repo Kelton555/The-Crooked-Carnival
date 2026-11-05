@@ -2,7 +2,7 @@
     "name": "Corn Maze",
     "id": "corn-maze",
     "dialog": {
-        "enter-succeed": "The corn looms over you like an organic corridor. The path ahead splits into two junctions, one left, one right. ",
+        "enter-succeed": "The corn looms over you like an organic corridor. The path ahead splits into two junctions, one <?ROOM>left<?END>, one <?ROOM>right<?END>. ",
         "examine": [
             [
                 ["maze-center-reached"],
@@ -35,7 +35,7 @@
             "name": "Left Path",
             "aliases": ["left", "l"],
             "dialog": {
-                "accessible-text": "A narrow path to your left. "
+                "accessible-text": "A narrow path to your <?ROOM>left<?END>. "
             },
             "actions": {
                 "enterRoom": [
@@ -58,7 +58,7 @@
             "name": "Right Path",
             "aliases": ["right", "r"],
             "dialog": {
-                "accessible-text": "A narrow path to your right. "
+                "accessible-text": "A narrow path to your <?ROOM>right<?END>. "
             },
             "actions": {
                 "enterRoom": [
@@ -79,7 +79,7 @@
                 "accessible-text": [
                     [
                         ["maze-center-reached"],
-                        "An opening in the corn leads to a center clearing. "
+                        "An opening in the corn leads to a <?ROOM>center<?END> clearing. "
                     ],
                     [[], ""]
                 ],

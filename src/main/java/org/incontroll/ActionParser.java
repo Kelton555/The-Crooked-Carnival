@@ -26,6 +26,21 @@ public class ActionParser {
     //   keys are various words that map to the internal action name (which maps to itself)
     private static Map<String, String> aliases = new HashMap<>();
 
+    private static final String ITEM_COLOR = "\u001B[31m"; // red
+    private static final String INTERACTABLE_COLOR = "\u001B[32m"; // green
+    private static final String ROOM_COLOR = "\u001B[34m"; // blue
+    private static final String MONSTER_COLOR = "\u001B[35m"; // purple
+
+    private static final String COLOR_RESET = "\u001B[0m";
+
+    private static String addColorCodes(String toAdd) {
+        return toAdd.replace("<?ITEM>",ITEM_COLOR)
+            .replace("<?INTERACT>", INTERACTABLE_COLOR)
+            .replace("<?ROOM>", ROOM_COLOR)
+            .replace("<?MONSTER>", MONSTER_COLOR)
+            .replace("<?END>", COLOR_RESET);
+    }
+
     // dialog for the help message
     private static String helpDialog = 
     "Help menu:\n"
@@ -46,8 +61,16 @@ public class ActionParser {
     + "    You can see the items currently in your inventory\n"
     + "  7. Help\n"
     + "    You can bring up this help message\n"
+    + "  8. Quit game\n"
+    + "    You can exit the game, quitting the program.\n"
     + "\n"
-    + "If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.";
+    + "Colored text is used to indicate specific elements you can interact with:\n"
+    + "  <?ITEM>Red<?END> for grabbable items\n"
+    + "  <?INTERACT>Green<?END> for interactable elements\n"
+    + "  <?ROOM>Blue<?END> for adjacent rooms\n"
+    + "  <?MONSTER>Purple<?END> for monsters\n"
+    + "\n"
+    + "If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message removing any ambiguity.";
 
     // used if conflicting or no action words are parsed in a given input
     private static String dontKnowAction = "I'm not sure what you want to do.";
@@ -131,7 +154,7 @@ public class ActionParser {
         // Now we can sanity check our results
         if (nouns.size() > 1) {
             // if there are multiple nouns, we can't know what the player wants for sure
-            return "I'm not sure what you're referring to.";
+            return "I'm confused which you're referring to.";
         }
 
         // if there's only one noun, we use that
@@ -171,7 +194,8 @@ public class ActionParser {
         // Now we can run a singular action based on a singular noun
 
         String returned = executeAction(action, noun);
-        return "\nTurn " + GameState.turn + ":\n" + returned;
+        returned = addColorCodes(returned);
+        return "\nTurn " + GameState.turn + ":\n" + returned + COLOR_RESET;
     }
 
     // Each action has been separated into its own method called through reflection
