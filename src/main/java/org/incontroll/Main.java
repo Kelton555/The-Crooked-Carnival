@@ -21,28 +21,26 @@ public class Main
         System.out.println("Enter \"Quit game\" at any time to exit the game\n\nTurn 0:");
         System.out.println(GameState.currentRoom.examine());
 
-        String userInput = "";
+        String userInput;
 
-        Scanner inputScnr = new Scanner(System.in);
-
-        // this is a small loop that should be simple to reason about
-        //   i believe it's ok to be while true
-        while (true) {
-            userInput = inputScnr.nextLine();
-
-            if ("Quit game".equalsIgnoreCase(userInput)) {
-                break; // exit the game loop and leave
-            }
-
-            // parse the user's input, execute actions, and print the returned string
-            System.out.println(ActionParser.parseInput(userInput));
-
-            // if the player died, the game exits
-            if (!GameState.gameActive) {
-                break;
+        try (Scanner inputScnr = new Scanner(System.in)) {
+            // this is a small loop that should be simple to reason about
+            //   i believe it's ok to be while true
+            while (true) {
+                userInput = inputScnr.nextLine();
+                
+                if ("Quit game".equalsIgnoreCase(userInput)) {
+                    break; // exit the game loop and leave
+                }
+                
+                // parse the user's input, execute actions, and print the returned string
+                System.out.println(ActionParser.parseInput(userInput));
+                
+                // if the player died, the game exits
+                if (!GameState.gameActive) {
+                    break;
+                }
             }
         }
-
-        inputScnr.close();
     }
 }

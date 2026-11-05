@@ -27,7 +27,7 @@ public class ActionParser {
     private static Map<String, String> aliases = new HashMap<>();
 
     // dialog for the help message
-    private static String helpDialog = 
+    private static final String HELP_DIALOG = 
     "Help menu:\n"
     + "Your goal is to escape the carnival.\n"
     + "\n"
@@ -50,7 +50,7 @@ public class ActionParser {
     + "If your desired action cannot be understood, you will often be asked to clarify something. Restate your full message in a more clear manner.";
 
     // used if conflicting or no action words are parsed in a given input
-    private static String dontKnowAction = "I'm not sure what you want to do.";
+    private static final String DONT_KNOW_ACTION = "I'm not sure what you want to do.";
 
     // only for use for unit testing
     @SuppressWarnings("unused")
@@ -61,6 +61,7 @@ public class ActionParser {
 
     private static ActionParser singleton = null;
     // private constructor for a singleton, only to be called on startup by config loader
+    @SuppressWarnings("unused")
     private ActionParser() {
         if (singleton != null) {
             throw new DuplicateInitException("ActionParser initialized twice!");
@@ -71,6 +72,7 @@ public class ActionParser {
 
     // private setter used to set aliases for verbs using config
     @JsonAnySetter
+    @SuppressWarnings("unused")
     private void setAliases(String action, List<String> aliasList) {
         String lAction = action.toLowerCase();
         aliases.put(lAction, lAction);
@@ -120,7 +122,7 @@ public class ActionParser {
                     action = dAction;
                 } else if (!dAction.equals(action)) {
                     // multiple different verbs in the same input
-                    return dontKnowAction;
+                    return DONT_KNOW_ACTION;
                 }
             } else {
                 // otherwise add any matching accessible objects to our noun set
@@ -156,14 +158,14 @@ public class ActionParser {
             for (String word : userInput.toLowerCase().split(" ")) {
                 String newAction = aliasNoun.getActionFromAlias(word).orElse(action);
                 if (action != null && !action.equals(newAction)) {
-                    return dontKnowAction;
+                    return DONT_KNOW_ACTION;
                 }
                 action = newAction;
             }
 
             // at the end, if the action is still null, we still don't know what to do
             if (action == null) {
-                return dontKnowAction;
+                return DONT_KNOW_ACTION;
             }
         }
 
@@ -215,7 +217,7 @@ public class ActionParser {
     // doesn't consume a turn; noun may be null
     @SuppressWarnings("unused")
     private static String _action_help(Addressable noun) {
-        return helpDialog;
+        return HELP_DIALOG;
     }
 
     // lets the user talk to certain monsters
@@ -277,7 +279,7 @@ public class ActionParser {
     // the noun may be null
     @SuppressWarnings("unused")
     private static String _action_inventory(Addressable noun) {
-        if (GameState.inventory.size() == 0) {
+        if (GameState.inventory.isEmpty()) {
             return "You aren't holding anything.";
         } else {
             StringBuilder sb = new StringBuilder();

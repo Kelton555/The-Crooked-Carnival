@@ -25,15 +25,18 @@ public abstract class Addressable {
     // a map from an action type to a list of lists of objects of actions to execute
     //   e.g. for an item {use: [[setFlag, used], [modifyCatchChance, -1]]}
     @JsonDeserialize 
+    @SuppressWarnings("FieldMayBeFinal")
     private Map<String, List<List<Object>>> actions = new HashMap<>();
 
     // a map from an action type to a list of strings referring to flags
     // these flags must hold truthful values (or be negated by ! prefix and hold untruthful values)
     // for an action to be allowed (under default implementation)
     @JsonDeserialize
+    @SuppressWarnings("FieldMayBeFinal")
     private Map<String, List<String>> requiredFlags = new HashMap<>();
 
     // custom action aliases for a specific object
+    @SuppressWarnings("FieldMayBeFinal")
     private Map<String, String> customActionAliases = new HashMap<>();
 
     // used by config loader
