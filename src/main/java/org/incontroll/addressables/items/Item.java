@@ -31,9 +31,11 @@ public class Item extends Addressable implements Usable, Pickupable {
     }
 
     // whether the item can be picked up into inventory
+    @SuppressWarnings("FieldMayBeFinal")
     private boolean grabbable = true;
 
     // whether the item can be used from the ground
+    @SuppressWarnings("FieldMayBeFinal")
     private boolean usableOnGround = false;
 
     // will only be used by makeItem()
@@ -49,6 +51,7 @@ public class Item extends Addressable implements Usable, Pickupable {
     // used by config loader to make each item once
     //  and add it to the static map without issues
     @JsonCreator
+    @SuppressWarnings("unused")
     private static Item makeItem(@JsonProperty("id") String id) {
         id = id.toLowerCase();
 
@@ -86,6 +89,7 @@ public class Item extends Addressable implements Usable, Pickupable {
      * Uses the item if flag requirements are met, potentially updating game state
      * @return An action result containing information on whether the use succeeded and a message to player
      */
+    @Override
     public ActionResult use() {
         executeActions("preUse");
         ActionResult ret = new ActionResult(false, getDialog("use-fail").orElse(""));
@@ -104,6 +108,7 @@ public class Item extends Addressable implements Usable, Pickupable {
      * Returns an ActionResult with a message to the player and a boolean field indicating whether the item was picked up or not
      * @return
      */
+    @Override
     public ActionResult pickup() {
         executeActions("prePickup");
         ActionResult ret = new ActionResult(false, getDialog("pickup-fail").orElse(""));
