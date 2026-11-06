@@ -35,19 +35,19 @@ public class BlackjackMonster extends Monster {
             public Card(char suitChar, String card) {
                 switch (suitChar) {
                     case 'H', 'h' -> {
-                        suit = "♥";
+                        suit = "H";
                         colorFormat = RED;
                     }
                     case 'S', 's' -> {
-                        suit = "♠";
+                        suit = "S";
                         colorFormat = BLACK;
                     }
                     case 'D', 'd' -> {
-                        suit = "♦";
+                        suit = "D";
                         colorFormat = RED;
                     }
                     case 'C', 'c' -> {
-                        suit = "♣";
+                        suit = "C";
                         colorFormat = BLACK;
                     }
                 }
