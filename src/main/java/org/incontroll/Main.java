@@ -18,8 +18,9 @@ public class Main
         GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
 
         System.out.println("Welcome to The Crooked Carnival");
-        System.out.println("Enter \"Quit game\" at any time to exit the game\n\nTurn 0:");
-        System.out.println(ActionParser.addColorCodes(GameState.currentRoom.examine()));
+        System.out.println("Enter \"Quit game\" at any time to exit the game");
+        System.out.println("Enter \"Help\" at any time to display the help menu");
+        System.out.println(ActionParser.parseInput("x"));
 
         String userInput;
 
