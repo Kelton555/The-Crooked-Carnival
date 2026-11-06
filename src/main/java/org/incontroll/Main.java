@@ -19,7 +19,7 @@ public class Main
 
         System.out.println("Welcome to The Crooked Carnival");
         System.out.println("Enter \"Quit game\" at any time to exit the game\n\nTurn 0:");
-        System.out.println(ActionParser.parseInput("x"));
+        System.out.println(ActionParser.addColorCodes(GameState.currentRoom.examine()));
 
         String userInput;
 

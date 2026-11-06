@@ -33,7 +33,13 @@ public class ActionParser {
 
     private static final String COLOR_RESET = "\u001B[0m";
 
-    private static String addColorCodes(String toAdd) {
+    /**
+     * Inputs a string with formatting codes like "<?ITEM>" and returns
+     * the string with those codes replaced with formatting characters
+     * @param toAdd String to add formatting characters to
+     * @return String with formatting characters replacing the readable codes
+     */
+    public static String addColorCodes(String toAdd) {
         return toAdd.replace("<?ITEM>",ITEM_COLOR)
             .replace("<?INTERACT>", INTERACTABLE_COLOR)
             .replace("<?ROOM>", ROOM_COLOR)
