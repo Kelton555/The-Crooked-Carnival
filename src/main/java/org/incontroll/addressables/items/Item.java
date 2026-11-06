@@ -38,7 +38,7 @@ public class Item extends Addressable implements Usable, Pickupable {
 
     // will only be used by makeItem()
     private Item(String id) {
-        dialog.put("use-succeed", "You can't seem to figure out how to use the %s. ");
+        dialog.put("use-succeed", "You use the %s. ");
         dialog.put("use-fail", "You can't seem to figure out how to use the %s. ");
         dialog.put("pickup-succeed", "You pick up the %s. ");
         dialog.put("pickup-fail", "You can't manage to pick up the %s. ");

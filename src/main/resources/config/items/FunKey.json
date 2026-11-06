@@ -7,7 +7,8 @@
         "use-fail": [
             [["in-hub"], "The mirror key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the mirror key here. "]
-        ]
+        ],
+        "in-room": "There's a <?ITEM>Mirror<?END> key in the room with you. "
     },
     "actions": {
         "use": [

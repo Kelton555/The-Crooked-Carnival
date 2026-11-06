@@ -10,7 +10,7 @@
             [["ominous-switch-pulled"], "You already pulled the switch and it locked itself. "],
             [[], "Default use-fail would go here; this is unused because, by the law of the excluded middle, one of the two earlier dialogs triggers. "]
         ],
-        "in-room": "There's an ominous switch on the east wall. "
+        "in-room": "There's an ominous <?INTERACT>switch<?END> on the east wall. "
     },
     "grabbable": false,
     "usableOnGround": true,

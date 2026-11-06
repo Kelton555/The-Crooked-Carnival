@@ -5,7 +5,7 @@
     "dialog": {
         "examine": "You examine the example item. It's not very interesting. ",
         "use-succeed": "Trying to use the example item only ends up making you an example. ",
-        "in-room": "On the floor in the corner of the room you see an Example Item. "
+        "in-room": "On the floor in the corner of the room you see an Example <?ITEM>Item<?END>. "
     },
     "actions": {
         "use": [
