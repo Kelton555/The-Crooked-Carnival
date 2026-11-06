@@ -9,6 +9,8 @@ import org.incontroll.addressables.rooms.Room;
  */
 public class Main 
 {
+    public static final Scanner USER_INPUT = new Scanner(System.in);
+
     public static void main( String[] args )
     {
         // load all the config before starting the game
@@ -24,24 +26,23 @@ public class Main
 
         String userInput;
 
-        try (Scanner inputScnr = new Scanner(System.in)) {
-            // this is a small loop that should be simple to reason about
-            //   i believe it's ok to be while true
-            while (true) {
-                userInput = inputScnr.nextLine();
-                
-                if ("Quit game".equalsIgnoreCase(userInput)) {
-                    break; // exit the game loop and leave
-                }
-                
-                // parse the user's input, execute actions, and print the returned string
-                System.out.println(ActionParser.parseInput(userInput));
-                
-                // if the player died, the game exits
-                if (!GameState.gameActive) {
-                    break;
-                }
+        // this is a small loop that should be simple to reason about
+        //   i believe it's ok to be while true
+        while (true) {
+            userInput = USER_INPUT.nextLine();
+
+            if ("Quit game".equalsIgnoreCase(userInput)) {
+                break; // exit the game loop and leave
+            }
+
+            // parse the user's input, execute actions, and print the returned string
+            System.out.println(ActionParser.parseInput(userInput));
+
+            // if the player died, the game exits
+            if (!GameState.gameActive) {
+                break;
             }
         }
+
     }
 }

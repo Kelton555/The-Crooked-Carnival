@@ -13,7 +13,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Monster extends Addressable implements Talkable {
-    private static Map<String, Monster> monsters = new HashMap<>();
+    protected static Map<String, Monster> monsters = new HashMap<>();
 
     // only to be used for unit testing
     @SuppressWarnings("unused")
@@ -22,8 +22,9 @@ public class Monster extends Addressable implements Talkable {
     }
 
     // only to be called by makeMonster, used by config loader
-    private Monster(String id) {
+    protected Monster(String id) {
         dialog.put("talk", "\"Hello, my name is %s. \"");
+        dialog.put("in-room", "There's a %s in the room with you. ");
         this.id = id;
     }
     

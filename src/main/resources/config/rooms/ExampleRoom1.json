@@ -24,5 +24,8 @@
     ],
     "items": [
         "example-item-2"
+    ],
+    "monsters": [
+        "blackjack-monster"
     ]
 }

@@ -7,6 +7,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.monsters.BlackjackMonster;
 import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;
@@ -51,9 +52,15 @@ public class ConfigLoader {
         }
         loaded = true;
 
+        // load actions
         loadObject("/config/Actions.json", ActionParser.class);
+
+        // load items
         loadConfigDir("/config/items/", Item.class);
+
+        // load monsters
         loadConfigDir("/config/monsters/", Monster.class);
+        BlackjackMonster.makeBlackjackMonster();
 
         // note that rooms need to be loaded after items and monsters since they can contain both of those
         // and may attempt to grab references when created
