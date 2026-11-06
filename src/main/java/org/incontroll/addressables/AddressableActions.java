@@ -183,7 +183,7 @@ public class AddressableActions {
             }
         }
 
-        if (candidates.size() == 0) {
+        if (candidates.isEmpty()) {
             // we found NOTHING!!!
             throw new NoSuchMethodException(String.format("Method '%s' doesn't exist", methodName));
         } else if (candidates.size() == 1) {
@@ -242,7 +242,7 @@ public class AddressableActions {
             }
 
             String methodName = (String) action.get(0);
-            Class<?>[] methodParamTypes = paramTypes.toArray(new Class<?>[0]);
+            Class<?>[] methodParamTypes = paramTypes.toArray(Class<?>[]::new);
 
             Method toCall = getActionMethod(methodName, methodParamTypes);
 

@@ -3,6 +3,7 @@ package org.incontroll;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.incontroll.addressables.items.Item;
@@ -16,7 +17,7 @@ import tools.jackson.databind.exc.ValueInstantiationException;
 public class ConfigLoader {
     private static boolean loaded = false;
 
-    private static ObjectMapper mapper = new ObjectMapper();
+    private static final ObjectMapper mapper = new ObjectMapper();
     
     private static void loadObject(String filePath, Class<?> destClass) {
         try {
@@ -129,7 +130,7 @@ public class ConfigLoader {
             gameUnload.invoke(null);
             
             loaded = false;
-        } catch (Exception e) {
+        } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
             System.out.println(e);
         }
     }

@@ -7,7 +7,8 @@
         "use-fail": [
             [["in-hub"], "The prize-wheel-shaped key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the prize-wheel-shaped key here. "]
-        ]
+        ],
+        "in-room": "There's a <?ITEM>Prize<?END> Wheel key in the room with you. "
     },
     "actions": {
         "use": [

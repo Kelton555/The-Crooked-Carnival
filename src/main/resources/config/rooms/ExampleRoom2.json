@@ -10,8 +10,8 @@
             "name": "South Opening",
             "hideIfInaccessible": true,
             "dialog": {
-                "accessible-text": "There's an opening to the south that you might be able to squeeze through. ",
-                "inaccessible-text": "You have a feeling that an opening may appear if you use an item. "
+                "accessible-text": "There's an opening to the <?ROOM>south<?END> that you might be able to squeeze through. ",
+                "inaccessible-text": "You have a feeling that an <?ROOM>opening<?END> may appear if you use an item. "
             },
             "requiredFlags": {
                 "enterRoom": ["example-item-used-1"]
@@ -27,8 +27,8 @@
                     [["ominous-switch-pulled"], "The door is slightly ajar, you can see the extremities of a complicated mechanism in the wall where it latches. "],
                     [[], "<<Always include a default case for safety.>> "]
                 ],
-                "accessible-text": "There's an unlocked door to the north. ",
-                "inaccessible-text": "There's a locked door to the north. ",
+                "accessible-text": "There's an unlocked door to the <?ROOM>north<?END>. ",
+                "inaccessible-text": "There's a locked door to the <?ROOM>north<?END>. ",
                 "enter-fail": "You try to enter the locked door, but it doesn't budge. "
             },
             "requiredFlags": {
