@@ -29,7 +29,7 @@ public class BlackjackMonster extends Monster {
 
             private String colorFormat;
             private static final String RED = "\u001B[31m"; // blue background: \u001B[44m
-            private static final String BLACK = ""; // black text: \u001B[30m
+            private static final String BLACK = "\u001B[34m"; // black text: \u001B[30m
             private static final String END = "\u001B[0m";
 
             public Card(char suitChar, String card) {
