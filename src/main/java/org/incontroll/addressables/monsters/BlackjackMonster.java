@@ -6,6 +6,7 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.incontroll.ActionResult;
+import org.incontroll.GameState;
 import org.incontroll.Main;
 
 public class BlackjackMonster extends Monster {
@@ -128,6 +129,22 @@ public class BlackjackMonster extends Monster {
             return total;
         }
 
+        private void modifyWinnings(int playerTotal, int dealerTotal) {
+            if (playerTotal > 21) {
+                // player busts, lose bet
+                GameState.addToFlag("_blackjack-winnings", -100.00);
+            } else if (playerTotal == 21 && dealerTotal != 21) {
+                // player blackjacks and dealer doesn't, 1.5x bet
+                GameState.addToFlag("_blackjack-winnings", 150.00);
+            } else if (playerTotal > dealerTotal || dealerTotal > 21) {
+                // player beats dealer without blackjack or dealer busts, 1x bet
+                GameState.addToFlag("_blackjack-winnings", 100.00);
+            } else if (dealerTotal > playerTotal) {
+                // dealer beats player, lose bet
+                GameState.addToFlag("_blackjack-winnings", -100.00);
+            }
+        }
+
         private void endGame() {
             active = false;
             int playerTotal = getTotal(player);
@@ -143,6 +160,7 @@ public class BlackjackMonster extends Monster {
                 waitSeconds(1);
                 System.out.println("\"Looks like you went bust kid, let's play another round.\"");
                 waitSeconds(1);
+                modifyWinnings(playerTotal, 0);
                 return;
             }
 
@@ -160,6 +178,8 @@ public class BlackjackMonster extends Monster {
             int dealerTotal = getTotal(dealer);
             System.out.println(" (" + dealerTotal + ")");
             waitSeconds(1);
+
+            modifyWinnings(playerTotal, dealerTotal);
 
             if (dealerTotal > 21) {
                 System.out.println("\"Darn it all!!! I'll win next time!!!\"");
@@ -267,11 +287,16 @@ public class BlackjackMonster extends Monster {
         executeActions("preTalk");
         executeActions("talk");
 
+        if (GameState.getFlag("_blackjack-winnings") == null) {
+            GameState.setFlag("_blackjack-winnings", (Double) 0.00);
+        }
+
         System.out.println("\"Let's play some blackjack, kid\"");
 
         boolean blackJacking = true;
         while (blackJacking) {
             System.out.println("\n-*-*-Blackjack!!!-*-*-");
+            System.out.printf("Your winnings: %.2f Monster Bucks%n", GameState.getFlag("_blackjack-winnings"));
             System.out.println("(Type 'q' at any time to exit)");
 
             BlackjackGame bGame = new BlackjackGame();
