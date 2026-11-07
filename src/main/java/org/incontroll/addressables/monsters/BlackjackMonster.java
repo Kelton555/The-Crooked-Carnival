@@ -132,6 +132,7 @@ public class BlackjackMonster extends Monster {
             active = false;
             int playerTotal = getTotal(player);
             
+            System.out.println();
             System.out.print("You have:");
             for (Card c: player) {
                 System.out.print(" " + c);
@@ -141,11 +142,6 @@ public class BlackjackMonster extends Monster {
             if (playerTotal > 21) {
                 waitSeconds(1);
                 System.out.println("\"Looks like you went bust kid, let's play another round.\"");
-                waitSeconds(1);
-                return;
-            } else if (playerTotal == 21) {
-                waitSeconds(1);
-                System.out.println("\"Very well played, kid. Let's go again\"");
                 waitSeconds(1);
                 return;
             }
@@ -172,11 +168,23 @@ public class BlackjackMonster extends Monster {
             }
 
             if (dealerTotal > playerTotal) {
-                System.out.println("\"Looks like I won it, how about another round?\"");
+                if (dealerTotal == 21) {
+                    System.out.println("\"Wahooo it's BLACKJACK for me!!!\"");
+                } else {
+                    System.out.println("\"Looks like I won it, how about another round?\"");
+                }
             } else if (dealerTotal == playerTotal) {
-                System.out.println("\"It seems we've got ourselves a tie. How about a tie-breaker?\"");
-            } else {
-                System.out.println("\"Well played, kid. Let's go again.\"");
+                if (dealerTotal == 21) {
+                    System.out.println("\"Looks like we've got ourselves a double blackjack. How about a tie-breaker?\"");
+                } else {
+                    System.out.println("\"It seems we've got ourselves a tie. How about a tie-breaker?\"");
+                }
+            } else { 
+                if (playerTotal == 21) {
+                    System.out.println("\"Very well played, kid. Let's go again\"");
+                } else {
+                    System.out.println("\"Well played, kid. Let's go again.\"");
+                }
             }
 
             waitSeconds(1);
