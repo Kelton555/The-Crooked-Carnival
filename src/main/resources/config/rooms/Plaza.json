@@ -74,6 +74,19 @@
                 ]
             },
             "aliases": ["carnie", "alley", "archway", "arch"]
+        },
+        {
+            "id": "fun-house",
+            "name": "Fun House",
+            "dialog": {
+                "accessible-text": "There's a derilict and run down building. Above the door says \"Fun House\". "
+            },
+            "actions": {
+                "enterRoom": [
+                    ["setFlag", "in-hub", false]
+                ]
+            },
+            "aliases": ["funhouse", "house", "fun"]
         }
     ],
     "actions": {

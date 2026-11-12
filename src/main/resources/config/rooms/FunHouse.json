@@ -1,0 +1,22 @@
+{
+    "name": "Fun House",
+    "id": "fun-house",
+    "dialog": {
+        "examine": "As you look around the room, you notice that the room is almost empty, except for a chair facing a partially cracked mirror"
+    },
+    "neighbors": [
+        {
+            "id": "plaza-main",
+            "name": "Plaza",
+            "dialog": {
+                "accessible-text": "The door from which you entered beckons you to return. "
+            },
+            "aliases": ["plaza", "door", "exit"]
+        }
+    ],
+    "items": [
+        "fun-chair",
+        "fun-mirror",
+        "up"
+    ]
+}

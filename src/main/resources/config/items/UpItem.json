@@ -1,0 +1,23 @@
+{
+    "id": "up",
+    "name": "up",
+    "dialog": {
+        "use": [
+            [["chair-sat"], "You stand up from the chair."]
+        ],
+        "grab": "Deciding that the situation is completely hopeless, you sit and wait for Security to come. And for the first time since you got here, you feel at peace. You close your eyes. Then you feel nothing at all"
+    },
+    "grabbable": true,
+    "customActionAliases": {
+        "use": ["stand"],
+        "pickup": ["give"]
+    },
+    "actions": {
+        "pickup": [["endGame"]],
+        "use": [["setFlag", "!chair-sat"]]
+    },
+    "requiredFlags": {
+        "use": ["chair-sat"],
+        "pickup": ["chair-sat"]
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "id": "fun-mirror",
+    "name": "Cracked Mirror",
+    "aliases": ["mirror"],
+    "dialog": {
+        "examine": "In the center of the room stands a mirror with a large crack across it. As you move closer to observe it, a dark figure appears. A figure not unlike your own, except enveloped in shadow with white glowing eyes. Its outline is blurry and you can't quite tell where the figure ends and the room begins. After a minute, it says \"Have a seat. Let's talk.\"",
+        "use-succeed": [
+            [["!mirror-examined"], "You walk up to the mirror and touch it. After a sharp pain, you immediately pull away and your blood flows along the mirror creating red streaks in the reflection. "],
+            [["mirror-examined"], "The figure mirrors your every move as you reach out your hand and touch the glass. The glass feels strangely warm as you run your hand across it. Suddenly, you feel a sharp pain in your finger and pull your hand away. Streaks of read now spread like veins across the figure, though it still quietly follows your every move"]
+        ],
+        "use-fail": [
+            [["chair-sat"], "You can't reach the mirror from here."]
+        ]
+    },
+    "grabbable": false,
+    "customActionAliases": {
+        "use": "touch"
+    },
+    "actions": {
+        "preExamine": [["ifFlags", ["!mirror-examined"]]],
+        "examine": [["setFlag", "mirror-examined"]]
+    }
+}

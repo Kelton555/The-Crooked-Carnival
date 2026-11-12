@@ -1,0 +1,25 @@
+{
+    "id": "fun-chair",
+    "name": "Creepy Chair",
+    "aliases": ["chair", "seat"],
+    "dialog": {
+        "examine": "This chair is emenating a dark aura almost as if something evil is right there, but there is nothing but the chair there. ",
+        "use": [
+            [["!mirror-examined"], "You sit in the chair, and as you look forwards into the cracked mirror, you see a figure in the reflection made entirely of shadow. Its eyes glow white and its outline is indescernable, a blur making it difficult to tell what is the figure and what is the rest of the room. As you study it, it mimics your movements exactly, as if it were the one studying you. After a minute, it says \"Let's talk.\""],
+            [["mirror-examined"], "You sit down in the chair. The figure does the same, sitting in the exact same position as you. "]
+        ]
+    },
+    "grabbable": false,
+    "customActionAliases": {
+        "use": ["sit"]
+    },
+    "actions": {
+        "preUse": [
+            ["ifFlags", ["chair-sat"]],
+            ["ifFlags", ["!chair-sat"]]
+        ],
+        "use": [
+            ["setFlag", "chair-sat"]
+        ]
+    }
+}
