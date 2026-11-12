@@ -30,6 +30,7 @@ public class Monster extends Addressable implements Talkable {
     // used by config loader to make each monster once
     //  and add it to the static map without issues
     @JsonCreator
+    @SuppressWarnings("unused")
     private static Monster makeMonster(@JsonProperty("id") String id) {
         id = id.toLowerCase();
 
@@ -63,6 +64,7 @@ public class Monster extends Addressable implements Talkable {
      *     disambiguate that the monster is talking to the player
      * @return
      */
+    @Override
     public ActionResult talk() {
         executeActions("preTalk");
         executeActions("talk");

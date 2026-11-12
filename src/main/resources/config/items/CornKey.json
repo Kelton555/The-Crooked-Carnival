@@ -7,9 +7,13 @@
         "use-fail": [
             [["in-hub"], "The corn-shaped key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the corn-shaped key here. "]
-        ]
+        ],
+        "in-room": "There's a <?ITEM>Corn<?END> key in the room with you. "
     },
     "actions": {
+        "pickup": [
+            ["setFlag", "maze-key-collected"]
+        ],
         "use": [
             ["setFlag", "key-corn-used"]
         ]

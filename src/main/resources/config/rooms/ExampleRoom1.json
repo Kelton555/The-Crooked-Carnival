@@ -9,7 +9,7 @@
             "id": "example-room-2",
             "name": "North Opening",
             "dialog": {
-                "accessible-text": "There's an opening to the north that you might be able to squeeze through. "
+                "accessible-text": "There's an opening to the <?ROOM>north<?END> that you might be able to squeeze through. "
             },
             "aliases": ["north", "up", "n", "opening", "northern"] 
         },
@@ -17,7 +17,7 @@
             "id": "plaza-main",
             "name": "The Plaza",
             "dialog": {
-                "accessible-text": "There's a mystical doorway to the hub of a carnival. "
+                "accessible-text": "There's a mystical <?ROOM>doorway<?END> to the hub of a carnival. "
             },
             "aliases": ["doorway", "carnival", "hub"]
         }

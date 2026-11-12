@@ -22,12 +22,15 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 public class Room extends Addressable implements Enterable {
     private static Map<String, Room> rooms = new HashMap<>();
 
+    @SuppressWarnings("FieldMayBeFinal")
     private List<Item> items = new LinkedList<>();
+    @SuppressWarnings("FieldMayBeFinal")
     private List<Monster> monsters = new LinkedList<>();
 
     // special internal class is used to store relevant information
     // description is text to be printed to tell the user 
     @JsonDeserialize 
+    @SuppressWarnings("FieldMayBeFinal")
     private List<Neighbor> neighbors = new LinkedList<>();
     public static class Neighbor extends Addressable implements Enterable {
         public Neighbor() {
@@ -53,6 +56,7 @@ public class Room extends Addressable implements Enterable {
             }
         }
 
+        @Override 
         public ActionResult enter() {
             executeActions("preEnterRoom");
 
@@ -84,8 +88,8 @@ public class Room extends Addressable implements Enterable {
     // used by config loader
     @SuppressWarnings("unused")
     private void setItems(List<String> itemIds) {
-        itemIds.forEach(id -> {
-            Item.getItemById(id).ifPresent(item -> {
+        itemIds.forEach(iId -> {
+            Item.getItemById(iId).ifPresent(item -> {
                 items.add(item);
             });
         });
@@ -94,8 +98,8 @@ public class Room extends Addressable implements Enterable {
     // also used by config loader
     @SuppressWarnings("unused")
     private void setMonsters(List<String> monsterIds) {
-        monsterIds.forEach(id -> {
-            Monster.getMonsterById(id).ifPresent(monster -> {
+        monsterIds.forEach(mId -> {
+            Monster.getMonsterById(mId).ifPresent(monster -> {
                 monsters.add(monster);
             });
         });
@@ -104,6 +108,7 @@ public class Room extends Addressable implements Enterable {
     // used by config loader to make each room once
     //  and add it to the static map without issues
     @JsonCreator
+    @SuppressWarnings("unused")
     private static Room makeRoom(@JsonProperty("id") String id) {
         id = id.toLowerCase();
 
@@ -175,11 +180,11 @@ public class Room extends Addressable implements Enterable {
      */
     public boolean contains(Addressable obj) {
         if (obj instanceof Item) {
-            return items.contains(obj);
+            return items.contains((Item) obj);
         } else if (obj instanceof Monster) {
-            return monsters.contains(obj);
+            return monsters.contains((Monster) obj);
         } else if (obj instanceof Neighbor) {
-            return neighbors.contains(obj);
+            return neighbors.contains((Neighbor)obj);
         }
 
         return false;
@@ -190,6 +195,7 @@ public class Room extends Addressable implements Enterable {
      * Can be overridden for more complicated 
      * @return A string printed to the player upon entering
      */
+    @Override 
     public ActionResult enter() {
         executeActions("preEnterRoom");
 
