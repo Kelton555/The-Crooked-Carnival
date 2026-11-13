@@ -4,12 +4,18 @@
     "aliases": ["monster"],
     "dialog": {
         "examine": "It's an example monster. ",
-        "talk": "  \"YEHEHEHEHEHH I AM AN EXAMPLE TROLL!!!!! I WILL TELL YOU   A RIDDLE ... NEXT TIME!!!!!\"",
+        "talk": [
+            [[["talk-example-monster", 1]], "you have talked to me 1 time ah ah ah"],
+            [[["talk-example-monster", 2]], "you have talked to me 2 time ah ah ah"],
+            [[["talk-example-monster", 3]], "you have talked to me 3 time ah ah ah"],
+            [[["talk-example-monster", 4]], "you have talked to me 4 time ah ah ah"],
+            [[], "  \"YEHEHEHEHEHH I AM AN EXAMPLE TROLL!!!!! I WILL TELL YOU   A RIDDLE ... NEXT TIME!!!!!\""]
+        ],
         "in-room": "There's an Example <?MONSTER>Monster<?END> in the room with you. "
     },
     "actions": {
         "talk": [
-            ["setFlag", "talk-example-monster"]
+            ["incrementFlag", "talk-example-monster"]
         ]
     }
 }
