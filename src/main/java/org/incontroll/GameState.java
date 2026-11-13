@@ -115,12 +115,18 @@ public class GameState {
 
     /**
      * Checks a flag against the provided value, returning true ifi they are equal
+     * Flag can be negated by prefixing with an exclamation point
      * @param flag Flag to check
      * @param value Value to check
      * @return True if flag value = provided value, false otherwise
      */
     public static Boolean flagEqualTo(String flag, Object value) {
-        return Objects.equals(getFlag(flag), value);
+        boolean negate = false;
+        if (flag.startsWith("!")) {
+            negate = true;
+            flag = flag.substring(1);
+        }
+        return negate ^ Objects.equals(getFlag(flag), value);
     }
 
     /**
