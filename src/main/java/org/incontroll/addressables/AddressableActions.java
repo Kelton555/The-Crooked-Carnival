@@ -5,7 +5,6 @@ import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import org.incontroll.GameState;
@@ -125,9 +124,7 @@ public class AddressableActions {
      * @return Result of the following action if taken, otherwise false
      */
     public static Boolean flagEqualTo(String flag, Object value, List<Object> followingAction) {
-        Object flagValue = GameState.getFlag(flag);
-        
-        if (Objects.equals(flagValue, value)) {
+        if (GameState.flagEqualTo(flag, value)) {
             return executeAction(followingAction);
         }
 
