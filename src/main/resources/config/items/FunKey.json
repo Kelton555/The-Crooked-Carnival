@@ -1,7 +1,7 @@
 {
     "id": "fun-key",
     "name": "Reflective key",
-    "aliases": ["key", "reflective", "mirror"],
+    "aliases": ["key", "reflective"],
     "dialog": {
         "use-succeed": "You unlock the mirror lock with the reflective key. ",
         "use-fail": [
