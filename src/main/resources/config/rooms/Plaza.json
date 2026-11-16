@@ -2,7 +2,8 @@
     "id": "plaza-main",
     "name": "Plaza",
     "dialog": {
-        "enter-succeed": "You enter the plaza. "
+        "enter-succeed": "You enter the plaza. ",
+        "examine": "You are in the plaza of a carnival. In front of you stands an exit gate and around you are paths to other parts of the carnival. "
     },
     "neighbors": [
         {

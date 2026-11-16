@@ -140,6 +140,7 @@ public class ActionParser {
     public static String parseInput(String userInput) {
         String action = null;
         Set<Addressable> nouns = new HashSet<>();
+        Set<Addressable> confusingNouns = new HashSet<>();
 
         for (String word: userInput.toLowerCase().split(" ")) {
             // first, check if the word is recognized as an action
@@ -155,8 +156,22 @@ public class ActionParser {
                 }
             } else {
                 // otherwise add any matching accessible objects to our noun set
-                nouns.addAll(GameState.queryAccessableObjects(word));
+                Set<Addressable> potentialObjects = GameState.queryAccessableObjects(word);
+                if (potentialObjects.size() > 1) {
+                    // the point of this is for the player to be able to say "mirror key" and the game
+                    // doesn't get confused on "key" referring to multiple keys
+                    confusingNouns.addAll(potentialObjects);
+                } else {
+                    nouns.addAll(potentialObjects);
+                }
             }
+        }
+
+        // only if we don't have any non-confusing nouns should we resort to the confusing ones
+        // it should be noted that this guarantees the following sanity check to pass if any confusing
+        // nouns were present
+        if (nouns.isEmpty()) {
+            nouns = confusingNouns;
         }
 
         // Now we can sanity check our results

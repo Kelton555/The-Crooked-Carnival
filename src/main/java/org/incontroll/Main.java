@@ -17,7 +17,7 @@ public class Main
         ConfigLoader.loadConfig();
 
         // set the starting room
-        GameState.currentRoom = Room.getRoomById("example-room-1").orElse(null);
+        GameState.currentRoom = Room.getRoomById("plaza-main").orElse(null);
 
         System.out.println("Welcome to The Crooked Carnival");
         System.out.println("Enter \"Quit game\" at any time to exit the game");
