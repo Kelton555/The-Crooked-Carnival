@@ -128,6 +128,25 @@ public class GameState {
         }
         return negate ^ Objects.equals(getFlag(flag), value);
     }
+    /**
+     * Adds a specified Double value to the value present at a flag
+     *   Sets an unset flag to the provided value; only works on set flags containing doubles
+     * @param flag Flag to add to
+     * @param amount Amount to add (can be negative)
+     * @return True on successful modification of a flag, false if flag wasn't modified (was a non-double set flag)
+     */
+    public static Boolean addToFlag(String flag, Double amount) {
+        Object value = getFlag(flag);
+        if (value == null) {
+            setFlag(flag, amount);
+            return true;
+        } else if (value instanceof Double) {
+            setFlag(flag, (Double) value + amount);
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     /**
      * Verifies that a list of flags all hold truth-like values, returning true if they do

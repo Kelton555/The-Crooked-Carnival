@@ -262,8 +262,8 @@ public class ActionParser {
             if (noun instanceof Talkable) {
                 StringBuilder sb = new StringBuilder();
 
-                sb.append(String.format("You speak to the %s:\n", noun.getName()));
-                sb.append(((Talkable) noun).talk().message);
+                //sb.append(String.format("You speak to the %s:\n", noun.getName()));
+                sb.append(((Talkable) noun).talk().message); // effective use of stringbuilder
 
                 return sb.toString();
             } else if (noun instanceof Item) {
