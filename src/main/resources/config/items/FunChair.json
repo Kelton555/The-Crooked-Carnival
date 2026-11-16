@@ -4,11 +4,14 @@
     "aliases": ["chair", "seat"],
     "dialog": {
         "examine": "This chair is emenating a dark aura almost as if something evil is right there, but there is nothing but the chair there. ",
-        "use": [
-            [["!mirror-examined"], "You sit in the chair, and as you look forwards into the cracked mirror, you see a figure in the reflection made entirely of shadow. Its eyes glow white and its outline is indescernable, a blur making it difficult to tell what is the figure and what is the rest of the room. As you study it, it mimics your movements exactly, as if it were the one studying you. After a minute, it says \"Let's talk.\""],
-            [["mirror-examined"], "You sit down in the chair. The figure does the same, sitting in the exact same position as you. "]
-        ]
+        "use-succeed": [
+            [["!figure-visible"], "You sit in the chair, and as you look forwards into the cracked mirror, you see a <?MONSTER>figure<?END> in the reflection made entirely of shadow. Its eyes glow white and its outline is indescernable, a blur making it difficult to tell what is the <?MONSTER>figure<?END> and what is the rest of the room. As you study it, it mimics your movements exactly, as if it were the one studying you. After a minute, it says \"Let's talk.\" "],
+            [["figure-visible"], "You sit down in the chair. The <?MONSTER>figure<?END> does the same, sitting in the exact same position as you. "],
+            [[], "You sit in the chair, but for some odd reason, you get the feeling that the flags aren't working... "]
+        ],
+        "in-room": ""
     },
+    "usableOnGround": true,
     "grabbable": false,
     "customActionAliases": {
         "use": ["sit"]
@@ -18,8 +21,9 @@
             ["ifFlags", ["chair-sat"]],
             ["ifFlags", ["!chair-sat"]]
         ],
-        "use": [
-            ["setFlag", "chair-sat"]
+        "postUse": [
+            ["setFlag", "chair-sat"],
+            ["setFlag", "figure-visible"]
         ]
     }
 }

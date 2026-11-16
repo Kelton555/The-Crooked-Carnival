@@ -3,21 +3,36 @@
     "name": "Cracked Mirror",
     "aliases": ["mirror"],
     "dialog": {
-        "examine": "In the center of the room stands a mirror with a large crack across it. As you move closer to observe it, a dark figure appears. A figure not unlike your own, except enveloped in shadow with white glowing eyes. Its outline is blurry and you can't quite tell where the figure ends and the room begins. After a minute, it says \"Have a seat. Let's talk.\"",
-        "use-succeed": [
-            [["!mirror-examined"], "You walk up to the mirror and touch it. After a sharp pain, you immediately pull away and your blood flows along the mirror creating red streaks in the reflection. "],
-            [["mirror-examined"], "The figure mirrors your every move as you reach out your hand and touch the glass. The glass feels strangely warm as you run your hand across it. Suddenly, you feel a sharp pain in your finger and pull your hand away. Streaks of read now spread like veins across the figure, though it still quietly follows your every move"]
+        "examine": [
+            [["!figure-visible"], "In the center of the room stands a <?INTERACT>mirror<?END> with a large crack across it. As you move closer to observe it, a dark <?MONSTER>figure<?END> appears. A figure not unlike your own, except enveloped in shadow with white glowing eyes. Its outline is blurry and you can't quite tell where the <?MONSTER>figure<?END> ends and the room begins. After a minute, it says \"Have a seat. Let's talk.\""],
+            [["figure-visible"], "The <?MONSTER>figure<?END> stares back at you. "],
+            [[], "In the center of the room stands a <?INTERACT>mirror<?END> with a large crack across it. As you move closer to observe it, a dark <?MONSTER>figure<?END> appears. A figure not unlike your own, except enveloped in shadow with white glowing eyes. Its outline is blurry and you can't quite tell where the <?MONSTER>figure<?END> ends and the room begins. After a minute, it says \"Have a seat. Let's talk.\""]
         ],
-        "use-fail": [
-            [["chair-sat"], "You can't reach the mirror from here."]
-        ]
+        "use-succeed": [
+            [["key-fun-collected"], "You touch the mirror, wondering how the key was able to go through it to reach your hand. You realize that doesn't matter, and pull your hand away."],
+            [["!figure-visible"], "You walk up to the mirror and touch it. After a sharp pain, you immediately pull away and your blood flows along the mirror creating red streaks in the reflection. "],
+            [["figure-visible"], "The <?MONSTER>figure<?END> mirrors your every move as you reach out your hand and touch the glass. The glass feels strangely warm as you run your hand across it. Suddenly, you feel a sharp pain in your finger and pull your hand away. Streaks of read now spread like veins across the figure, though it still quietly follows your every move. "],
+            [[], "You touch the mirror and suddenly realize that something has gone wrong in the code. "]
+        ],
+        "use-fail": "You can't reach the mirror from here.",
+        "in-room": ""
     },
+    "usableOnGround": true,
     "grabbable": false,
     "customActionAliases": {
-        "use": "touch"
+        "use": ["touch"]
     },
     "actions": {
-        "preExamine": [["ifFlags", ["!mirror-examined"]]],
-        "examine": [["setFlag", "mirror-examined"]]
+        "preExamine": [
+            ["ifFlags", ["mirror-examined"]],
+            ["setFlag", "!mirror-examined"]
+        ],
+        "postExamine": [
+            ["setFlag", "mirror-examined"],
+            ["setFlag", "figure-visible"]
+        ]
+    },
+    "requiredFlags": {
+        "use": ["!chair-sat"]
     }
 }
