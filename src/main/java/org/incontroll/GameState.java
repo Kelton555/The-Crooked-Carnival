@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import org.incontroll.addressables.Addressable;
@@ -21,7 +22,10 @@ public class GameState {
         inventory = new LinkedList<>();
         flags = new HashMap<>();
         gameActive = true;
+        gameOverMessage = null;
     }
+
+    public static String gameOverMessage = null;
 
     // the actual class begins now
     public static int turn = 0;
@@ -113,20 +117,67 @@ public class GameState {
     }
 
     /**
+     * Checks a flag against the provided value, returning true ifi they are equal
+     * Flag can be negated by prefixing with an exclamation point
+     * @param flag Flag to check
+     * @param value Value to check
+     * @return True if flag value = provided value, false otherwise
+     */
+    public static Boolean flagEqualTo(String flag, Object value) {
+        boolean negate = false;
+        if (flag.startsWith("!")) {
+            negate = true;
+            flag = flag.substring(1);
+        }
+        return negate ^ Objects.equals(getFlag(flag), value);
+    }
+    /**
+     * Adds a specified Double value to the value present at a flag
+     *   Sets an unset flag to the provided value; only works on set flags containing doubles
+     * @param flag Flag to add to
+     * @param amount Amount to add (can be negative)
+     * @return True on successful modification of a flag, false if flag wasn't modified (was a non-double set flag)
+     */
+    public static Boolean addToFlag(String flag, Double amount) {
+        Object value = getFlag(flag);
+        if (value == null) {
+            setFlag(flag, amount);
+            return true;
+        } else if (value instanceof Double) {
+            setFlag(flag, (Double) value + amount);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    /**
      * Verifies that a list of flags all hold truth-like values, returning true if they do
+     * Each object in the flags parameter can be either a String or a list of a String and a value to check if the flag is equal to
      *   Truthfulness values can be negated by prefixing the flag with "!"
-     * @param flags A list of string flags to check
+     * @param flags A list of string flags or flag+value pairs to check
      * @return True if all flags hold truth-like values, false if not
      */
-    public static Boolean checkBoolFlags(List<String> flags) {
-        if (flags == null) {
+    public static Boolean checkBoolFlags(List<? extends Object> flagsList) {
+        if (flagsList == null) {
             return true;
         }
 
-        for (String flag: flags) {
-            if (!getFlagBool(flag)) {
-                return false;
+        for (Object flagHolder: flagsList) {
+            if (flagHolder instanceof String) {
+                if (!getFlagBool((String) flagHolder)) {
+                    return false;
+                }
+            } else if (flagHolder instanceof List<?> && ((List<?>) flagHolder).size() > 1) {
+                List<?> flagValuePair = (List<?>) flagHolder;
+
+                if (flagValuePair.get(0) instanceof String && flagValuePair.get(1) instanceof Object) {
+                    if (!flagEqualTo((String) flagValuePair.get(0), flagValuePair.get(1))) {
+                        return false;
+                    }
+                }
             }
+            
         }
 
         return true;

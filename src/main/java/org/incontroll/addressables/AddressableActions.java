@@ -1,11 +1,11 @@
 package org.incontroll.addressables;
 
+import java.util.concurrent.ThreadLocalRandom;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import org.incontroll.GameState;
@@ -125,9 +125,7 @@ public class AddressableActions {
      * @return Result of the following action if taken, otherwise false
      */
     public static Boolean flagEqualTo(String flag, Object value, List<Object> followingAction) {
-        Object flagValue = GameState.getFlag(flag);
-        
-        if (Objects.equals(flagValue, value)) {
+        if (GameState.flagEqualTo(flag, value)) {
             return executeAction(followingAction);
         }
 
@@ -265,5 +263,148 @@ public class AddressableActions {
         }
 
         return false;
+    }
+
+    public static Boolean rollGameOver(
+        String enabledFlag,
+        String probabilityFlag,
+        List<String> outcomeFlags,
+        String message) {
+            // Skip disabled scenariosand avoid triggering another ending.
+            if (!GameState.gameActive || !GameState.getFlagBool(enabledFlag)) {
+                return true;
+            }
+
+            Object value = GameState.getFlag(probabilityFlag);
+
+            if (!(value instanceof Number)) {
+                throw new IllegalArgumentException(
+                    "Probability flag must contain a number: " + probabilityFlag
+                );
+            }
+
+            double probability = ((Number) value).doubleValue();
+
+            if (!Double.isFinite(probability)
+                || probability < 0.0
+                || probability > 1.0) {
+
+                throw new IllegalArgumentException(
+                    "Probability must be between 0.0 and 1.0: " + probabilityFlag
+                );
+            }
+
+            double roll = ThreadLocalRandom.current().nextDouble();
+
+            if (roll < probability) {
+
+                for (String flag : outcomeFlags) {
+                    GameState.setFlag(flag, true);
+                }
+
+                GameState.gameOverMessage = message;
+                endGame();
+            }
+
+            // True means the check completed, even if the player survived.
+            return true;
+        }
+
+    public static Boolean modifyProbability(
+        String probabilityFlag,
+        Number amount) {
+
+            Object value = GameState.getFlag(probabilityFlag);
+
+            if (!(value instanceof Number)) {
+                throw new IllegalArgumentException(
+                    "Probability flag must contain a number: " + probabilityFlag
+                );
+            }
+
+            double current = ((Number) value).doubleValue();
+            double change = amount.doubleValue();
+
+            if (!Double.isFinite(current)
+                    || current < 0.0
+                    || current > 1.0
+                    || !Double.isFinite(change)) {
+                
+                throw new IllegalArgumentException(
+                    "Invalid probability or adjustment: " + probabilityFlag
+                );
+            }
+
+            double updated = Math.max(0.0, Math.min(1.0, current + change));
+            GameState.setFlag(probabilityFlag, updated);
+
+            return true;
+        }
+
+    public static Boolean chooseMazeDirection() {
+        if (!GameState.gameActive || GameState.getFlagBool("maze-center-reached")) {
+
+            return true;
+        }
+
+        boolean leftIsCorrect = ThreadLocalRandom.current().nextBoolean();
+
+        GameState.setFlag("maze-correct-left", leftIsCorrect);
+        GameState.setFlag("maze-correct-right", !leftIsCorrect);
+
+        return true;
+    }
+
+    public static Boolean attemptMazeTurn(String direction) {
+
+        if (!GameState.gameActive || GameState.getFlagBool("maze-center-reached")) {
+
+            return true;
+        }
+
+        if (!direction.equals("left") && !direction.equals("right")) {
+
+            throw new IllegalArgumentException(
+                "Unknown maze direction: " + direction
+            );
+        }
+
+        Object left = GameState.getFlag("maze-correct-left");
+        Object right = GameState.getFlag("maze-correct-right");
+
+        if (!(left instanceof Boolean) || !(right instanceof Boolean) || left.equals(right)) {
+            throw new IllegalStateException(
+                "The maze must have exactlyone correct direction"
+            );
+        }
+
+        boolean correct = GameState.getFlagBool(
+            "maze-correct-" + direction
+        );
+
+        if (correct) {
+            if (!GameState.incrementFlag("maze-correct-turns")) {
+                throw new IllegalStateException(
+                    "maze-correct-turns must be an integer.");
+            }
+
+            int progress = (Integer) GameState.getFlag("maze-correct-turns");
+
+            if (progress >= 5) {
+                GameState.setFlag("maze-center-reached", true);
+            }
+        } else {
+
+            if (!GameState.incrementFlag("maze-wrong-turns")) {
+                throw new IllegalStateException(
+                    "maze-wrong-turns must be an integer."
+                );
+            }
+
+            GameState.setFlag("maze-security-active", true);
+            modifyProbability("maze-capture-chance", 0.05);
+        }
+
+        return true;
     }
 }

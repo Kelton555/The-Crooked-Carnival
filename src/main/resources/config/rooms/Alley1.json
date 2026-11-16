@@ -2,20 +2,46 @@
     "id": "carnie-alley-1",
     "name": "Carnie Alley",
     "dialog": {
-
+        "enter-succeed": "You find yourself surrounded by many carnival games. It is dark. No game is on. Completely abandoned. ",
+        "examine": "As you look around, you are startled by the sudden sound of upbeat music playing in a <?ROOM>tent<?END>. A light illuminates through the <?ROOM>tent<?END> door. It beckons. "
     },
     "neighbors": [
+        {
+            "id": "trivia-tent",
+            "name": "The Tent",
+            "dialog": {
+                "accessible-text": "A glowing <?ROOM>tent<?END> wishes to see you. The music is an outcry. Please don't let it down. "
+            },
+            "aliases": [
+                "tent",
+                "glowing",
+                "glow",
+                "music"
+            ]
+        },
         {
             "id": "plaza-main",
             "name": "The Plaza",
             "dialog": {
                 "accessible-text": "There's an archway indicating the path to the <?ROOM>plaza<?END>. "
             },
-            "aliases": ["archway", "arch", "plaza", "hub"],
+            "aliases": [
+                "archway",
+                "arch",
+                "plaza",
+                "hub"
+            ],
             "customActionAliases": {
-                "use": ["follow"]
+                "walk": [
+                    "follow"
+                ]
             }
         }
     ],
-    "items": ["alley-key", "ferris-key", "fun-key", "zoo-key"]
+    "items": [
+        "ferris-key",
+        "zoo-key"
+    ], "monsters": [
+        "blackjack-monster"
+    ]
 }

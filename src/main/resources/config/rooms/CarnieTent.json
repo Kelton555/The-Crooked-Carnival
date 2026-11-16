@@ -1,0 +1,68 @@
+{
+    "id": "trivia-tent",
+    "name": "The Tent",
+    "dialog": {
+        "enter-succeed": [
+            [
+                [
+                    "trivia-q4-done"
+                ],
+                "You step back into the dim tent. The carnie watches you in silence. "
+            ],
+            [
+                [],
+                "As you walk through the tent flap, the light dims and settles into a spotlight on a <?MONSTER>fortune teller<?END> machine in the center of the tent. "
+            ]
+        ],
+        "examine": "The tent is much darker now. The pinpoint spotlight shines over the case containing the <?MONSTER>animatronic<?END>. A display in front of the case has <?INTERACT>RED<?END>, <?INTERACT>BLUE<?END>, <?INTERACT>GREEN<?END>, and <?INTERACT>YELLOW<?END> buttons. "
+    },
+    "monsters": [
+        "trivia-carnie"
+    ],
+    "items": [
+        "trivia-red",
+        "trivia-blue",
+        "trivia-green",
+        "trivia-yellow"
+    ],
+    "neighbors": [
+        {
+            "id": "carnie-alley-1",
+            "name": "Tent Flap",
+            "aliases": [
+                "flap",
+                "out",
+                "alley",
+                "tent"
+            ],
+            "dialog": {
+                "accessible-text": "The tent flap leads back out to the <?ROOM>alley<?END>. "
+            },
+            "customActionAliases": {
+                "walk": [
+                    "leave",
+                    "exit"
+                ]
+            }
+        },
+        {
+            "id": "prize-booth",
+            "name": "Prize Curtain",
+            "aliases": [
+                "curtain",
+                "booth"
+            ],
+            "hideIfInaccessible": true,
+            "dialog": {
+                "accessible-text": "Behind the case, a velvet <?ROOM>curtain<?END> hangs open. ",
+                "inaccessible-text": "",
+                "enter-fail": "This curtain is heavy. "
+            },
+            "requiredFlags": {
+                "enterRoom": [
+                    "trivia-q4-done"
+                ]
+            }
+        }
+    ]
+}

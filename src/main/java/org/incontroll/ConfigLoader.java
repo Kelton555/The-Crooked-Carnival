@@ -7,6 +7,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
 import org.incontroll.addressables.items.Item;
+import org.incontroll.addressables.monsters.BlackjackMonster;
 import org.incontroll.addressables.monsters.Monster;
 import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;

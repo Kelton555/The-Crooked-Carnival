@@ -33,7 +33,13 @@ public class ActionParser {
 
     private static final String COLOR_RESET = "\u001B[0m";
 
-    private static String addColorCodes(String toAdd) {
+    /**
+     * Inputs a string with formatting codes like "<?ITEM>" and returns
+     * the string with those codes replaced with formatting characters
+     * @param toAdd String to add formatting characters to
+     * @return String with formatting characters replacing the readable codes
+     */
+    public static String addColorCodes(String toAdd) {
         return toAdd.replace("<?ITEM>",ITEM_COLOR)
             .replace("<?INTERACT>", INTERACTABLE_COLOR)
             .replace("<?ROOM>", ROOM_COLOR)
@@ -134,6 +140,7 @@ public class ActionParser {
     public static String parseInput(String userInput) {
         String action = null;
         Set<Addressable> nouns = new HashSet<>();
+        Set<Addressable> confusingNouns = new HashSet<>();
 
         for (String word: userInput.toLowerCase().split(" ")) {
             // first, check if the word is recognized as an action
@@ -149,8 +156,22 @@ public class ActionParser {
                 }
             } else {
                 // otherwise add any matching accessible objects to our noun set
-                nouns.addAll(GameState.queryAccessableObjects(word));
+                Set<Addressable> potentialObjects = GameState.queryAccessableObjects(word);
+                if (potentialObjects.size() > 1) {
+                    // the point of this is for the player to be able to say "mirror key" and the game
+                    // doesn't get confused on "key" referring to multiple keys
+                    confusingNouns.addAll(potentialObjects);
+                } else {
+                    nouns.addAll(potentialObjects);
+                }
             }
+        }
+
+        // only if we don't have any non-confusing nouns should we resort to the confusing ones
+        // it should be noted that this guarantees the following sanity check to pass if any confusing
+        // nouns were present
+        if (nouns.isEmpty()) {
+            nouns = confusingNouns;
         }
 
         // Now we can sanity check our results
@@ -256,8 +277,8 @@ public class ActionParser {
             if (noun instanceof Talkable) {
                 StringBuilder sb = new StringBuilder();
 
-                sb.append(String.format("You speak to the %s:\n", noun.getName()));
-                sb.append(((Talkable) noun).talk().message);
+                //sb.append(String.format("You speak to the %s:\n", noun.getName()));
+                sb.append(((Talkable) noun).talk().message); // effective use of stringbuilder
 
                 return sb.toString();
             } else if (noun instanceof Item) {

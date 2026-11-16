@@ -1,0 +1,32 @@
+{
+    "name": "Fun House",
+    "id": "fun-house",
+    "dialog": {
+        "examine": "As you look around the room, you notice that the room is almost empty, except for a <?INTERACT>chair<?END> facing a partially cracked <?INTERACT>mirror<?END>. "
+    },
+    "neighbors": [
+        {
+            "id": "plaza-main",
+            "name": "Plaza",
+            "dialog": {
+                "accessible-text": "Behind you is the door back to the <?ROOM>plaza<?END>."
+            },
+            "aliases": ["plaza", "door", "exit"]
+        }
+    ],
+    "items": [
+        "fun-chair",
+        "fun-mirror",
+        "up",
+        "fun-key"
+    ],
+    "monsters": [
+        "fun-figure"
+    ],
+    "actions": {
+        "enterRoom": [
+            ["ifFlags", ["!figure-visible"], ["setFlag", "talk-times-figure", 0]],
+            ["ifFlags", ["setFlag", "mirror-key-collectible", false]]
+        ]
+    }
+}

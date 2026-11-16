@@ -2,7 +2,8 @@
     "id": "plaza-main",
     "name": "Plaza",
     "dialog": {
-        "enter-succeed": "You enter the plaza. "
+        "enter-succeed": "You enter the plaza. ",
+        "examine": "You are in the plaza of a carnival. In front of you stands an exit gate and around you are paths to other parts of the carnival. "
     },
     "neighbors": [
         {
@@ -74,6 +75,20 @@
                 ]
             },
             "aliases": ["carnie", "alley", "archway", "arch"]
+        },
+        {
+            "id": "fun-house",
+            "name": "Fun House",
+            "dialog": {
+                "accessible-text": "There's a derilict and run down building. Above the door says \"<?ROOM>Fun<?END> House\". "
+            },
+            
+            "actions": {
+                "enterRoom": [
+                    ["setFlag", "in-hub", false]
+                ]
+            },
+            "aliases": ["funhouse", "house", "fun"]
         },
         {
             "id": "corn-maze",
