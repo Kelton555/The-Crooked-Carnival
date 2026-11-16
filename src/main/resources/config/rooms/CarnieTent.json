@@ -11,10 +11,10 @@
             ],
             [
                 [],
-                "As you walk through the tent flap, the light dims and settles into a spotlight on a fortune teller machine in the center of the tent. "
+                "As you walk through the tent flap, the light dims and settles into a spotlight on a <?MONSTER>fortune teller<?END> machine in the center of the tent. "
             ]
         ],
-        "examine": "The tent is much darker now. The pinpoint spotlight shines over the case containing the <?MONSTER>animatronic<?END>. "
+        "examine": "The tent is much darker now. The pinpoint spotlight shines over the case containing the <?MONSTER>animatronic<?END>. A display in front of the case has <?INTERACT>RED<?END>, <?INTERACT>BLUE<?END>, <?INTERACT>GREEN<?END>, and <?INTERACT>YELLOW<?END> buttons. "
     },
     "monsters": [
         "trivia-carnie"

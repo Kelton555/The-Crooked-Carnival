@@ -9,7 +9,7 @@
         "robot"
     ],
     "dialog": {
-        "examine": "The animatronic carnie moves with a stiffness. It's hat casts a shadow over its face. The white and red striped vest has been eaten by moths. Its hands look more real than expected for an animatronic. On the outside case he is inclosed in, there are four colored buttons, RED, BLUE, GREEN, YELLOW. ",
+        "examine": "The animatronic carnie moves with a stiffness. It's hat casts a shadow over its face. The white and red striped vest has been eaten by moths. Its hands look more real than expected for an animatronic. On the outside case he is inclosed in, there are four colored buttons, <?INTERACT>RED<?END>, <?INTERACT>BLUE<?END>, <?INTERACT>GREEN<?END>, <?INTERACT>YELLOW<?END>. ",
         "talk": [
             [
                 [
@@ -21,25 +21,26 @@
                 [
                     "trivia-q3-done"
                 ],
-                "\"Great, are you having fun? I am but my stress rises, they draw near. I love playing with you. Humans don't truly know what it is like to be forgotten. Your life is too short. Question 4: The Deer Woman is a spirit that punishes adulterous men with death due to lovesickness. Which native tribe in America had traditions around the Deer Woman? RED: Potawatomi, BLUE: Creek, GREEN: Omaha, YELLOW: Ponca.\" "
+                "\"Great, are you having fun? I am but my stress rises, they draw near. I love playing with you. Humans don't truly know what it is like to be forgotten. Your life is too short. \n\nQuestion 4: The Deer Woman is a spirit that punishes adulterous men with death due to lovesickness. Which native tribe in America had traditions around the Deer Woman? \n<?INTERACT>RED<?END>: Potawatomi, <?INTERACT>BLUE<?END>: Creek, <?INTERACT>GREEN<?END>: Omaha, <?INTERACT>YELLOW<?END>: Ponca.\" "
             ],
             [
                 [
                     "trivia-q2-done"
                 ],
-                "\"I am relieved you got that one. They come ever closer to take you and I have no say in their actions. Humans deal with so many tragedies that they barely comprehend. Question 3: In slavic myth, what is the name of the vengeful demon that is born from a improper burial of a child? RED: Boginki, BLUE: Kikimora, GREEN: Poroniec, YELLOW: Shishiga.\" "
+                "\"I am relieved you got that one. They come ever closer to take you and I have no say in their actions. Humans deal with so many tragedies that they barely comprehend. \n\nQuestion 3: In slavic myth, what is the name of the vengeful demon that is born from a improper burial of a child? \n<?INTERACT>RED<?END>: Boginki, <?INTERACT>BLUE<?END>: Kikimora, <?INTERACT>GREEN<?END>: Poroniec, <?INTERACT>YELLOW<?END>: Shishiga.\" "
             ],
             [
                 [
                     "trivia-q1-done"
                 ],
-                "\"That was easy. Let's try something different. Question 2: The Dracula legend is believed to be based on what ruler? RED: Vlad Tepes, BLUE: Ivan IV Vasilyevich, GREEN: Pope Urban II, YELLOW: Andronikos I Komnenos\" "
+                "\"That was easy. Let's try something different. \n\nQuestion 2: The Dracula legend is believed to be based on what ruler? \n<?INTERACT>RED<?END>: Vlad Tepes, <?INTERACT>BLUE<?END>: Ivan IV Vasilyevich, <?INTERACT>GREEN<?END>: Pope Urban II, <?INTERACT>YELLOW<?END>: Andronikos I Komnenos\" "
             ],
             [
                 [],
-                "\"Hello... I am the carnie. I have no name, but not all things need a name... Don't you agree? No course you don't. What a humor to think you would. After all, you are human. Humans will give a name to anything. Dracula, Frankenstein, Cthulu, Tsukumogami. I could go on, but my purpose is not to bore you. Would you like to play a fun game? It's trivia... However, there is risk. When you get something wrong they will know and get closer. I am sorry. Question 1,  what famous monster did Mary Shelley create in the summer of 1816, while visiting the poet Lord Byron at his villa in Switzerland? RED: Dracula, BLUE: Frankenstein, GREEN: Mr. Hyde, YELLOW: Jack the Ripper. \" "
+                "\"Hello... I am the carnie. I have no name, but not all things need a name... Don't you agree? No course you don't. What a humor to think you would. After all, you are human. Humans will give a name to anything. Dracula, Frankenstein, Cthulu, Tsukumogami. I could go on, but my purpose is not to bore you. Would you like to play a fun game? It's trivia... However, there is risk. When you get something wrong they will know and get closer. I am sorry. \n\nQuestion 1,  what famous monster did Mary Shelley create in the summer of 1816, while visiting the poet Lord Byron at his villa in Switzerland? \n<?INTERACT>RED<?END>: Dracula, <?INTERACT>BLUE<?END>: Frankenstein, <?INTERACT>GREEN<?END>: Mr. Hyde, <?INTERACT>YELLOW<?END>: Jack the Ripper. \" "
             ]
-        ]
+        ],
+        "in-room": ""
     },
     "actions": {
         "talk": [
