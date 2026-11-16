@@ -11,7 +11,8 @@
     "items": [
         "trivia-red",
         "trivia-blue",
-        "trivia-green"
+        "trivia-green",
+        "trivia-yellow"
     ],
     "neighbors": [
         {
@@ -23,7 +24,7 @@
                 "alley"
             ],
             "dialog": {
-                "accessible-text": "The tent flap leads back out to the <ROOM?>alley<END?>. "
+                "accessible-text": "The tent flap leads back out to the <?ROOM>alley<?END>. "
             }
         }
     ]

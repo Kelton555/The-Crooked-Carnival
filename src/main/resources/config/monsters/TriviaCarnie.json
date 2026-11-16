@@ -3,13 +3,20 @@
     "name": "The Trivia Carnie",
     "aliases": [
         "animatronic",
-        "fortune teller",
+        "fortune",
+        "teller",
         "carnie",
         "robot"
     ],
     "dialog": {
         "examine": "The animatronic carnie moves with a stiffness. It's hat casts a shadow over its face. The white and red striped vest has been eaten by moths. Its hands look more real than expected for an animatronic. Outside case he is inclosed in are four colored buttons, RED, BLUE, GREEN, YELLOW.",
         "talk": [
+            [
+                [
+                    "trivia-q4-done"
+                ],
+                "\" That one was a trick... All the answers were right. I don't want you to be taken from me. That was all of my questions. I wish you wouldn't leave. I have no say in it though. Over there is the prize room. Go get your prize and leave before they get you.\""
+            ],
             [
                 [
                     "trivia-q3-done"
