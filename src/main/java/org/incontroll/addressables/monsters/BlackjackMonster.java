@@ -19,7 +19,7 @@ public class BlackjackMonster extends Monster {
         aliases.add("jack");
         aliases.add("blackjack");
 
-        dialog.put("in-room", "<?MONSTER>Blackjack-jack<?END>'s set up a stand along the western wall. ");
+        dialog.put("in-room", "<?MONSTER>Blackjack-jack<?END>'s stand is dimly lit against the western wall. ");
         dialog.put("examine", "He's got an eyepatch and a beaming smile. ");
     }
 
