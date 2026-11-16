@@ -3,7 +3,7 @@
     "name": "Carnie Alley",
     "dialog": {
         "enter-succeed": "As you pass the arch way you find yourself surrounded by many carnival games. It is dark. No game is on. Completely abandoned.",
-        "examine": "As you look around, you are startled by the sudden sound of upbeat music playing in a tent. A light alluminates through the tent door. It beckons."
+        "examine": "As you look around, you are startled by the sudden sound of upbeat music playing in a <?ROOM>tent<?END>. A light alluminates through the <?ROOM>tent<?END> door. It beckons."
     },
     "neighbors": [
         {
