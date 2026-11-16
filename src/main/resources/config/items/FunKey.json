@@ -1,14 +1,14 @@
 {
     "id": "fun-key",
-    "name": "Mirror key",
-    "aliases": ["key", "mirror"],
+    "name": "Reflective key",
+    "aliases": ["key", "reflective", "mirror"],
     "dialog": {
-        "use-succeed": "You unlock the mirror lock with the mirror key. ",
+        "use-succeed": "You unlock the mirror lock with the reflective key. ",
         "use-fail": [
-            [["in-hub"], "The mirror key doesn't fit any of the remaining locks. "],
-            [[], "There's nowhere to use the mirror key here. "]
+            [["in-hub"], "The reflective key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the reflective key here. "]
         ],
-        "pickup-succeed": "You raise your hand, curled around the object that isn't in it, and then make a tossing motion. The <?MONSTER>Reflection<?END> does the same, and as the key leaves its hand and the mirror, it says \"good luck,\" explodes into a cloud of smoke. Once the dust settles, you see yourself clearly reflected in the mirror, holding the <?ITEM>mirror key<?END>.",
+        "pickup-succeed": "You raise your hand, curled around the object that isn't in it, and then make a tossing motion. The <?MONSTER>Reflection<?END> does the same, and as the key leaves its hand and the mirror, it says \"good luck,\" explodes into a cloud of smoke. Once the dust settles, you see yourself clearly reflected in the mirror, holding the <?ITEM>reflective key<?END>.",
         "pickup-fail": "You don't know where the key is.",
         "in-room": ""
     },

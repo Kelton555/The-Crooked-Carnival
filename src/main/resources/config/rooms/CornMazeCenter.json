@@ -2,7 +2,7 @@
     "name": "Corn Maze Center",
     "id": "corn-maze-center",
     "dialog": {
-        "enter-succeed": "As you get closer, the corn parts way until you are left standing in a circular clearing. A <?ITEM>corn<?END> key rests on a stump, like its been waiting for you to arrive. ",
+        "enter-succeed": "As you get closer, the corn parts way until you are left standing in a circular clearing. A <?ITEM>corn key<?END> rests on a stump, like its been waiting for you to arrive. ",
         "examine": "The corn parts before you, revealing a path back to the <?ROOM>plaza<?END>. "
     },
     "items": ["corn-key"],
@@ -14,8 +14,8 @@
             "dialog": {
                 "accessible-text": "The path provides safe passage back to the <?ROOM>plaza<?END>. ",
                 "examine": "A pathway through the corn back to the plaza. ",
-                "inaccessible-text": "The <?ITEM>corn<?END> key becons you back to it. You feel an unnatural urge to pick it up. ",
-                "enter-fail": "The <?ITEM>corn<?END> key is unhappy that you tried to leave it behind... Don't do it again. "
+                "inaccessible-text": "The <?ITEM>corn key<?END> becons you back to it. You feel an unnatural urge to pick it up. ",
+                "enter-fail": "The <?ITEM>corn key<?END> is unhappy that you tried to leave it behind... Don't do it again. "
             },
             "requiredFlags": {
                 "enterRoom": ["maze-key-collected"]
