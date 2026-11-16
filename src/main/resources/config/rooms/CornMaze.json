@@ -6,11 +6,19 @@
         "examine": [
             [
                 ["maze-center-reached"],
-                "As you trudge down the path, you see the stocks give way to an opening. You've reached the center. "
+                "As you trudge down the path, you see the stocks give way to an opening. The center has acknowledged you. "
+            ],
+            [
+                ["maze-correct-left"],
+                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the left. "
+            ],
+            [
+                ["maze-correct-right"],
+                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the right. "
             ],
             [
                 [],
-                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the left. "
+                "The towering stalks surround you, concealing the path ahead."
             ]
         ]
     },
@@ -26,7 +34,31 @@
                 ["!maze-initialized"],
                 ["setFlag", "maze-wrong-turns", 0]
             ],
-            ["setFlag", "maze-initialized"]
+            [
+                "ifFlags",
+                ["!maze-initialized"],
+                ["setFlag", "maze-capture-chance", 0.0]
+            ],
+            ["setFlag", "maze-initialized"],
+            ["chooseMazeDirection"]
+        ],
+        "postEnterRoom": [
+            [   
+                "rollGameOver",
+                "maze-security-active",
+                "maze-capture-chance",
+                ["player-captured", "maze-captured"],
+                "You hear footsteps draw near and try to make a break for it, but it's too late. The hands have clasped around your legs and slowly envelop you as the world goes dark."
+            ]
+        ],
+        "postExamine": [
+            [
+                "rollGameOver",
+                "maze-security-active",
+                "maze-capture-chance",
+                ["player-captured", "maze-captured"],
+                "As you study the stalks, you realize too late that the footsteps behind you in the maze have stopped. Before you have the chance to turn around, fingers clasp around your vision as your enveloped in the hands."
+            ]
         ]
     },
     "neighbors": [
@@ -39,17 +71,7 @@
             },
             "actions": {
                 "enterRoom": [
-                    [
-                        "ifFlags",
-                        ["!maze-center-reached"],
-                        ["incrementFlag", "maze-correct-turns"]
-                    ],
-                    [
-                        "flagGreaterThan",
-                        "maze-correct-turns",
-                        4,
-                        ["setFlag", "maze-center-reached"]
-                    ]
+                        ["attemptMazeTurn", "left"]
                 ]
             }
         },
@@ -62,11 +84,7 @@
             },
             "actions": {
                 "enterRoom": [
-                    [
-                        "ifFlags",
-                        ["!maze-center-reached"],
-                        ["incrementFlag", "maze-wrong-turns"]
-                    ]
+                        ["attemptMazeTurn", "right"]
                 ]
             }
         },

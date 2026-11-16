@@ -21,7 +21,10 @@ public class GameState {
         inventory = new LinkedList<>();
         flags = new HashMap<>();
         gameActive = true;
+        gameOverMessage = null;
     }
+
+    public static String gameOverMessage = null;
 
     // the actual class begins now
     public static int turn = 0;
