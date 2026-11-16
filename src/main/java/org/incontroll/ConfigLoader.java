@@ -88,6 +88,10 @@ public class ConfigLoader {
         }
         loaded = true;
 
+        // idk man just put this here because it's fine ig
+        // this specifically needs to load before rooms, but it's fine to load before anything else
+        BlackjackMonster.makeBlackjackMonster();
+
         // because jar parsing is evil and bad and stupid and whatever else, we must part ways between dev and jar
         if (Main.class.getResourceAsStream("/_filelist.txt") != null) {
             // JAR ENVIRONMENT DETECTED
