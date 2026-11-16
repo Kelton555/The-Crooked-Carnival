@@ -40,6 +40,10 @@ public class Main
 
             // if the player died, the game exits
             if (!GameState.gameActive) {
+                if (GameState.gameOverMessage != null) {
+                    System.out.println(GameState.gameOverMessage);
+                }
+
                 break;
             }
         }
