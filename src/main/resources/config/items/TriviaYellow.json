@@ -1,0 +1,183 @@
+{
+    "id": "trivia-yellow",
+    "name": "Yellow Button",
+    "aliases": [
+        "yellow"
+    ],
+    "grabbable": false,
+    "usableOnGround": true,
+    "customActionAliases": {
+        "use": [
+            "press",
+            "push",
+            "hit",
+            "choose",
+            "pick"
+        ]
+    },
+    "dialog": {
+        "examine": "A yellow button set on a dashboard in front of the case, a heart with two peoples initals have been scratched in the paint.",
+        "in-room": "",
+        "use-succeed": [
+            [
+                [
+                    "trivia-lost"
+                ],
+                "BZZZZZZT! The spotlight dies. In the dark, something breathes right behind you. The carnie whispers, \"I am sorry. They are here.\"\n\nGAME OVER. "
+            ],
+            [
+                [
+                    "trivia-q4-done"
+                ],
+                "DING DING DING! Somewhere behind the case, a curtain rustles open. Talk to the <?MONSTER>carnie<?END>. "
+            ],
+            [
+                [
+                    "trivia-correct"
+                ],
+                "DING! The spotlight brightens for a moment. Talk to the <?MONSTER>carnie<?END> for the next question. "
+            ],
+            [
+                [
+                    "trivia-strike-2"
+                ],
+                "BZZZT! Something scrapes along the outside of the tent, right behind you. The carnie's eyes flick toward the sound. \"Please... no more mistakes.\" "
+            ],
+            [
+                [],
+                "BZZZT! The spotlight flickers. Somewhere outside, something begins moving toward the tent. "
+            ]
+        ],
+        "use-fail": [
+            [
+                [
+                    "trivia-q4-done"
+                ],
+                "The button doesn't do anything now. "
+            ],
+            [
+                [
+                    "!trivia-started"
+                ],
+                "You press the button, but nothing happens. \"Human, you should talk to me more, and play a fun game,\" the <?MONSTER>animatronic<?END> calls from the case. "
+            ]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "!trivia-q4-done",
+            "!trivia-lost",
+            "trivia-started"
+        ]
+    },
+    "actions": {
+        "use": [
+            [
+                "setFlag",
+                "trivia-correct",
+                false
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-q3-done",
+                    "!trivia-q4-done"
+                ],
+                [
+                    "setFlag",
+                    "trivia-correct"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-correct",
+                    "trivia-q3-done",
+                    "!trivia-q4-done"
+                ],
+                [
+                    "setFlag",
+                    "trivia-q4-done"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-correct",
+                    "trivia-q2-done",
+                    "!trivia-q3-done"
+                ],
+                [
+                    "setFlag",
+                    "trivia-q3-done"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-correct",
+                    "trivia-q1-done",
+                    "!trivia-q2-done"
+                ],
+                [
+                    "setFlag",
+                    "trivia-q2-done"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-correct",
+                    "!trivia-q1-done"
+                ],
+                [
+                    "setFlag",
+                    "trivia-q1-done"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "!trivia-correct",
+                    "trivia-strike-2"
+                ],
+                [
+                    "setFlag",
+                    "trivia-lost"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "!trivia-correct",
+                    "trivia-strike-1",
+                    "!trivia-strike-2"
+                ],
+                [
+                    "setFlag",
+                    "trivia-strike-2"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "!trivia-correct",
+                    "!trivia-strike-1"
+                ],
+                [
+                    "setFlag",
+                    "trivia-strike-1"
+                ]
+            ],
+            [
+                "ifFlags",
+                [
+                    "trivia-lost"
+                ],
+                [
+                    "endGame"
+                ]
+            ]
+        ]
+    }
+}
