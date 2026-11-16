@@ -1,0 +1,34 @@
+{
+    "id": "prize-booth",
+    "name": "Prize Booth",
+    "dialog": {
+        "enter-succeed": "You walk under the open curtain. Behind it is a cramped booth lined floor to ceiling with dusty shelves of prizes. It is a mess of dusty old toys.\n\n",
+        "examine": "Among the cheap prizes, one thing doesn't belong. The <?ITEM>alley-key<?END> glints on the top shelf as if it's been waiting for you.\n\n"
+    },
+    "items": [
+        "alley-key"
+    ],
+    "neighbors": [
+        {
+            "id": "trivia-tent",
+            "name": "Velvet Curtain",
+            "aliases": [
+                "curtain",
+                "back",
+                "tent",
+                "out"
+            ],
+            "dialog": {
+                "accessible-text": "The velvet <?ROOM>curtain<?END> leads back to the tent. "
+            }
+        }
+    ],
+    "actions": {
+        "postEnterRoom": [
+            [
+                "setFlag",
+                "prize-booth-visited"
+            ]
+        ]
+    }
+}

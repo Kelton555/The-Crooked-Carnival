@@ -17,6 +17,7 @@
     },
     "dialog": {
         "examine": "A red button set on a dashboard in front of the case, its paint worn thin from countless fingers. ",
+        "in-room": "",
         "use-succeed": [
             [
                 [
@@ -47,12 +48,26 @@
                 "BZZZT! The spotlight flickers. Somewhere outside, something begins moving toward the tent. "
             ]
         ],
-        "use-fail": "The button doesn't do anything right now. "
+        "use-fail": [
+            [
+                [
+                    "trivia-q4-done"
+                ],
+                "The button doesn't do anything now. "
+            ],
+            [
+                [
+                    "!trivia-started"
+                ],
+                "You press the button, but nothing happens. \"Human, you should talk to me more, and play a fun game,\" the <?MONSTER>animatronic<?END> calls from the case. "
+            ]
+        ]
     },
     "requiredFlags": {
         "use": [
             "!trivia-q4-done",
-            "!trivia-lost"
+            "!trivia-lost",
+            "trivia-started"
         ]
     },
     "actions": {
