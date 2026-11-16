@@ -1,0 +1,30 @@
+{
+    "id": "trivia-tent",
+    "name": "The Tent",
+    "dialog": {
+        "enter-succeed": "As you walk through the tent flap. The light dims and settles as a spotlight on fortune teller machine in the center of the tent.",
+        "examine": "The tent is much darker now. The pinpoint spotlight shines over the case containing the <?MONSTER>animatronic<?END>."
+    },
+    "monsters": [
+        "trivia-carnie"
+    ],
+    "items": [
+        "trivia-red",
+        "trivia-blue",
+        "trivia-green"
+    ],
+    "neighbors": [
+        {
+            "id": "carnie-alley-1",
+            "name": "Tent Flap",
+            "aliases": [
+                "flap",
+                "out",
+                "alley"
+            ],
+            "dialog": {
+                "accessible-text": "The tent flap leads back out to the <ROOM?>alley<END?>. "
+            }
+        }
+    ]
+}
