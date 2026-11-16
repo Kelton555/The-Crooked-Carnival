@@ -79,7 +79,7 @@
             "id": "fun-house",
             "name": "Fun House",
             "dialog": {
-                "accessible-text": "There's a derilict and run down building. Above the door says \"Fun House\". "
+                "accessible-text": "There's a derilict and run down building. Above the door says \"<?ROOM>Fun<?END> House\". "
             },
             
             "actions": {
