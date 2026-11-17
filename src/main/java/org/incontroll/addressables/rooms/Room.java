@@ -223,15 +223,21 @@ public class Room extends Addressable implements Enterable {
         });
 
         neighbors.forEach(neighbor -> {
-            sb.append(neighbor.getExamineText());
+            if (!neighbor.isHidden()) {
+                sb.append(neighbor.getExamineText());
+            }
         });
 
         monsters.forEach(monster -> {
-            sb.append(monster.getDialog("in-room").orElse(""));
+            if (!monster.isHidden()) {
+                sb.append(monster.getDialog("in-room").orElse(""));
+            }
         });
 
         items.forEach(item -> {
-            sb.append(item.getDialog("in-room").orElse(""));
+            if (!item.isHidden()) {
+                sb.append(item.getDialog("in-room").orElse(""));
+            }
         });
 
         executeActions("postExamine");
