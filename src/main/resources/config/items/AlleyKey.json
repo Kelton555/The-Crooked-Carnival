@@ -13,6 +13,9 @@
     "actions": {
         "use": [
             ["setFlag", "key-alley-used"]
+        ],
+        "pickup": [
+            ["setFlag", "key-alley-collected"]
         ]
     },
     "requiredFlags": {

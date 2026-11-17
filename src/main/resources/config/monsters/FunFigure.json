@@ -24,7 +24,8 @@
     "actions": {
         "postTalk": [
             ["incrementFlag", "talk-times-figure"],
-            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-collectible", true]]
+            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-collectible", true]],
+            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-mentionable", true]]
         ]
     },
     "requiredFlags": {

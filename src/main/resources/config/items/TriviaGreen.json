@@ -12,7 +12,8 @@
             "push",
             "hit",
             "choose",
-            "pick"
+            "pick",
+            "green"
         ]
     },
     "dialog": {
