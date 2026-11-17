@@ -5,6 +5,7 @@
     "dialog": {
         "use-succeed": "You unlock the mirror lock with the reflective key. ",
         "use-fail": [
+            [["!key-fun-collected"], "You don't know where the key is. "],
             [["in-hub"], "The reflective key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the reflective key here. "]
         ],
