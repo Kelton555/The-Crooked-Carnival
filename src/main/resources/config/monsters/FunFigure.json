@@ -12,7 +12,8 @@
             [[["talk-times-figure", 2]], "\"So I'm here to make an offer,\" the <?MONSTER>figure<?END> says. \"You can keep going, or you can stop here. Your fate has already been sealed. I don't want to see any more harm come to you. So you can <?ITEM>give up<?END> now or die later. Either way, it'll end in the same place, the same it has for everyone else who has passed through here."],
             [[["talk-times-figure", 3]], "\"So you're not going to kill me yourself?\" you ask it. \"No,\" it responds. \"I am simply your <?MONSTER>Reflection<?END>. I do not desire to kill you, I am here to advise you. I am your mind telling you the best logical course of action away from here. My advice is to <?ITEM>give up<?END> now. You won't be able to escape this place otherwise.\""],
             [[["talk-times-figure", 4]], "\"If you decide to keep going and die later, the key is right here.\" It holds up its hand, which holds a <?ITEM>reflective key<?END>. You look at your hand, perfectly shaped to hold an object which isn't there. \"You're going to have to take it from me.\""],
-            [["mirror-key-collectible"], "\"Just try to take it.\""]
+            [["mirror-key-collectible", "!key-fun-collected"], "\"Just try to take it.\""],
+            [[], "The air is silent. "]
         ]
     },
     "usableOnGround": true,
