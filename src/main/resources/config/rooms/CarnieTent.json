@@ -52,7 +52,6 @@
                 "curtain",
                 "booth"
             ],
-            "hideIfInaccessible": true,
             "dialog": {
                 "accessible-text": "Behind the case, a velvet <?ROOM>curtain<?END> hangs open. ",
                 "inaccessible-text": "",
@@ -62,7 +61,13 @@
                 "enterRoom": [
                     "trivia-q4-done"
                 ]
-            }
+            },
+            "mentionableFlags": [
+                ["trivia-q4-done"]
+            ],
+            "hiddenFlags": [
+                ["!trivia-q4-done"]
+            ]
         }
     ]
 }

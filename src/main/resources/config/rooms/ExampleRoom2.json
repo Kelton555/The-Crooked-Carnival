@@ -8,7 +8,6 @@
         {
             "id": "example-room-1",
             "name": "South Opening",
-            "hideIfInaccessible": true,
             "dialog": {
                 "accessible-text": "There's an opening to the <?ROOM>south<?END> that you might be able to squeeze through. ",
                 "inaccessible-text": "You have a feeling that an <?ROOM>opening<?END> may appear if you use an item. "
@@ -16,7 +15,10 @@
             "requiredFlags": {
                 "enterRoom": ["example-item-used-1"]
             },
-            "aliases": ["south", "down", "s", "opening", "southern"] 
+            "aliases": ["south", "down", "s", "opening", "southern"],
+            "mentionableFlags": [
+                ["example-item-used-1"]
+            ]
         },
         {
             "id": "locked-example-room-1",

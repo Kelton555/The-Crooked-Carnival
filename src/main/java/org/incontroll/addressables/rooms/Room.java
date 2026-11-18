@@ -38,8 +38,6 @@ public class Room extends Addressable implements Enterable {
             dialog.put("enter-fail", "You fail to enter the %s. ");
         }
 
-        public boolean hideIfInaccessible = false;
-
         public boolean canEnter() {
             return verifyFlags("enterRoom");
         }
@@ -146,11 +144,7 @@ public class Room extends Addressable implements Enterable {
         // check our neighboring rooms
         for (Neighbor n: neighbors) {
             if (n.matches(matchTerm)) {
-                // the player can only mention a neighbor if it's 'visible when inaccessible'
-                // or is enterable
-                if (!n.hideIfInaccessible || n.canEnter()) {
-                    matches.add(n);
-                }
+                matches.add(n);
             }
         }
 
