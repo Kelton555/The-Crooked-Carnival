@@ -8,11 +8,15 @@
             [["in-hub"], "The prize-wheel-shaped key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the prize-wheel-shaped key here. "]
         ],
-        "in-room": ""
+        "in-room": "",
+        "pickup-succeed": "You pick up the prize-wheel key. A dim light flickers on outside the tent. "
     },
     "actions": {
         "use": [
             ["setFlag", "key-alley-used"]
+        ],
+        "pickup": [
+            ["setFlag", "key-alley-collected"]
         ]
     },
     "requiredFlags": {

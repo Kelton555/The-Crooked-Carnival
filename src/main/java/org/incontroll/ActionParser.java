@@ -157,6 +157,8 @@ public class ActionParser {
             } else {
                 // otherwise add any matching accessible objects to our noun set
                 Set<Addressable> potentialObjects = GameState.queryAccessableObjects(word);
+                // remove any objects that aren't mentionable
+                potentialObjects.removeIf(obj -> {return !obj.isMentionable();});
                 if (potentialObjects.size() > 1) {
                     // the point of this is for the player to be able to say "mirror key" and the game
                     // doesn't get confused on "key" referring to multiple keys

@@ -1,5 +1,6 @@
 package org.incontroll.addressables;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -33,11 +34,27 @@ public abstract class Addressable {
     // for an action to be allowed (under default implementation)
     @JsonDeserialize
     @SuppressWarnings("FieldMayBeFinal")
-    private Map<String, List<String>> requiredFlags = new HashMap<>();
+    protected Map<String, List<String>> requiredFlags = new HashMap<>();
 
     // custom action aliases for a specific object
     @SuppressWarnings("FieldMayBeFinal")
-    private Map<String, String> customActionAliases = new HashMap<>();
+    protected Map<String, String> customActionAliases = new HashMap<>();
+
+    // a list of lists of flags to check
+    // if any of the lists pass, the addressable is mentionable
+    // if all fail, it is not mentionable
+    // inside each sublist can be thought of as AND, all lists can be thought of as ORs for each other
+    @JsonDeserialize 
+    @SuppressWarnings("FieldMayBeFinal")
+    protected List<List<String>> mentionableFlags = new ArrayList<>();
+
+    // a list of lists of flags to check
+    // if any of the lists pass, the addressable is mentionable
+    // if all fail, it is not mentionable
+    // inside each sublist can be thought of as AND, all lists can be thought of as ORs for each other
+    @JsonDeserialize 
+    @SuppressWarnings("FieldMayBeFinal")
+    protected List<List<String>> hiddenFlags = new ArrayList<>();
 
     // used by config loader
     @SuppressWarnings("unused")
@@ -109,6 +126,50 @@ public abstract class Addressable {
      */
     protected boolean verifyFlags(String action) {
         return GameState.checkBoolFlags(requiredFlags.get(action));
+    }
+
+    /**
+     * Returns true if this addressable is mentionable by the player
+     *  This is based on the mentionableFlags list of lists of flags in the addressable
+     * @return True if the object can be mentioned by the player, false if it cannot
+     */
+    public boolean isMentionable() {
+        if (mentionableFlags.isEmpty()) {
+            return true; // mentionable if it's not explicitly restricted
+        } else {
+            // if any of the lists pass, it's mentionable
+            for (List<String> flagList : mentionableFlags) {
+                if (GameState.checkBoolFlags(flagList)) {
+                    return true;
+                }
+            }
+
+            // if all fail, it's unmentionable
+            return false;
+        }
+    }
+
+    /**
+     * Returns false if this addressable should be printed in a room examine printout
+     *  e.g. this is true if the addressable is hidden from the player's view
+     *  This is not synonymous with mentionability; visible items can be unmentionable, hidden items can be mentionable
+     * Based on the hiddenFlags list of string lists in the addressable
+     * @return
+     */
+    public boolean isHidden() {
+        if (hiddenFlags.isEmpty()) {
+            return false; // visible if it's not explicitly restricted
+        } else {
+            // if any of the lists pass, it's hidden
+            for (List<String> flagList : hiddenFlags) {
+                if (GameState.checkBoolFlags(flagList)) {
+                    return true;
+                }
+            }
+
+            // if all fail, it's visible
+            return false;
+        }
     }
 
     /**

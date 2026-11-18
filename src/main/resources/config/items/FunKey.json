@@ -35,5 +35,9 @@
         "pickup": [
             "mirror-key-collectible"
         ]
-    }
+    },
+    "mentionableFlags": [
+        ["mirror-key-collectible"],
+        ["key-fun-collected"]
+    ]
 }
