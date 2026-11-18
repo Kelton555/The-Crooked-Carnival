@@ -3,14 +3,14 @@
     "name": "The Figure",
     "aliases": ["figure", "monster", "void", "wraith", "hopelessness", "reflection", "troll419"],
     "dialog": {
-        "in-room": "",
+        "in-room": "The <?MONSTER>figure<?END> remains. ",
         "examine": "The figure stares back at you. ",
         "talk": [
             [["!figure-visible"], "The <?MONSTER>figure<?END> suddenly appears and says \"[CENSORED BY MIAMI'S VALUES] you!\" and then disappears. "],
             [[["talk-times-figure", 0]], "The <?MONSTER>figure<?END> stares at you. \"Take a deep breath,\" it says. Without even thinking about it, you feel your lungs expand, and retract. Expand... and retract. This whole time, you've felt your heart thumping in your ear. Slowly, you calm down, and the world is quiet. \"That's better.\""],
-            [[["talk-times-figure", 1]], "The <?MONSTER>figure<?END> adjusts it's posture, also adjusting yours. \"Now that our head is clear, we can stop and think about this whole situation. You're stuck on a wild goose chase to collect these keys to open the door to get out. Not to mention <?MONSTER>Security<?END>, which is looking for you right now and will not stop until it finds you, and when it does, it won't be pretty.\""],
-            [[["talk-times-figure", 2]], "\"So I'm here to make an offer,\" the <?MONSTER>figure<?END> says. \"You can keep going, or you can stop here. Your fate has already been sealed. I don't want to see any more harm come to you. So you can <?ITEM>give up<?END> now or die later. Either way, it'll end in the same place, the same it has for everyone else who has passed through here."],
-            [[["talk-times-figure", 3]], "\"So you're not going to kill me yourself?\" you ask it. \"No,\" it responds. \"I am simply your <?MONSTER>Reflection<?END>. I do not desire to kill you, I am here to advise you. I am your mind telling you the best logical course of action away from here. My advice is to <?ITEM>give up<?END> now. You won't be able to escape this place otherwise.\""],
+            [[["talk-times-figure", 1]], "The <?MONSTER>figure<?END> adjusts it's posture, also adjusting yours. \"Now that our head is clear, we can stop and think about this whole situation. You're stuck on a wild goose chase to collect these keys to open the door to get out. Not to mention Security, which is looking for you right now and will not stop until it finds you, and when it does, it won't be pretty.\""],
+            [[["talk-times-figure", 2]], "\"So I'm here to make an offer,\" the <?MONSTER>figure<?END> says. \"You can keep going, or you can stop here. Your fate has already been sealed. I don't want to see any more harm come to you. So you can <?ACTION>give up<?END> now or die later. Either way, it'll end in the same place, the same it has for everyone else who has passed through here."],
+            [[["talk-times-figure", 3]], "\"So you're not going to kill me yourself?\" you ask it. \"No,\" it responds. \"I am simply your <?MONSTER>Reflection<?END>. I do not desire to kill you, I am here to advise you. I am your mind telling you the best logical course of action away from here. My advice is to <?ACTION>give up<?END> now. You won't be able to escape this place otherwise.\""],
             [[["talk-times-figure", 4]], "\"If you decide to keep going and die later, the key is right here.\" It holds up its hand, which holds a <?ITEM>reflective key<?END>. You look at your hand, perfectly shaped to hold an object which isn't there. \"You're going to have to take it from me.\""],
             [["mirror-key-collectible", "!key-fun-collected"], "\"Just try to take it.\""],
             [[], "The air is silent. "]
@@ -24,11 +24,17 @@
     "actions": {
         "postTalk": [
             ["incrementFlag", "talk-times-figure"],
-            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-collectible", true]],
-            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-mentionable", true]]
+            ["flagGreaterThan", "talk-times-figure", 4, ["setFlag", "mirror-key-collectible", true]]
         ]
     },
     "requiredFlags": {
         "talk": ["figure-visible"]
-    }
+    },
+    "mentionableFlags": [
+        ["figure-visible", "!key-fun-collected"]
+    ],
+    "hiddenFlags": [
+        ["!figure-visible"],
+        ["key-fun-collected"]
+    ]
 }

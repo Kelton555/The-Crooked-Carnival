@@ -9,9 +9,14 @@
             "id": "plaza-main",
             "name": "Plaza",
             "dialog": {
-                "accessible-text": "Behind you is the door back to the <?ROOM>plaza<?END>."
+                "accessible-text": "Behind you is the door back to the <?ROOM>plaza<?END>. "
             },
-            "aliases": ["plaza", "door", "exit"]
+            "aliases": ["plaza", "door", "exit"],
+            "actions": {
+                "enterRoom": [
+                    ["setFlag", "chair-sat", false]
+                ]
+            }
         }
     ],
     "items": [
