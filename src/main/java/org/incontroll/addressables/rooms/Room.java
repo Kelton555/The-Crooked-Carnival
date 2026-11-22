@@ -61,8 +61,10 @@ public class Room extends Addressable implements Enterable {
             ActionResult ret = new ActionResult(false, getDialog("enter-fail").orElse(""));
             if (canEnter()) {                
                 Room ref = Room.getRoomById(id).orElse(null);
-                executeActions("enterRoom");
-                ret = ref.enter();
+                if (ref != null) {
+                    executeActions("enterRoom");
+                    ret = ref.enter();
+                }
             }
 
             executeActions("postEnterRoom");
