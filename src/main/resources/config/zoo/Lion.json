@@ -1,0 +1,57 @@
+{
+    "id": "zoo-lion",
+    "name": "Lion",
+    "aliases": [
+        "lion",
+        "sleeping",
+        "beast"
+    ],
+    "customActionAliases": {
+        "use": [
+            "sneak",
+            "creep",
+            "tiptoe",
+            "slip"
+        ]
+    },
+    "stealthWords": [
+        "jump",
+        "run",
+        "squeeze",
+        "crouch",
+        "stage",
+        "around",
+        "dirt",
+        "forward",
+        "back"
+    ],
+    "wordCount": 9,
+    "allowedMistakes": 0,
+    "easyFlag": "lion-distracted",
+    "easyWordCount": 5,
+    "easyAllowedMistakes": 1,
+    "dialog": {
+        "in-room": [
+            [
+                [
+                    "zoo-lion-passed"
+                ],
+                "The <?MONSTER>lion<?END> has left to a different area. You are officially out of its sight. "
+            ],
+            [
+                [],
+                "You notice a sleeping <?MONSTER>lion<?END> laying infront of the key. You need to be quiet. You could try <?ACTION>sneaking<?END> past it. There could be a way to distract it somewhere in this tent. "
+            ]
+        ],
+        "examine": "Big. Its breath rises and falls, asleep. However, an ear twitches with an alertness. ",
+        "talk": "You start to speak, but then realize that's not a great idea right now. ",
+        "stealth-intro": "You take a step closer toward the lion. To slip past, you'll have to plan out your route and remember it. ",
+        "stealth-show": "You look at the route you will need to take. Memorize it:",
+        "stealth-prompt": "The lion continues to sleep. Repeat the route:",
+        "stealth-success": "You sneak past the lion, It twitches a little and wakes up. You reach the far side of stage and the lion walks away never seeing you. ",
+        "stealth-strike-1": "Under the blanket, lion twitches as you sneak and growls in its sleep. You stop. After a long moment, it continues to sleep. You recalculate your path... ",
+        "stealth-caught": "The lion jump toward you tackling you to the ground. You feel so much pain as it tears into you with its teeth.\n\nGAME OVER. ",
+        "stealth-retreat": "You back away slowly. The lion keeps sleeping. ",
+        "sneak-fail": "The lion is gone. There's no need to sneak. "
+    }
+}
