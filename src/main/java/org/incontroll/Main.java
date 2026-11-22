@@ -7,12 +7,10 @@ import org.incontroll.addressables.rooms.Room;
 /**
  * Main class to launch the game
  */
-public class Main 
-{
+public class Main {
     public static final Scanner USER_INPUT = new Scanner(System.in);
 
-    public static void main( String[] args )
-    {
+    public static void main(String[] args) {
         // load all the config before starting the game
         ConfigLoader.loadConfig();
 
@@ -27,7 +25,7 @@ public class Main
         String userInput;
 
         // this is a small loop that should be simple to reason about
-        //   i believe it's ok to be while true
+        // i believe it's ok to be while true
         while (true) {
             userInput = USER_INPUT.nextLine();
 

@@ -110,11 +110,13 @@ public class ZooAnimal extends Monster implements Usable {
             List<String> words = pickWords(count);
 
             say("stealth-show");
-            System.out.println(ActionParser.addColorCodes(
-                    "\n    <?INTERACT>" + String.join("   ", words).toUpperCase() + "<?END>\n"));
-            countdown(seconds);
+            System.out.println(); // line 1
+            System.out.println(ActionParser.addColorCodes( // line 2
+                    "    <?INTERACT>" + String.join("   ", words).toUpperCase() + "<?END>"));
+            System.out.println(); // line 3
+            countdown(seconds); // line 4 (no newline)
             discardTypeAhead();
-            System.out.print(CLEAR);
+            eraseLines(3);
 
             say("stealth-prompt");
             System.out.println("(Type the words in order, or 'retreat' to back away.)");
@@ -174,6 +176,15 @@ public class ZooAnimal extends Monster implements Usable {
 
     private static boolean isRetreat(String input) {
         return input.trim().equalsIgnoreCase("retreat");
+    }
+
+    private static void eraseLines(int linesAbove) {
+        StringBuilder sb = new StringBuilder("\r\u001B[2K"); // erase current line
+        for (int i = 0; i < linesAbove; i++) {
+            sb.append("\u001B[1A\u001B[2K"); // up one, erase it
+        }
+        System.out.print(sb);
+        System.out.flush();
     }
 
     private List<String> pickWords(int count) {
