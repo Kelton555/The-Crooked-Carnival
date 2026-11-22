@@ -9,9 +9,9 @@ import java.lang.reflect.Method;
 import org.incontroll.addressables.items.Item;
 import org.incontroll.addressables.monsters.BlackjackMonster;
 import org.incontroll.addressables.monsters.Monster;
+import org.incontroll.addressables.monsters.ZooAnimal;
 import org.incontroll.addressables.rooms.Room;
 import org.incontroll.exceptions.DuplicateInitException;
-import org.incontroll.addressables.monsters.ZooAnimal;
 
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.exc.ValueInstantiationException;
@@ -62,6 +62,8 @@ public class ConfigLoader {
                     destClass = Room.class;
                 } else if (line.contains("Actions.json")) {
                     destClass = ActionParser.class;
+                } else if (line.contains("/zoo/")) {
+                    destClass = ZooAnimal.class;
                 }
 
                 if (destClass == null) {
@@ -106,12 +108,13 @@ public class ConfigLoader {
             loadObject("/config/Actions.json", ActionParser.class);
             loadConfigDir("/config/items/", Item.class);
             loadConfigDir("/config/monsters/", Monster.class);
-        loadConfigDir("/config/zoo/", ZooAnimal.class);
+            loadConfigDir("/config/zoo/", ZooAnimal.class);
 
-        // note that rooms need to be loaded after items and monsters since they can
-        // contain both of those
-        // and may attempt to grab references when created
-        loadConfigDir("/config/rooms/", Room.class);
+            // note that rooms need to be loaded after items and monsters since they can
+            // contain both of those
+            // and may attempt to grab references when created
+            loadConfigDir("/config/rooms/", Room.class);
+        }
 
         return true;
     }

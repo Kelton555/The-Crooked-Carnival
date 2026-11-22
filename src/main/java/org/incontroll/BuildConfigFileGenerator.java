@@ -53,6 +53,10 @@ public class BuildConfigFileGenerator {
                     writer.append(s + "\n");
                 }
 
+                for (String s : getFilepathsFromFolder("./src/main/resources/config/zoo")) {
+                    writer.append(s + "\n");
+                }
+
                 for (String s : getFilepathsFromFolder("./src/main/resources/config/rooms")) {
                     writer.append(s + "\n");
                 }
