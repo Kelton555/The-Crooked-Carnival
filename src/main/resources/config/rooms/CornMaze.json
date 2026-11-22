@@ -92,7 +92,6 @@
             "id": "corn-maze-center",
             "name": "Center Clearing",
             "aliases": ["center", "clearing"],
-            "hideIfInaccessible": true,
             "dialog": {
                 "accessible-text": [
                     [
@@ -105,7 +104,13 @@
             },
             "requiredFlags": {
                 "enterRoom": ["maze-center-reached"]
-            }
+            },
+            "mentionableFlags": [
+                ["maze-center-reached"]
+            ],
+            "hiddenFlags": [
+                ["!maze-center-reached"]
+            ]
         }
     ]
 }

@@ -12,56 +12,195 @@
             "dialog": {
                 "accessible-text": "The carnival <?ROOM>exit<?END> is open. ",
                 "inaccessible-text": [
-                    [["!key-corn-used", "!key-fun-used", "!key-ferris-used", "!key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is fully locked. One lock resembles an ear of corn, two resemble wheels, one a mirror and one an animal. "],
-
-                    [["key-corn-used", "!key-fun-used", "!key-ferris-used", "!key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is nearly fully locked. Two locks resemble wheels, one a mirror and one an animal. "],
-                    [["!key-corn-used", "key-fun-used", "!key-ferris-used", "!key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, two resemble wheels and one an animal. "],
-                    [["!key-corn-used", "!key-fun-used", "!key-ferris-used", "key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, one a mirror and two resemble wheels. "],
-                    [["!key-corn-used", "!key-fun-used", "!key-ferris-used", "!key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, one a mirror, one a wheel, and one an animal. "],
-
-                    [["key-corn-used", "key-fun-used", "!key-ferris-used", "!key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. Two locks resemble wheels and one an animal. "],
-                    [["key-corn-used", "!key-fun-used", "!key-ferris-used", "key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles a mirror, the remaining 2 resembling wheels. "],
-                    [["key-corn-used", "!key-fun-used", "!key-ferris-used", "!key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles a mirror, one a wheel, and one an animal. "],
-                    [["!key-corn-used", "key-fun-used", "!key-ferris-used", "key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn and two more resemble wheels. "],
-                    [["!key-corn-used", "key-fun-used", "!key-ferris-used", "!key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn, one a wheel and one an animal. "],
-                    [["!key-corn-used", "!key-fun-used", "!key-ferris-used", "key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn, one a wheel and one an animal. "],
-
-                    [["key-corn-used", "key-fun-used", "!key-ferris-used", "key-zoo-used", "!key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is largely unlocked. The remaining two locks resemble wheels. "],
-                    [["key-corn-used", "key-fun-used", "!key-ferris-used", "!key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles a wheel and the other an animal. "],
-                    [["key-corn-used", "!key-fun-used", "!key-ferris-used", "key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles a mirror and the other a wheel. "],
-                    [["!key-corn-used", "key-fun-used", "!key-ferris-used", "key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles an ear of corn and the other a wheel. "],
-
-                    [["key-corn-used", "key-fun-used", "!key-ferris-used", "key-zoo-used", "key-alley-used"], 
-                    "The carnival <?ROOM>exit<?END> is nearly fully unlocked. Only one wheel-shaped lock remains. "],
-
-                    [[], "The carnival <?ROOM>exit<?END> is locked. "]
+                    [
+                        [
+                            "!key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is fully locked. One lock resembles an ear of corn, two resemble wheels, one a mirror and one an animal. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is nearly fully locked. Two locks resemble wheels, one a mirror and one an animal. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, two resemble wheels and one an animal. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, one a mirror and two resemble wheels. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is nearly fully locked. One lock resembles an ear of corn, one a mirror, one a wheel, and one an animal. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. Two locks resemble wheels and one an animal. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles a mirror, the remaining 2 resembling wheels. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles a mirror, one a wheel, and one an animal. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn and two more resemble wheels. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn, one a wheel and one an animal. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is partially locked. One lock resembles an ear of corn, one a wheel and one an animal. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "!key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is largely unlocked. The remaining two locks resemble wheels. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "!key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles a wheel and the other an animal. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "!key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles a mirror and the other a wheel. "
+                    ],
+                    [
+                        [
+                            "!key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is largely unlocked. One lock resembles an ear of corn and the other a wheel. "
+                    ],
+                    [
+                        [
+                            "key-corn-used",
+                            "key-fun-used",
+                            "!key-ferris-used",
+                            "key-zoo-used",
+                            "key-alley-used"
+                        ],
+                        "The carnival <?ROOM>exit<?END> is nearly fully unlocked. Only one wheel-shaped lock remains. "
+                    ],
+                    [
+                        [],
+                        "The carnival <?ROOM>exit<?END> is locked. "
+                    ]
                 ],
                 "enter-fail": "The carnival exit is locked, you cannot go through it. "
             },
             "requiredFlags": {
-                "enterRoom": ["key-corn-used", "key-fun-used", "key-ferris-used", "key-zoo-used", "key-alley-used"]
+                "enterRoom": [
+                    "key-corn-used",
+                    "key-fun-used",
+                    "key-ferris-used",
+                    "key-zoo-used",
+                    "key-alley-used"
+                ]
             },
             "actions": {
                 "enterRoom": [
-                    ["setFlag", "in-hub", false]
+                    [
+                        "setFlag",
+                        "in-hub",
+                        false
+                    ]
                 ]
             },
-            "aliases": ["exit", "escape"]
+            "aliases": [
+                "exit",
+                "escape"
+            ]
         },
         {
             "id": "carnie-alley-1",
@@ -71,10 +210,19 @@
             },
             "actions": {
                 "enterRoom": [
-                    ["setFlag", "in-hub", false]
+                    [
+                        "setFlag",
+                        "in-hub",
+                        false
+                    ]
                 ]
             },
-            "aliases": ["carnie", "alley", "archway", "arch"]
+            "aliases": [
+                "carnie",
+                "alley",
+                "archway",
+                "arch"
+            ]
         },
         {
             "id": "fun-house",
@@ -82,31 +230,67 @@
             "dialog": {
                 "accessible-text": "There's a derilict and run down building. Above the door says \"<?ROOM>Fun<?END> House\". "
             },
-            
             "actions": {
                 "enterRoom": [
-                    ["setFlag", "in-hub", false]
+                    [
+                        "setFlag",
+                        "in-hub",
+                        false
+                    ]
                 ]
             },
-            "aliases": ["funhouse", "house", "fun"]
+            "aliases": [
+                "funhouse",
+                "house",
+                "fun"
+            ]
         },
         {
             "id": "corn-maze",
             "name": "Corn Maze Enterance",
-            "aliases": ["maze"],
+            "aliases": [
+                "maze"
+            ],
             "dialog": {
                 "accessible-text": "A weathered sign, too damaged to read, dangles from an old scarecrow marks the enterance of the corn <?ROOM>maze<?END>. "
             },
             "actions": {
                 "enterRoom": [
-                    ["setFlag", "in-hub", false]
+                    [
+                        "setFlag",
+                        "in-hub",
+                        false
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "zoo",
+            "name": "Carnival Zoo",
+            "aliases": [
+                "zoo",
+                "petting"
+            ],
+            "dialog": {
+                "accessible-text": "A fence with a large gate stands infront of a large dirty tent. The gate has a sign over it that reads <?ROOM>Zoo<?END>. The stench of animal feces leaks from the tent. "
+            },
+            "actions": {
+                "enterRoom": [
+                    [
+                        "setFlag",
+                        "in-hub",
+                        false
+                    ]
                 ]
             }
         }
     ],
     "actions": {
         "enterRoom": [
-            ["setFlag", "in-hub"]
+            [
+                "setFlag",
+                "in-hub"
+            ]
         ]
     },
     "items": []
