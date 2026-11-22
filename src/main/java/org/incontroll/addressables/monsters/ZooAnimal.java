@@ -18,7 +18,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class ZooAnimal extends Monster implements Usable {
-    private static final String CLEAR = "\u001B[H\u001B[2J" + "\n".repeat(40);
 
     private static final String DEFAULT_INSTRUCTIONS = "\n<?ACTION>=====  STEALTH  =====<?END>\n"
             + "  1. A pattern of <?ACTION>{words} words<?END> will appear for <?ACTION>{seconds} seconds<?END>.\n"
