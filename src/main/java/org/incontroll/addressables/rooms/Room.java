@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.incontroll.ActionResult;
+import org.incontroll.DebugLogger;
 import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
@@ -200,6 +201,7 @@ public class Room extends Addressable implements Enterable {
             executeActions("enterRoom");
 
             GameState.currentRoom = this;
+            DebugLogger.info(String.format("Player entered room id \"%s\"", id));
             ret = new ActionResult(true, getDialog("enter-succeed").orElse(""));
         }
 

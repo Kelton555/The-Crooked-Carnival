@@ -112,6 +112,7 @@ public class GameState {
             setFlag(flag, (Integer) value + 1);
             return true;
         } else {
+            DebugLogger.warn(String.format("IncrementFlag called on non-integer, non-null flag \"%s\"", flag));
             return false;
         }
     }
@@ -147,6 +148,7 @@ public class GameState {
             setFlag(flag, (Double) value + amount);
             return true;
         } else {
+            DebugLogger.warn(String.format("AddToFlag called on non-double, non-null flag \"%s\"", flag));
             return false;
         }
     }

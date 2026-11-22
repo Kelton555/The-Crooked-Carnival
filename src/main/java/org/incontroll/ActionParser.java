@@ -121,6 +121,11 @@ public class ActionParser {
      * @return A string informing the user of the results
      */
     private static String executeAction(String action, Addressable noun) {
+        DebugLogger.info(
+            String.format("Executing action \"%s\" on addressable id \"%s\"",
+            action, noun == null ? "[NULL]" : noun.getId()
+        ));
+
         try {
             // finds a method named _action_{actionName} in this class with an Addressable parameter
             // calls it and returns the result as a string
@@ -128,8 +133,13 @@ public class ActionParser {
             .invoke(singleton, noun);
             return (String) result;
         } catch (NoSuchMethodException e) {
+            DebugLogger.error(String.format("Action \"%s\" invalid", action));
             return "{INVALID ACTION, INFORM DEVS}";
         } catch (IllegalAccessException | InvocationTargetException e) {
+            DebugLogger.error(
+                String.format("Exception running action \"%s\" on addressable id \"%s\"", 
+                    action, noun == null ? "[NULL]" : noun.getId()
+                ));
             return "{ERROR RUNNING ACTION, INFORM DEVS}";
         }
     }
