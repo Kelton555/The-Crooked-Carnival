@@ -1,16 +1,16 @@
 {
-    "id": "zoo-cages",
-    "name": "Carnival Zoo",
+    "id": "zoo-stage",
+    "name": "Center Stage",
     "aliases": [
-        "zoo",
-        "petting"
+        "stage",
+        "center"
     ],
     "dialog": {
-        "enter-succeed": "As you approach, many quiet laughs can be heard. The bars on the cages are rusted and ancient. ",
+        "enter-succeed": "As you approach, you the massive fur pile breathing slowly. The stage has remnants of circus performances. ",
         "examine": ""
     },
     "monsters": [
-        "zoo-hyenas"
+        "zoo-lion"
     ],
     "neighbors": [
         {
