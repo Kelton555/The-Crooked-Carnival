@@ -1,0 +1,56 @@
+{
+    "id": "zoo-blanket",
+    "name": "Horse Blanket",
+    "aliases": [
+        "blanket"
+    ],
+    "hiddenFlags": [
+        [
+            "!zoo-hyenas-passed"
+        ]
+    ],
+    "mentionableFlags": [
+        [
+            "zoo-hyenas-passed"
+        ]
+    ],
+    "customActionAliases": {
+        "use": [
+            "throw",
+            "toss",
+            "distract",
+            "lay",
+            "place"
+        ]
+    },
+    "dialog": {
+        "in-room": "A moth-eaten <?ITEM>blanket<?END> hangs over a cage. ",
+        "examine": "Thick, scratchy, and smells like a barn. Could be uses to keep something asleep. ",
+        "use-succeed": "You throw the blanket over the sleeping lion covering its senses. Its stomach expands and contracts under the blanket.",
+        "use-fail": [
+            [
+                [
+                    "lion-distracted"
+                ],
+                "You've already thrown the blanket. "
+            ],
+            [
+                [],
+                "There's nothing here that would want this. "
+            ]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "!lion-distracted"
+        ]
+    },
+    "actions": {
+        "use": [
+            [
+                "setFlag",
+                "lion-distracted"
+            ]
+        ]
+    }
+}

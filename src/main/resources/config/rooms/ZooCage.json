@@ -12,6 +12,9 @@
     "monsters": [
         "zoo-hyenas"
     ],
+    "items": [
+        "zoo-blanket"
+    ],
     "neighbors": [
         {
             "id": "zoo",

@@ -12,6 +12,9 @@
     "monsters": [
         "zoo-lion"
     ],
+    "items": [
+        "zoo-key"
+    ],
     "neighbors": [
         {
             "id": "zoo",

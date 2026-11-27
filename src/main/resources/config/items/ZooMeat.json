@@ -1,0 +1,56 @@
+{
+    "id": "zoo-meat",
+    "name": "Hunk of Meat",
+    "aliases": [
+        "meat",
+        "hunk",
+        "food"
+    ],
+    "hiddenFlags": [
+        [
+            "!zoo-hogs-passed"
+        ]
+    ],
+    "mentionableFlags": [
+        [
+            "zoo-hogs-passed"
+        ]
+    ],
+    "customActionAliases": {
+        "use": [
+            "throw",
+            "toss",
+            "distract"
+        ]
+    },
+    "dialog": {
+        "in-room": "A rancid piece of <?ITEM>meat<?END> sits in a feed bucket. ",
+        "examine": "It smells terrible. A hungry <?MONSTER>pack<?END> would love this. ",
+        "use-succeed": "You toss the meat into the far corner. The hyenas scramble after it, giggling and snapping at each other. ",
+        "use-fail": [
+            [
+                [
+                    "hyenas-distracted"
+                ],
+                "You've already thrown the meat. "
+            ],
+            [
+                [],
+                "There's nothing here that would want this. "
+            ]
+        ]
+    },
+    "requiredFlags": {
+        "use": [
+            "!hyenas-distracted"
+        ]
+    },
+    "actions": {
+        "use": [
+            [
+                "setFlag",
+                "hyenas-distracted"
+            ]
+        ]
+    }
+}

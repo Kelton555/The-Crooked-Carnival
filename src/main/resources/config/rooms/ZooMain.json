@@ -45,6 +45,25 @@
             "dialog": {
                 "accessible-text": "In the right of the tent, a labrinyth of <?ROOM>pens<?END> creak with movement. The shuffling of hay can be heard. "
             }
+        },
+        {
+            "id": "plaza-main",
+            "name": "The Plaza",
+            "dialog": {
+                "accessible-text": "An exit indicating the path to the <?ROOM>plaza<?END>. "
+            },
+            "aliases": [
+                "archway",
+                "arch",
+                "plaza",
+                "hub"
+            ],
+            "customActionAliases": {
+                "walk": [
+                    "leave",
+                    "exit"
+                ]
+            }
         }
     ]
 }

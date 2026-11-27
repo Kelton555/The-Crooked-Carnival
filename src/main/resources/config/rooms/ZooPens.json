@@ -13,6 +13,9 @@
     "monsters": [
         "zoo-hogs"
     ],
+    "items": [
+        "zoo-meat"
+    ],
     "neighbors": [
         {
             "id": "zoo",
