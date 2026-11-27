@@ -102,6 +102,27 @@
                     ["setFlag", "in-hub", false]
                 ]
             }
+        },
+        {
+            "id": "ferris-line",
+            "name": "Ferris Wheel Line",
+            "aliases": ["line", "ferris line", "ferris wheel", "ferris", "wheel", "ferris wheel line"],
+            "dialog": {
+                "accessible-text": "The entrance to the ferris wheel is now open.",
+                "inaccessible-text": "The entrance to the ferris wheel is roped off with a sign that says \"Unter Maintenance. Come Back Later!\" You decide to come back later."
+            },
+            "actions": {
+                "enterRoom": [
+                    ["setFlag", "in-hub", false],       
+                    ["set-flag", "line-ferris-distance", 1],
+                    ["set-flag", "security-line-distance", 1],
+                    ["set-flag", "comp-reached", false],
+                    ["set-flag", "test-flag", true]
+                ]
+            },
+            "requiredFlags": {
+                "enterRoom": ["key-corn-used", "key-fun-used", "key-zoo-used", "key-alley-used"]
+            }
         }
     ],
     "actions": {

@@ -1,0 +1,43 @@
+{
+    "id": "f-right-switch",
+    "name": "Right Switch",
+    "aliases": ["right", "rswitch", "right switch"],
+    "dialog": {
+        "inRoom": "",
+        "use-succeed": [
+            [[["boss-attack", 4]], "As you rotate the wheel to the left, <?MONSTER>Security<?END> hurls a mass of hands at the compartment, destroying it with you inside."],
+            [["on-right"], "You rotate the ferris wheel to the right. You are now on the right side."],
+            [["on-center"], "You rotate the ferris wheel to the right. You are now at the center."]
+        ],
+        "use-fail": "You cannot rotate the ferris wheel to the right any further.",
+        "examine": "You take a good look at the <?INTERACT>right switch<?END>. It probably doesn't rotates the ferris wheel to the left."
+    },
+    "customActionAliases": {
+        "use": ["pull"]
+    },
+    "usableOnGround": true,
+    "grabbable": false,
+    "requiredFlags": {
+        "use": [
+            "!on-right"
+        ]
+    },
+    "actions": {
+        "use": [
+            ["setFlag", "correct-side", false],
+            ["ifFlags", ["on-center"], ["setFlag", "on-right", true]],
+            ["ifFlags", ["on-center", ["boss-phase", 3]], ["setFlag", "correct-side", true]],
+            ["ifFlags", ["on-center"], ["setFlag", "on-center", false]],
+            ["ifFlags", ["on-left"], ["setFlag", "on-center", true]],
+            ["ifFlags", ["on-left", ["boss-phase", 1]], ["setFlag", "correct-side", true]],
+            ["ifFlags", ["on-left"], ["setFlag", "on-left", false]],
+            ["incrementFlag", "boss-attack"]
+        ],
+        "postUse": [
+            ["ifFlags", [["boss-attack", 4]], ["endGame"]]
+        ]
+    },
+    "mentionableFlags": [
+        ["during-battle"]
+    ]
+}
