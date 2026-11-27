@@ -39,9 +39,9 @@
         }
     ],
     "items": [
-        "ferris-key",
-        "zoo-key"
-    ], "monsters": [
+        "ferris-key"
+    ],
+    "monsters": [
         "blackjack-monster"
     ]
 }

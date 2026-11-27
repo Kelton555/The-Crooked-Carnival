@@ -1,0 +1,57 @@
+{
+    "id": "zoo-hyenas",
+    "name": "Hyena Pack",
+    "aliases": [
+        "hyenas",
+        "hyena",
+        "pack"
+    ],
+    "customActionAliases": {
+        "use": [
+            "sneak",
+            "creep",
+            "tiptoe",
+            "slip"
+        ]
+    },
+    "stealthWords": [
+        "jump",
+        "run",
+        "squeeze",
+        "crouch",
+        "cage",
+        "bars",
+        "hide",
+        "forward",
+        "back"
+    ],
+    "wordCount": 7,
+    "allowedMistakes": 0,
+    "easyFlag": "hyenas-distracted",
+    "easyWordCount": 4,
+    "easyAllowedMistakes": 1,
+    "dialog": {
+        "in-room": [
+            [
+                [
+                    "zoo-hyenas-passed"
+                ],
+                "The <?MONSTER>hyenas<?END> continue to pace around, but you are officially out of their sight. "
+            ],
+            [
+                [],
+                "You notice a pack of <?MONSTER>hyenas<?END> wandering the dark. They have a lot of alert energy. You could try <?ACTION>sneaking<?END> past them. There could be a way to distract them somewhere in this tent. "
+            ]
+        ],
+        "examine": "Mangy, spotted, and far too alert. Their laughter rises and falls, almost like they're talking. ",
+        "talk": "You start to speak, but then realize that's not a great idea right now. ",
+        "stealth-intro": "You drop low and creep toward the pack. To slip past, you'll have to plan out your route and remember it. ",
+        "stealth-show": "You look at the route you will need to take. Memorize it:",
+        "stealth-prompt": "The laughter rises, giving you a chance. Repeat the route:",
+        "stealth-success": "You sneak past the hyenas, each step hidden under their laughter. You reach the far side of the cages. You should <?ACTION>look<?END> for tools. ",
+        "stealth-strike-1": "A hyena's head snaps toward you, eyes glowing. You freeze. After a long moment, it looks away. You recalculate your path... ",
+        "stealth-caught": "The laughter stops all at once. Every hyena is looking at you. The last thing you hear is giggling.\n\nGAME OVER. ",
+        "stealth-retreat": "You back away slowly. The hyenas keep laughing. ",
+        "sneak-fail": "The hyenas have lost track of you. There's no need to sneak. "
+    }
+}

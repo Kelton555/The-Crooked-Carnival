@@ -1,0 +1,69 @@
+{
+    "id": "zoo",
+    "name": "Carnival Zoo",
+    "aliases": [
+        "zoo",
+        "petting"
+    ],
+    "dialog": {
+        "enter-succeed": "As you stand in the large tent, the smell of animal excrement invades your lungs. The tent is dark. ",
+        "examine": "Looking around you notice that the cages and fences that are supposed to contain animals are empty. "
+    },
+    "neighbors": [
+        {
+            "id": "zoo-stage",
+            "name": "Center Stage",
+            "aliases": [
+                "stage",
+                "center"
+            ],
+            "dialog": {
+                "accessible-text": "In the center of the tent you can make out a center <?ROOM>stage<?END> area. Something big is laying there. "
+            }
+        },
+        {
+            "id": "zoo-cages",
+            "name": "Zoo Cages",
+            "aliases": [
+                "cages",
+                "enclosure",
+                "cage",
+                "left"
+            ],
+            "dialog": {
+                "accessible-text": "In the left of the tent, a series of <?ROOM>cages<?END> are laid out in rows in the dark. You catch little shadows of movement. "
+            }
+        },
+        {
+            "id": "zoo-pens",
+            "name": "Zoo Pens",
+            "aliases": [
+                "pens",
+                "fences",
+                "right"
+            ],
+            "dialog": {
+                "accessible-text": "In the right of the tent, a labrinyth of <?ROOM>pens<?END> creak with movement. The shuffling of hay can be heard. "
+            }
+        },
+        {
+            "id": "plaza-main",
+            "name": "The Plaza",
+            "dialog": {
+                "accessible-text": "An exit indicating the path to the <?ROOM>plaza<?END>. "
+            },
+            "aliases": [
+                "archway",
+                "arch",
+                "plaza",
+                "hub"
+            ],
+            "customActionAliases": {
+                "walk": [
+                    "leave",
+                    "exit"
+                ]
+            }
+        }
+    ]
+}
