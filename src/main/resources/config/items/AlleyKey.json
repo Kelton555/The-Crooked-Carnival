@@ -1,7 +1,7 @@
 {
     "id": "alley-key",
     "name": "Prize-wheel key",
-    "aliases": ["Prize", "wheel", "Prize-wheel", "key"],
+    "aliases": ["Prize", "Prize-wheel", "key"],
     "dialog": {
         "use-succeed": "You unlock a wheel-shaped lock with the prize-wheel-shaped key. ",
         "use-fail": [

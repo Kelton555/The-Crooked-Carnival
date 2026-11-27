@@ -1,15 +1,15 @@
 {
     "id": "ferris-key",
-    "name": "Ferris Wheel key",
+    "name": "Circular key",
     "aliases": ["circular", "key"],
     "dialog": {
-        "use-succeed": "You unlock a wheel shaped lock with the Ferris Wheel key. ",
+        "use-succeed": "You unlock a wheel shaped lock with the Circular key. ",
         "use-fail": [
-            [["in-hub"], "The Ferris Wheel key doesn't fit any of the remaining locks. "],
-            [[], "There's nowhere to use the Ferris Wheel key here. "]
+            [["in-hub"], "The Circular key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the Circular key here. "]
         ],
-        "pickup-fail": "You cannot yet acquire the Ferris Wheel key. You are not worthy. ",
-        "pickup-succeed": "You pick up the Ferris Wheel key. It's time to leave. ",
+        "pickup-fail": "You cannot yet acquire the Circular key. You are not worthy. ",
+        "pickup-succeed": "You pick up the Circular key. It's time to leave. ",
         "in-room": ""
     },
     "actions": {
