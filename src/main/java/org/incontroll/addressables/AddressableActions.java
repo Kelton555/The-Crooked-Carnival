@@ -1,13 +1,14 @@
 package org.incontroll.addressables;
 
-import java.util.concurrent.ThreadLocalRandom;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
+import org.incontroll.DebugLogger;
 import org.incontroll.GameState;
 
 // Only static methods are present in this class
@@ -88,6 +89,8 @@ public class AddressableActions {
             if (((Number) GameState.getFlag(flag)).doubleValue() < value.doubleValue()) {
                 return executeAction(followingAction);
             }
+        } else {
+            DebugLogger.warn(String.format("FlagLessThan called on non-numeric flag \"%s\"", flag));
         }
 
         return false;
@@ -112,6 +115,8 @@ public class AddressableActions {
             if (((Number) GameState.getFlag(flag)).doubleValue() > value.doubleValue()) {
                 return executeAction(followingAction);
             }
+        } else {
+            DebugLogger.warn(String.format("FlagGreaterThan called on non-numeric flag \"%s\"", flag));
         }
 
         return false;
@@ -256,10 +261,14 @@ public class AddressableActions {
             // so it succeeded
             return true;
         } catch (NoSuchMethodException e) {
-            // TODO: debug log
+            if (action != null && !action.isEmpty()) {
+                DebugLogger.warn(String.format("Couldn't find method for addressable action \"%s\"", action.get(0)));
+            }
         } catch (IllegalAccessException | InvocationTargetException e) {
-            System.out.println(e.getCause());
-            // TODO: debug log
+            if (action != null && !action.isEmpty()) {
+                DebugLogger.error(String.format("Exception running addressable action \"%s\". Cause: ", action.get(0), e.getCause()));
+            }
+            // System.out.println(e.getCause());
         }
 
         return false;

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import org.incontroll.DebugLogger;
 import org.incontroll.GameState;
 
 import tools.jackson.databind.annotation.JsonDeserialize;
@@ -221,9 +222,12 @@ public abstract class Addressable {
                                 // i.e. this dialog is valid to display based on flags
                                 selectedDialog = (String) ((List<?>) subValue).get(1);
                                 break; // we found our dialog we're done
-                            };
+                            }
                         } catch (IndexOutOfBoundsException | ClassCastException e) {
-                            // TODO: debug log
+                            DebugLogger.error(
+                                String.format("Error getting dialog id \"%s\" for addressable id \"%s\"",
+                                    id, this.id
+                                ));
                         }
                     }
                 }
