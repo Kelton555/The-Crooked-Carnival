@@ -44,8 +44,6 @@ public class ConfigLoader {
         }
     }
 
-<<<<<<< HEAD
-=======
     private static void loadConfigInJar() {
         // oh boy is it not all done we are SCREWED
         try (BufferedReader lineReader = new BufferedReader(new InputStreamReader(Main.class.getResourceAsStream("/_filelist.txt")))) {
@@ -84,7 +82,6 @@ public class ConfigLoader {
         }
     }
 
->>>>>>> jar-making-zoo
     /**
      * Loads all configuration files and initializes needed information to run the
      * game
@@ -101,12 +98,6 @@ public class ConfigLoader {
         // this specifically needs to load before rooms, but it's fine to load before anything else
         BlackjackMonster.makeBlackjackMonster();
 
-<<<<<<< HEAD
-        // note that rooms need to be loaded after items and monsters since they can
-        // contain both of those
-        // and may attempt to grab references when created
-        loadConfigDir("/config/rooms/", Room.class);
-=======
         // because jar parsing is evil and bad and stupid and whatever else, we must part ways between dev and jar
         if (Main.class.getResourceAsStream("/_filelist.txt") != null) {
             // JAR ENVIRONMENT DETECTED
@@ -124,7 +115,6 @@ public class ConfigLoader {
             // and may attempt to grab references when created
             loadConfigDir("/config/rooms/", Room.class);
         }
->>>>>>> jar-making-zoo
 
         return true;
     }
