@@ -1,0 +1,58 @@
+{
+    "id": "zoo-hogs",
+    "name": "Hogs",
+    "aliases": [
+        "hog",
+        "hogs",
+        "pigs",
+        "pig"
+    ],
+    "customActionAliases": {
+        "use": [
+            "sneak",
+            "creep",
+            "tiptoe",
+            "slip"
+        ]
+    },
+    "stealthWords": [
+        "jump",
+        "run",
+        "squeeze",
+        "crouch",
+        "fence",
+        "gate",
+        "hog",
+        "forward",
+        "back"
+    ],
+    "wordCount": 4,
+    "allowedMistakes": 1,
+    "easyFlag": "hogs-distracted",
+    "easyWordCount": 3,
+    "easyAllowedMistakes": 1,
+    "dialog": {
+        "in-room": [
+            [
+                [
+                    "zoo-hogs-passed"
+                ],
+                "The <?MONSTER>hogs<?END> continue to walk around, but you are officially out of their sight. "
+            ],
+            [
+                [],
+                "You notice that there are <?MONSTER>hogs<?END> wandering around the pins. They bumble around making noise. You could try <?ACTION>sneaking<?END> past them. "
+            ]
+        ],
+        "examine": "Dirty and smelly. They make small squeals. As they find each other in the dark they get into fights with each other. ",
+        "talk": "You start to speak, but then realize that's not a great idea right now. ",
+        "stealth-intro": "You creep toward the pins. To slip past, you'll have to plan out your route and remember it. ",
+        "stealth-show": "You look at the route you will need to take. Memorize it:",
+        "stealth-prompt": "The noises and fights increase, giving you a chance. Repeat the route:",
+        "stealth-success": "You sneak past the hyenas, each step weaving around blind hogs and fencing. You reach the far side of the pins. You should <?ACTION>look<?END> for tools. ",
+        "stealth-strike-1": "A hog pauses sniffing toward you. You throw mud on you to conceal the scent. It eventually walks away and tackles a fence. You recalculate your path... ",
+        "stealth-caught": "A hog squeals and tackles you. Many follow and trample you on the ground. A mix of blood, hay, and mud fill your lungs.\n\nGAME OVER. ",
+        "stealth-retreat": "You back away slowly. ",
+        "sneak-fail": "The hogs are blind and you are covered in enough mud. There's no need to sneak. "
+    }
+}

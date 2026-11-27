@@ -1,27 +1,32 @@
 {
     "id": "ferris-key",
-    "name": "Ferris Wheel key",
-    "aliases": ["ferris", "wheel", "key"],
+    "name": "Circular key",
+    "aliases": ["circular", "key"],
     "dialog": {
-        "use-succeed": "You unlock a wheel shaped lock with the Ferris Wheel key. ",
+        "use-succeed": "You unlock a wheel shaped lock with the Circular key. ",
         "use-fail": [
-            [["in-hub"], "The Ferris Wheel key doesn't fit any of the remaining locks. "],
-            [[], "There's nowhere to use the Ferris Wheel key here. "]
+            [["in-hub"], "The Circular key doesn't fit any of the remaining locks. "],
+            [[], "There's nowhere to use the Circular key here. "]
         ],
-        "pickup-fail": "You cannot yet acquire the Ferris Wheel key. You are not worthy. ",
-        "pickup-succeed": "You pick up the Ferris Wheel key. It's time to leave. ",
-        "in-room": "There's a <?ITEM>Ferris<?END> Wheel key in the room with you. "
+        "pickup-fail": "You cannot yet acquire the Circular key. You are not worthy. ",
+        "pickup-succeed": "You pick up the Circular key. It's time to leave. ",
+        "in-room": ""
     },
     "actions": {
         "use": [
             ["setFlag", "key-ferris-used"]
+        ],
+        "pickup": [
+            ["setFlag", "key-ferris-collected"]
         ]
     },
     "requiredFlags": {
         "use": [
             "in-hub",
             "!key-ferris-used"
-        ],
-        "pickup": ["key-corn-used", "key-fun-used", "key-zoo-used", "key-alley-used"]
-    }
+        ]
+    },
+    "mentionableFlags": [
+        ["post-battle"]
+    ]
 }

@@ -1,0 +1,31 @@
+{
+    "id": "zoo-stage",
+    "name": "Center Stage",
+    "aliases": [
+        "stage",
+        "center"
+    ],
+    "dialog": {
+        "enter-succeed": "As you approach, you the massive fur pile breathing slowly. The stage has remnants of circus performances. ",
+        "examine": ""
+    },
+    "monsters": [
+        "zoo-lion"
+    ],
+    "items": [
+        "zoo-key"
+    ],
+    "neighbors": [
+        {
+            "id": "zoo",
+            "name": "Zoo Enterance",
+            "aliases": [
+                "front",
+                "enterance"
+            ],
+            "dialog": {
+                "accessible-text": "In the front of the tent you can see light emiting from the <?ROOM>enterance<?END> from where you first entered. "
+            }
+        }
+    ]
+}

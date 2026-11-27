@@ -30,6 +30,7 @@ public class ActionParser {
     private static final String INTERACTABLE_COLOR = "\u001B[32m"; // green
     private static final String ROOM_COLOR = "\u001B[34m"; // blue
     private static final String MONSTER_COLOR = "\u001B[35m"; // purple
+    private static final String ACTION_COLOR = "\u001B[33m"; // yellow
 
     private static final String COLOR_RESET = "\u001B[0m";
 
@@ -44,7 +45,8 @@ public class ActionParser {
             .replace("<?INTERACT>", INTERACTABLE_COLOR)
             .replace("<?ROOM>", ROOM_COLOR)
             .replace("<?MONSTER>", MONSTER_COLOR)
-            .replace("<?END>", COLOR_RESET);
+            .replace("<?END>", COLOR_RESET)
+            .replace("<?ACTION>", ACTION_COLOR);
     }
 
     // dialog for the help message
@@ -71,8 +73,9 @@ public class ActionParser {
     + "    You can exit the game, quitting the program.\n"
     + "\n"
     + "Colored text is used to indicate specific elements you can interact with:\n"
+    + "  <?ACTION>Yellow<?END> for specific actions you can take\n"
     + "  <?ITEM>Red<?END> for grabbable items\n"
-    + "  <?INTERACT>Green<?END> for interactable elements\n"
+    + "  <?INTERACT>Green<?END> for usable, but not grabbable, items\n"
     + "  <?ROOM>Blue<?END> for adjacent rooms\n"
     + "  <?MONSTER>Purple<?END> for monsters\n"
     + "\n"
@@ -118,6 +121,11 @@ public class ActionParser {
      * @return A string informing the user of the results
      */
     private static String executeAction(String action, Addressable noun) {
+        DebugLogger.info(
+            String.format("Executing action \"%s\" on addressable id \"%s\"",
+            action, noun == null ? "[NULL]" : noun.getId()
+        ));
+
         try {
             // finds a method named _action_{actionName} in this class with an Addressable parameter
             // calls it and returns the result as a string
@@ -125,8 +133,13 @@ public class ActionParser {
             .invoke(singleton, noun);
             return (String) result;
         } catch (NoSuchMethodException e) {
+            DebugLogger.error(String.format("Action \"%s\" invalid", action));
             return "{INVALID ACTION, INFORM DEVS}";
         } catch (IllegalAccessException | InvocationTargetException e) {
+            DebugLogger.error(
+                String.format("Exception running action \"%s\" on addressable id \"%s\"", 
+                    action, noun == null ? "[NULL]" : noun.getId()
+                ));
             return "{ERROR RUNNING ACTION, INFORM DEVS}";
         }
     }
@@ -157,6 +170,8 @@ public class ActionParser {
             } else {
                 // otherwise add any matching accessible objects to our noun set
                 Set<Addressable> potentialObjects = GameState.queryAccessableObjects(word);
+                // remove any objects that aren't mentionable
+                potentialObjects.removeIf(obj -> {return !obj.isMentionable();});
                 if (potentialObjects.size() > 1) {
                     // the point of this is for the player to be able to say "mirror key" and the game
                     // doesn't get confused on "key" referring to multiple keys

@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import org.incontroll.ActionResult;
+import org.incontroll.DebugLogger;
 import org.incontroll.GameState;
 import org.incontroll.addressables.Addressable;
 import org.incontroll.addressables.items.Item;
@@ -38,8 +39,6 @@ public class Room extends Addressable implements Enterable {
             dialog.put("enter-fail", "You fail to enter the %s. ");
         }
 
-        public boolean hideIfInaccessible = false;
-
         public boolean canEnter() {
             return verifyFlags("enterRoom");
         }
@@ -63,8 +62,10 @@ public class Room extends Addressable implements Enterable {
             ActionResult ret = new ActionResult(false, getDialog("enter-fail").orElse(""));
             if (canEnter()) {                
                 Room ref = Room.getRoomById(id).orElse(null);
-                executeActions("enterRoom");
-                ret = ref.enter();
+                if (ref != null) {
+                    executeActions("enterRoom");
+                    ret = ref.enter();
+                }
             }
 
             executeActions("postEnterRoom");
@@ -146,11 +147,7 @@ public class Room extends Addressable implements Enterable {
         // check our neighboring rooms
         for (Neighbor n: neighbors) {
             if (n.matches(matchTerm)) {
-                // the player can only mention a neighbor if it's 'visible when inaccessible'
-                // or is enterable
-                if (!n.hideIfInaccessible || n.canEnter()) {
-                    matches.add(n);
-                }
+                matches.add(n);
             }
         }
 
@@ -204,6 +201,7 @@ public class Room extends Addressable implements Enterable {
             executeActions("enterRoom");
 
             GameState.currentRoom = this;
+            DebugLogger.info(String.format("Player entered room id \"%s\"", id));
             ret = new ActionResult(true, getDialog("enter-succeed").orElse(""));
         }
 
@@ -223,15 +221,21 @@ public class Room extends Addressable implements Enterable {
         });
 
         neighbors.forEach(neighbor -> {
-            sb.append(neighbor.getExamineText());
+            if (!neighbor.isHidden()) {
+                sb.append(neighbor.getExamineText());
+            }
         });
 
         monsters.forEach(monster -> {
-            sb.append(monster.getDialog("in-room").orElse(""));
+            if (!monster.isHidden()) {
+                sb.append(monster.getDialog("in-room").orElse(""));
+            }
         });
 
         items.forEach(item -> {
-            sb.append(item.getDialog("in-room").orElse(""));
+            if (!item.isHidden()) {
+                sb.append(item.getDialog("in-room").orElse(""));
+            }
         });
 
         executeActions("postExamine");

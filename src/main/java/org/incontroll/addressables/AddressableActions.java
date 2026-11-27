@@ -1,13 +1,14 @@
 package org.incontroll.addressables;
 
-import java.util.concurrent.ThreadLocalRandom;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
+import org.incontroll.DebugLogger;
 import org.incontroll.GameState;
 
 // Only static methods are present in this class
@@ -88,6 +89,8 @@ public class AddressableActions {
             if (((Number) GameState.getFlag(flag)).doubleValue() < value.doubleValue()) {
                 return executeAction(followingAction);
             }
+        } else {
+            DebugLogger.warn(String.format("FlagLessThan called on non-numeric flag \"%s\"", flag));
         }
 
         return false;
@@ -112,6 +115,8 @@ public class AddressableActions {
             if (((Number) GameState.getFlag(flag)).doubleValue() > value.doubleValue()) {
                 return executeAction(followingAction);
             }
+        } else {
+            DebugLogger.warn(String.format("FlagGreaterThan called on non-numeric flag \"%s\"", flag));
         }
 
         return false;
@@ -256,10 +261,14 @@ public class AddressableActions {
             // so it succeeded
             return true;
         } catch (NoSuchMethodException e) {
-            // TODO: debug log
+            if (action != null && !action.isEmpty()) {
+                DebugLogger.warn(String.format("Couldn't find method for addressable action \"%s\"", action.get(0)));
+            }
         } catch (IllegalAccessException | InvocationTargetException e) {
-            System.out.println(e.getCause());
-            // TODO: debug log
+            if (action != null && !action.isEmpty()) {
+                DebugLogger.error(String.format("Exception running addressable action \"%s\". Cause: ", action.get(0), e.getCause()));
+            }
+            // System.out.println(e.getCause());
         }
 
         return false;
@@ -341,16 +350,80 @@ public class AddressableActions {
             return true;
         }
 
-    public static Boolean chooseMazeDirection() {
-        if (!GameState.gameActive || GameState.getFlagBool("maze-center-reached")) {
+    public static Boolean prepareMazeJunction() {
+        if (!GameState.gameActive) {
 
             return true;
         }
 
-        boolean leftIsCorrect = ThreadLocalRandom.current().nextBoolean();
+        String[] directions = {"left", "forward", "right"};
 
-        GameState.setFlag("maze-correct-left", leftIsCorrect);
-        GameState.setFlag("maze-correct-right", !leftIsCorrect);
+        // Clear precious junciton
+        for (String direction: directions) {
+
+            GameState.setFlag("maze-path-" + direction, false);
+            GameState.setFlag("maze-correct-" + direction, false);
+        }
+
+        GameState.setFlag("maze-layout-fork", false);
+        GameState.setFlag("maze-layout-crossroads", false);
+        GameState.setFlag("maze-layout-bend", false);
+
+        GameState.setFlag("maze-at-entrance", false);
+        GameState.setFlag("maze-scarecrow-present", false);
+        GameState.setFlag("maze-scarecrow-rare", false);
+        GameState.setFlag("maze-scarecrow-spoken", false);
+
+        if (GameState.getFlagBool("maze-center-reached")) {
+
+            return true;
+        }
+
+        int layout = ThreadLocalRandom.current().nextInt(3);
+        String[] availablePaths;
+
+        switch (layout) {
+
+            case 0:
+                GameState.setFlag("maze-layout-fork", true);
+                availablePaths = new String[]{"left", "right"};
+                break;
+
+            case 1:
+                GameState.setFlag("maze-layout-crossroads", true);
+                availablePaths = new String[]{"left", "forward", "right"};
+                break;
+
+            default:
+                GameState.setFlag("maze-layout-bend", true);
+                availablePaths = new String[]{"forward", "right"};
+                break;
+
+        }
+
+        for (String direction : availablePaths) {
+
+            GameState.setFlag("maze-path-" + direction, true);
+        }
+
+        int selected = ThreadLocalRandom.current().nextInt(availablePaths.length);
+
+        GameState.setFlag("maze-correct-" + availablePaths[selected], true);
+
+        // first junction of the maze is the entrance
+        boolean entrance = !GameState.getFlagBool("maze-entrance-visited");
+
+        // garanteed scarecrow appearance at the entrance
+        boolean scarecrowPresent = entrance || ThreadLocalRandom.current().nextBoolean();
+
+        GameState.setFlag("maze-at-entrance", entrance);
+        GameState.setFlag("maze-entrance-visited", true);
+        GameState.setFlag("maze-scarecrow-present", scarecrowPresent);
+
+        // giving a 10% rarity to the 'funny' text
+        boolean rareDialogue = !entrance && scarecrowPresent && ThreadLocalRandom.current().nextDouble() < 0.1;
+
+        GameState.setFlag("maze-scarecrow-rare", rareDialogue);
 
         return true;
     }
@@ -362,40 +435,39 @@ public class AddressableActions {
             return true;
         }
 
-        if (!direction.equals("left") && !direction.equals("right")) {
+        if (!direction.equals("left") && !direction.equals("forward") && !direction.equals("right")) {
 
             throw new IllegalArgumentException(
                 "Unknown maze direction: " + direction
             );
         }
 
-        Object left = GameState.getFlag("maze-correct-left");
-        Object right = GameState.getFlag("maze-correct-right");
+        if (!GameState.getFlagBool("maze-path-" + direction)) {
 
-        if (!(left instanceof Boolean) || !(right instanceof Boolean) || left.equals(right)) {
             throw new IllegalStateException(
-                "The maze must have exactlyone correct direction"
+                "That path is unavailable: " + direction
             );
         }
 
-        boolean correct = GameState.getFlagBool(
-            "maze-correct-" + direction
-        );
+        if (GameState.getFlagBool("maze-correct-" + direction)) {
 
-        if (correct) {
             if (!GameState.incrementFlag("maze-correct-turns")) {
+
                 throw new IllegalStateException(
-                    "maze-correct-turns must be an integer.");
+                    "maze-correct-turns must be an integer."
+                );
             }
 
             int progress = (Integer) GameState.getFlag("maze-correct-turns");
 
             if (progress >= 5) {
+
                 GameState.setFlag("maze-center-reached", true);
             }
         } else {
 
             if (!GameState.incrementFlag("maze-wrong-turns")) {
+
                 throw new IllegalStateException(
                     "maze-wrong-turns must be an integer."
                 );

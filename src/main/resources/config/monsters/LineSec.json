@@ -1,0 +1,26 @@
+{
+    "id": "line-security",
+    "name": "Security",
+    "aliases": ["security"],
+    "dialog": {
+        "examine": [
+            [[["security-line-distance", 3]], "You look behind you and see that <?MONSTER>Security<?END> has disappeared. You don't even have time to let out a sigh of relief before it rams into you from the side, killing you instantly."],
+            [[["security-line-distance", 2]], "As you look behind you, you notice <?MONSTER>Security<?END> gaining some distance. It is now one layer behind you."],
+            [[["security-line-distance", 1]], "As you look behind you, you notice <?MONSTER>Security<?END> gaining some distance. It is now two layer behind you."],
+            [[], "You look behind you and see that <?MONSTER>Security<?END> has disappeared. You don't even have time to let out a sigh of relief before it rams into you from the side, killing you instantly."]
+        ],
+        "talk": [
+            [[["security-line-distance", 3]], "You barely get the chance to open your mouth as <?MONSTER>Security<?END> rams into you from the side, killing you instantly."],
+            [[["security-line-distance", 2]], "You look behind you and try to ask <?MONSTER>Security<?END> what it wants, but it doesn't listen. It is now one layer behind you."],
+            [[["security-line-distance", 1]], "You look behind you and try to ask <?MONSTER>Security<?END> what it wants, but it doesn't listen. It is now one layer behind you."],
+            [[], "You barely get the chance to open your mouth as <?MONSTER>Security<?END> rams into you from the side, killing you instantly."]
+        ],
+        "inRoom": ""
+    },
+    "actions": {
+        "examine": [["incrementFlag", "security-line-distance"]],
+        "postExamine": [["flagGreaterThan", "security-line-distance", 2, ["endGame"]]],
+        "talk": [["incrementFlag", "security-line-distance"]],
+        "postTalk": [["flagGreaterThan", "security-line-distance", 2, ["endGame"]]]
+    }
+}

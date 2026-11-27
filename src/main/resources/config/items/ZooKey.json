@@ -1,18 +1,42 @@
 {
     "id": "zoo-key",
     "name": "Animal key",
-    "aliases": ["animal", "key"],
+    "aliases": [
+        "animal",
+        "key"
+    ],
+    "hiddenFlags": [
+        [
+            "!zoo-lion-passed"
+        ]
+    ],
+    "mentionableFlags": [
+        [
+            "zoo-lion-passed"
+        ]
+    ],
     "dialog": {
         "use-succeed": "You unlock the animal lock with the animal key. ",
         "use-fail": [
-            [["in-hub"], "The animal key doesn't fit any of the remaining locks. "],
-            [[], "There's nowhere to use the animal key here. "]
+            [
+                [
+                    "in-hub"
+                ],
+                "The animal key doesn't fit any of the remaining locks. "
+            ],
+            [
+                [],
+                "There's nowhere to use the animal key here. "
+            ]
         ],
         "in-room": "There's an <?ITEM>Animal key<?END> in the room with you. "
     },
     "actions": {
         "use": [
-            ["setFlag", "key-zoo-used"]
+            [
+                "setFlag",
+                "key-zoo-used"
+            ]
         ]
     },
     "requiredFlags": {

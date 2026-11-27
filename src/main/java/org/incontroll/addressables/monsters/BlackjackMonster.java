@@ -1,5 +1,6 @@
 package org.incontroll.addressables.monsters;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -21,14 +22,18 @@ public class BlackjackMonster extends Monster {
 
         dialog.put("in-room", "<?MONSTER>Blackjack-jack<?END>'s stand is dimly lit against the western wall. ");
         dialog.put("examine", "He's got an eyepatch and a beaming smile. ");
+
+        // only visible and mentionable if the alley key has been collected
+        hiddenFlags.add(Arrays.asList("!key-alley-collected"));
+        mentionableFlags.add(Arrays.asList("key-alley-collected"));
     }
 
     protected class BlackjackGame {
         private class Card {
-            private String suit;
-            private String card;
+            private final String suit;
+            private final String card;
 
-            private String colorFormat;
+            private final String colorFormat;
             private static final String RED = "\u001B[31m"; // blue background: \u001B[44m
             private static final String BLACK = "\u001B[34m"; // black text: \u001B[30m
             private static final String END = "\u001B[0m";
@@ -49,6 +54,10 @@ public class BlackjackMonster extends Monster {
                     }
                     case 'C', 'c' -> {
                         suit = "C";
+                        colorFormat = BLACK;
+                    }
+                    default -> {
+                        suit = "X";
                         colorFormat = BLACK;
                     }
                 }
@@ -72,13 +81,13 @@ public class BlackjackMonster extends Monster {
             } catch (InterruptedException e) {}
         }
 
-        private Random rand = new Random();
+        private final Random rand = new Random();
 
-        private List<Card> dealer = new LinkedList<>();
-        private List<Card> player = new LinkedList<>();
+        private final List<Card> dealer = new LinkedList<>();
+        private final List<Card> player = new LinkedList<>();
 
         // not great time complexity either way might as well just call one
-        private List<Card> deck = new LinkedList<>(); 
+        private final List<Card> deck = new LinkedList<>(); 
 
         public boolean active = true;
 
