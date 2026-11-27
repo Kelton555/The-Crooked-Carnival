@@ -1,0 +1,59 @@
+{
+    "id": "maze-scarecrow",
+    "name": "Scarecrow",
+    "aliases": ["scarecrow", "strawman"],
+    "dialog": {
+        "in-room": [
+            [
+                ["maze-at-entrance"],
+                "A scarecrow waits at the first junction. It's patchwork outfit contrasted with its bloodshot eyes. The eyes follow you as they glisten above a stitched smile. "
+            ],
+            [
+                [],
+                "A familiar scarecrow waits beside the path. Its bloodshot eyes still follow you above a stitched smile. "
+            ]
+        ],
+        "examine": "Straw presses against stitched, inflamed skin beneath its collar. Its fingers curl when your eyes drift away from them. ",
+        "talk": [
+            [
+                ["maze-at-entrance"],
+                "\"Don't rush. The maze like it when you take your time to look around in each junction. Maybe it will even show you which way to go... humor it, and maybe it'll let you reach its heart in time.\" "
+            ],
+            [
+                ["maze-scarecrow-rare", "!maze-scarecrow-spoken"],
+                "\"Sometimes, when I close my eyes and try really hard... I can still feel my skin.\" "
+            ],
+            [
+                ["maze-scarecrow-rare"],
+                "The scarecrow opens its mouth to speak, before its eyes dart towards a patch of corn. \"N-Nevermind, you should keep going.\" "
+            ],
+            [
+                ["maze-layout-fork"],
+                "\"Do you hear it... the rhythmic push and pull of the wind. Be careful with your choices in here.\" "
+            ],
+            [
+                ["maze-layout-crossroads"],
+                "\"Listen, pal. Don't let the maze trick you, more paths doesn't mean more ways out. Keep your wits about you.\" "
+            ],
+            [
+                ["maze-layout-bend"],
+                "\"I wouldn't worry about the broken stalks. I'd worry more about if the maze will decide to continue leading it away from you.\" "
+            ],
+            [
+                [],
+                "\"I'm so sorry... there's nothing I can do to help you...\" "
+            ]
+        ]
+    },
+    "actions": {
+        "postTalk": [
+            ["setFlag", "maze-scarecrow-spoken", true]
+        ]
+    },
+    "mentionableFlags": [
+        ["maze-scarecrow-present"]
+    ],
+    "hiddenFlags": [
+        ["!maze-scarecrow-present"]
+    ]
+}

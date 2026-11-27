@@ -1,24 +1,62 @@
 {
     "name": "Corn Maze",
     "id": "corn-maze",
+    "monsters": ["maze-scarecrow"],
     "dialog": {
-        "enter-succeed": "The corn looms over you like an organic corridor. The path ahead splits into two junctions, one <?ROOM>left<?END>, one <?ROOM>right<?END>. ",
-        "examine": [
+        "enter-succeed": [
             [
                 ["maze-center-reached"],
-                "As you trudge down the path, you see the stocks give way to an opening. The center has acknowledged you. "
+                "You watch at the corn parts before you, satisfied. The maze has acknowledged you revealing its <?ROOM>center<?END>.  "
             ],
             [
-                ["maze-correct-left"],
-                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the left. "
+                ["maze-layout-fork", "maze-scarecrow-present"],
+                "Two identical paths appear before you. One leads <?ROOM>right<?END>, the other leads <?ROOM>left<?END>. A <?MONSTER>scarecrow<?END> hangs tall between them, beckoning you to draw near. \"A word before you go, friend?\" "
             ],
             [
-                ["maze-correct-right"],
-                "Looking down the two identical paths, you notice the subtle pull of the wind bowing the corn to the right. "
+                ["maze-layout-fork"],
+                "Two identical paths appear before you. One leads <?ROOM>right<?END>, the other leads <?ROOM>left<?END>. "
+            ],
+            [
+                ["maze-layout-crossroads", "maze-scarecrow-present"],
+                "A broken sign haggardly points in three directions, the words almost too faded to read. Paths leading <?ROOM>left<?END>, <?ROOM>right<?END>, and <?ROOM>forward<?END> extend out from the sign's warn guidance. A <?MONSTER>scarecrow<?END> is nailed to the sign's post, his head raising just enough to count as a sign of life. It's almost like he's inviting you to <?ACTION>talk<?END>. "
+            ],
+            [
+                ["maze-layout-crossroads"],
+                "A old, dry-rotten sign points <?ROOM>forward<?END>, to the <?ROOM>right<?END>, and to the <?ROOM>left<?END> denoting each path in barely visible letters. "
+            ],
+            [
+                ["maze-layout-bend", "maze-scarecrow-present"],
+                "Fallen stalks stretch themselves across the left passage, barring you from entering. Two paths remain open, <?ROOM>forward<?END> and <?ROOM>right<?END>. Standing among the stalks on the left is a <?MONSTER>scarecrow<?END>. \"Hey, you. Yeah, you. The one standing there. Come closer, I wanna talk to ya.\" "
+            ],
+            [
+                ["maze-layout-bend"],
+                "Fallen stalks block your passage to the left. Two paths still remain open to continue through, <?ROOM>forward<?END> and <?ROOM>right<?END>."
             ],
             [
                 [],
-                "The towering stalks surround you, concealing the path ahead."
+                "Tall corn surrounds you... you're not supposed to be here... the maze doesn't like that."
+            ]
+        ],
+        "examine": [
+            [
+                ["maze-center-reached"],
+                "The maze has acknowledged you, but will you follow it to its <?ROOM>center<?END>? "
+            ],
+            [
+                ["maze-correct-left"],
+                "Studying your surroundings, you notice the subtle pull of the wind bowing the corn to the <?ROOM>left<?END>. It's almost like the maze is breathing. "
+            ],
+            [
+                ["maze-correct-forward"],
+                "Studying your surrounding, you notice the wind subtly pulling the stalks <?ROOM>forward<?END>. It reminds you of a creature drawing breath. "
+            ],
+            [
+                ["maze-correct-right"],
+                "Studying your surroundings, you notice the subtle pull of the wind bowing the corn to the <?ROOM>right<?END>. Strange, you could almost swear the maze is... breathing. "
+            ],
+            [
+                [],
+                "The towering stalks surround you, concealing the path ahead... the maze is dissatisfied. "
             ]
         ]
     },
@@ -40,7 +78,7 @@
                 ["setFlag", "maze-capture-chance", 0.0]
             ],
             ["setFlag", "maze-initialized"],
-            ["chooseMazeDirection"]
+            ["prepareMazeJunction"]
         ],
         "postEnterRoom": [
             [   
@@ -73,7 +111,16 @@
                 "enterRoom": [
                         ["attemptMazeTurn", "left"]
                 ]
-            }
+            },
+            "requiredFlags": {
+                "enterRoom": ["maze-path-left"]
+            },
+            "mentionableFlags": [
+                ["maze-path-left"]
+            ],
+            "hiddenFlags": [
+                ["!maze-path-left"]
+            ]
         },
                 {
             "id" : "corn-maze",
@@ -86,7 +133,38 @@
                 "enterRoom": [
                         ["attemptMazeTurn", "right"]
                 ]
-            }
+            },
+            "requiredFlags": {
+                "enterRoom": ["maze-path-right"]
+            },
+            "mentionableFlags": [
+                ["maze-path-right"]
+            ],
+            "hiddenFlags": [
+                ["!maze-path-right"]
+            ]
+        },
+        {
+            "id": "corn-maze",
+            "name": "Forward Path",
+            "aliases": ["forward", "straight", "ahead"],
+            "dialog": {
+                "accessible-text": "A trail continues <?ROOM>forward<?END>. "
+            },
+            "actions": {
+                "enterRoom": [
+                    ["attemptMazeTurn", "forward"]
+                ]
+            },
+            "requiredFlags": {
+                "enterRoom": ["maze-path-forward"]
+            },
+            "mentionableFlags": [
+                ["maze-path-forward"]
+            ],
+            "hiddenFlags": [
+                ["!maze-path-forward"]
+            ]
         },
         {
             "id": "corn-maze-center",
