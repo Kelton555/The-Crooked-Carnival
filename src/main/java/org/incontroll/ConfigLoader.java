@@ -44,6 +44,47 @@ public class ConfigLoader {
         }
     }
 
+<<<<<<< HEAD
+=======
+    private static void loadConfigInJar() {
+        // oh boy is it not all done we are SCREWED
+        try (BufferedReader lineReader = new BufferedReader(new InputStreamReader(Main.class.getResourceAsStream("/_filelist.txt")))) {
+            lineReader.lines().forEachOrdered(line -> {
+                if (line.startsWith("#")) {
+                    return; // it's a comment!
+                }
+
+                Class<?> destClass = null;
+
+                if (line.contains("/items/")) {
+                    destClass = Item.class;
+                } else if (line.contains("/monsters/")) {
+                    destClass = Monster.class;
+                } else if (line.contains("/rooms/")) {
+                    destClass = Room.class;
+                } else if (line.contains("Actions.json")) {
+                    destClass = ActionParser.class;
+                } else if (line.contains("/zoo/")) {
+                    destClass = ZooAnimal.class;
+                }
+
+                if (destClass == null) {
+                    // sell everything and panic
+                    System.out.printf("Can't determine config type: %s%n", line);
+                    return;
+                }
+
+                // we have working data!!!!!!!!!!!
+                loadObject(line, destClass);
+            });
+        } catch (IOException e) {
+            System.out.println(String.format("Problem loading config file: %s", e.getMessage()));
+        } catch (DuplicateInitException | ValueInstantiationException e) {
+            System.out.println(String.format("Bad config file: %s", e.getMessage()));
+        }
+    }
+
+>>>>>>> jar-making-zoo
     /**
      * Loads all configuration files and initializes needed information to run the
      * game
@@ -59,12 +100,31 @@ public class ConfigLoader {
         // idk man just put this here because it's fine ig
         // this specifically needs to load before rooms, but it's fine to load before anything else
         BlackjackMonster.makeBlackjackMonster();
-        loadConfigDir("/config/zoo/", ZooAnimal.class);
 
+<<<<<<< HEAD
         // note that rooms need to be loaded after items and monsters since they can
         // contain both of those
         // and may attempt to grab references when created
         loadConfigDir("/config/rooms/", Room.class);
+=======
+        // because jar parsing is evil and bad and stupid and whatever else, we must part ways between dev and jar
+        if (Main.class.getResourceAsStream("/_filelist.txt") != null) {
+            // JAR ENVIRONMENT DETECTED
+            loadConfigInJar();
+            // all done!
+        } else {
+            // DEV ENVIRONMENT DETECTED
+            loadObject("/config/Actions.json", ActionParser.class);
+            loadConfigDir("/config/items/", Item.class);
+            loadConfigDir("/config/monsters/", Monster.class);
+            loadConfigDir("/config/zoo/", ZooAnimal.class);
+
+            // note that rooms need to be loaded after items and monsters since they can
+            // contain both of those
+            // and may attempt to grab references when created
+            loadConfigDir("/config/rooms/", Room.class);
+        }
+>>>>>>> jar-making-zoo
 
         return true;
     }
