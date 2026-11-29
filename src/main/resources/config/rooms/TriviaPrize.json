@@ -3,7 +3,10 @@
     "name": "Prize Booth",
     "dialog": {
         "enter-succeed": "You walk under the open curtain. Behind it is a cramped booth lined floor to ceiling with dusty shelves of prizes. It is a mess of dusty old toys. ",
-        "examine": "Among the cheap prizes, one thing doesn't belong. The <?ITEM>prize-wheel key<?END> glints on the top shelf as if it's been waiting for you.\n\n"
+        "examine": [
+            [["!key-alley-collected"], "Among the cheap prizes, one thing doesn't belong. The <?ITEM>prize-wheel key<?END> glints on the top shelf as if it's been waiting for you.\n\n"],
+            [["key-alley-collected"], "The shelves of the room now contain nothing but cheap prizes. "]
+        ]
     },
     "items": [
         "alley-key"

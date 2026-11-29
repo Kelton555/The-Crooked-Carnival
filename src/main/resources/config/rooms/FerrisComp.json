@@ -5,10 +5,10 @@
     "dialog": {
         "enter-succeed": "You close the door as fast as you can as Security rams up against it. You hear the deafening screeching of a thousand hands trying to get the door open, and then the ferris wheel begins to move. The screeching stops. You hear a voice from all around you, and it seems to be coming from the <?MONSTER>wheel<?END> itself. \"You are safe for now. Though we're going to have to fight that thing or you won't be getting out of here.\"",
         "examine": [
-            [["first-ferris-talk"], "You search the compartment for a face to talk to, but you don't find anything. You place your hand on the wall and feel a very slight vibration as if the entire compartment is breathing."],
-            [["during-battle"], "To your left, you see a <?INTERACT>left switch<?END>. To your right, you see a <?INTERACT>right switch<?END>. In the center is a <?INTERACT>trigger<?END>."],
-            [["post-battle", "!key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom, though the door is still locked. The <?ITEM>Circular Key<?END> sits on the seat next to you."],
-            [["post-battle", "key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom and the <?ROOM>door<?END> is unlocked. You can leave now."]
+            [["first-ferris-talk"], "You search the compartment for a face to talk to, but you don't find anything. You place your hand on the wall and feel a very slight vibration as if the entire compartment is breathing. "],
+            [["during-battle"], "To your left, you see a <?INTERACT>left switch<?END>. To your right, you see a <?INTERACT>right switch<?END>. In the center is a <?INTERACT>trigger<?END>. "],
+            [["post-battle", "!key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom, though the door is still locked. The <?ITEM>Circular Key<?END> sits on the seat next to you. "],
+            [["post-battle", "key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom and the <?ROOM>door<?END> is unlocked. You can leave now. "]
         ]
     },
     "items": [

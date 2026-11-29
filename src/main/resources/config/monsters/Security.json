@@ -5,13 +5,13 @@
     "dialog": {
         "inRoom": "",
         "examine": [
-            [[["boss-phase", 1]], "You don't see a possible weak point on <?MONSTER>Security<?END>, but you may be able to cause one to appear if you aim at the center."],
-            [[["boss-phase", 2]], "As <?MONSTER>Security<?END> focuses its regeneration on the right side, its left side seems to be weak."],
-            [[["boss-phase", 3]], "<?MONSTER>Security<?END> is now a lopsided tower of hands. You estimate that if you hit the right side, it'll fall apart completely."]
+            [[["boss-phase", 1]], "You don't see a possible weak point on <?MONSTER>Security<?END>, but you may be able to cause one to appear if you aim at the center. "],
+            [[["boss-phase", 2]], "As <?MONSTER>Security<?END> focuses its regeneration on the right side, its left side seems to be weak. "],
+            [[["boss-phase", 3]], "<?MONSTER>Security<?END> is now a lopsided tower of hands. You estimate that if you hit the right side, it'll fall apart completely. "]
         ],
         "talk": [
-            [[["boss-attack", 4]], "You attempt to talk to <?MONSTER>Security<?END>, but it doesn't seem to care. Instead, it flings a mass of hands in your direction, destroying the <?ROOM>compartment<?END> with you inside."],
-            [[], "You attempt to talk to <?MONSTER>Security<?END>, but it doesn't seem to care."]
+            [[["boss-attack", 4]], "You attempt to talk to <?MONSTER>Security<?END>, but it doesn't seem to care. Instead, it flings a mass of hands in your direction, destroying the <?ROOM>compartment<?END> with you inside. "],
+            [[], "You attempt to talk to <?MONSTER>Security<?END>, but it doesn't seem to care. "]
         ]
     },
     "actions": {

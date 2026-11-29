@@ -9,10 +9,10 @@
             [["in-hub"], "The reflective key doesn't fit any of the remaining locks. "],
             [[], "There's nowhere to use the reflective key here. "]
         ],
-        "pickup-succeed": "You raise your hand, curled around the object that isn't in it, and then make a tossing motion. The <?MONSTER>Reflection<?END> does the same, and as the key leaves its hand and the mirror, it says \"good luck,\" explodes into a cloud of smoke. Once the dust settles, you see yourself clearly reflected in the mirror, holding the <?ITEM>reflective key<?END>.",
+        "pickup-succeed": "You raise your hand, curled around the object that isn't in it, and then make a tossing motion. The <?MONSTER>Reflection<?END> does the same, and as the key leaves its hand and the mirror, it says \"good luck,\" explodes into a cloud of smoke. Once the dust settles, you see yourself clearly reflected in the mirror, holding the <?ITEM>reflective key<?END>. ",
         "pickup-fail": [
-            [["!key-fun-collected"], "You don't know where the key is."],
-            [[], "You already have the reflective key."]
+            [["!key-fun-collected"], "You don't know where the key is. "],
+            [[], "You already have the reflective key. "]
         ],
         "in-room": ""
     },

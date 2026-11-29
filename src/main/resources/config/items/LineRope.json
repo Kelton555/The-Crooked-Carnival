@@ -4,23 +4,23 @@
     "aliases": ["rope", "line", "line rope", "aSmuel"],
     "dialog": {
         "use-succeed": [
-            [[["line-ferris-distance", 1]], "You jump over the rope, and looking ahead, you see that you are six layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[["line-ferris-distance", 2]], "You jump over the rope, and looking ahead, you see that you are five layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[["line-ferris-distance", 3]], "You jump over the rope, and looking ahead, you see that you are four layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[["line-ferris-distance", 4]], "You jump over the rope, and looking ahead, you see that you are three layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[["line-ferris-distance", 5]], "You jump over the rope, and looking ahead, you see that you are two layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[["line-ferris-distance", 6]], "You jump over the rope, and looking ahead, you see that you are one layer away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you."],
-            [[], "You jump over the final line rope. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>."]
+            [[["line-ferris-distance", 1]], "You jump over the rope, and looking ahead, you see that you are six layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[["line-ferris-distance", 2]], "You jump over the rope, and looking ahead, you see that you are five layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[["line-ferris-distance", 3]], "You jump over the rope, and looking ahead, you see that you are four layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[["line-ferris-distance", 4]], "You jump over the rope, and looking ahead, you see that you are three layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[["line-ferris-distance", 5]], "You jump over the rope, and looking ahead, you see that you are two layers away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[["line-ferris-distance", 6]], "You jump over the rope, and looking ahead, you see that you are one layer away from the ferris wheel. You hear the rumbling of <?MONSTER>Security<?END> rolling through the line behind you. "],
+            [[], "You jump over the final line rope. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>. "]
         ],
-        "use-fail": "You already jumped over all of the ropes.",
+        "use-fail": "You already jumped over all of the ropes. ",
         "examine": [
-            [[["line-ferris-distance", 1]], "You are six layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 2]], "You are five layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 3]], "You are four layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 4]], "You are three layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 5]], "You are two layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 6]], "You are one layer away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[], "You made it past all the ropes. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>."]
+            [[["line-ferris-distance", 1]], "You are six layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 2]], "You are five layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 3]], "You are four layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 4]], "You are three layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 5]], "You are two layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 6]], "You are one layer away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[], "You made it past all the ropes. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>. "]
         ],
         "in-room": ""
     },

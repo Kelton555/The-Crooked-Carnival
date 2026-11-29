@@ -14,13 +14,26 @@ public class Main {
         // load all the config before starting the game
         ConfigLoader.loadConfig();
 
-        // set the starting room
-        GameState.currentRoom = Room.getRoomById("plaza-main").orElse(null);
-
         System.out.println("Welcome to The Crooked Carnival");
         System.out.println("Enter \"Quit game\" at any time to exit the game");
+
+
+        // show the opening before beginning normal gameplay
+        if (!showIntroduction()) {
+
+            return;
+        }
+
+        // enter starting room 
+        Room startingRoom = Room.getRoomById("plaza-main").orElseThrow(() -> new IllegalStateException("Missing starting room: plaza-main"));
+
+        if (!startingRoom.enter().success) {
+
+            throw new IllegalStateException("Unable to enter the starting room.");
+        }
+
         System.out.println("Enter \"Help\" at any time to display the help menu");
-        System.out.println(ActionParser.parseInput("x"));
+        System.out.println(ActionParser.parseInput("x"));   
 
         String userInput;
 
@@ -46,5 +59,45 @@ public class Main {
             }
         }
 
+    }
+
+    private static boolean showIntroduction() {
+
+        Room introduction = Room.getRoomById("game-introduction").orElseThrow(() -> new IllegalStateException("Missing room configuration: game-intruduction"));
+
+        for (int page = 1; page <= 5; page++) {
+
+            String dialogKey = "intro-" + page;
+
+            String passage = introduction.getDialog(dialogKey).orElseThrow(() -> new IllegalStateException("Missing introduction dialogue: " + dialogKey));
+            
+            System.out.println();
+            System.out.println(passage);
+            System.out.println();
+            System.out.println("[Press Enter to continue, or type \"Quit game\" to exit.]");
+
+            while(true) {
+                if (!USER_INPUT.hasNextLine()) {
+
+                    return false;
+                }
+
+                String input = USER_INPUT.nextLine().trim();
+
+                if (input.equalsIgnoreCase("Quit game")) {
+
+                    return false;
+                }
+
+                if (input.isEmpty()) {
+
+                    break;
+                }
+
+                System.out.println("Press Enter to cintinue, or type \"Quit game\" to exit.");
+            }
+        }
+
+        return true;
     }
 }

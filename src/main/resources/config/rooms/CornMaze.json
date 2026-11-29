@@ -30,11 +30,11 @@
             ],
             [
                 ["maze-layout-bend"],
-                "Fallen stalks block your passage to the left. Two paths still remain open to continue through, <?ROOM>forward<?END> and <?ROOM>right<?END>."
+                "Fallen stalks block your passage to the left. Two paths still remain open to continue through, <?ROOM>forward<?END> and <?ROOM>right<?END>. "
             ],
             [
                 [],
-                "Tall corn surrounds you... you're not supposed to be here... the maze doesn't like that."
+                "Tall corn surrounds you... you're not supposed to be here... the maze doesn't like that. "
             ]
         ],
         "examine": [
@@ -86,7 +86,7 @@
                 "maze-security-active",
                 "maze-capture-chance",
                 ["player-captured", "maze-captured"],
-                "You hear footsteps draw near and try to make a break for it, but it's too late. The hands have clasped around your legs and slowly envelop you as the world goes dark."
+                "You hear footsteps draw near and try to make a break for it, but it's too late. The hands have clasped around your legs and slowly envelop you as the world goes dark. "
             ]
         ],
         "postExamine": [
@@ -95,7 +95,7 @@
                 "maze-security-active",
                 "maze-capture-chance",
                 ["player-captured", "maze-captured"],
-                "As you study the stalks, you realize too late that the footsteps behind you in the maze have stopped. Before you have the chance to turn around, fingers clasp around your vision as your enveloped in the hands."
+                "As you study the stalks, you realize too late that the footsteps behind you in the maze have stopped. Before you have the chance to turn around, fingers clasp around your vision as your enveloped in the hands. "
             ]
         ]
     },
