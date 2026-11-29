@@ -3,17 +3,17 @@
     "id": "ferris-line",
     "dialog": {
         "enter-succeed": [
-            [["key-ferris-collected"], "You enter the ferris wheel line. Ahead of you is the <?ROOM>Plaza<?END>. There is no trace of <?MONSTER>Security<?END> or <?MONSTER>Blackjack-jack<?END> who took it."],
-            [[], "You enter the line to the ferris wheel and see in front of you a large rectangular space, with ropes dividing it into a zigzag pattern for the line. You <?ACTION>jump<?END> the <?INTERACT>rope<?END> a few times, then turn to look behind you. Just standing there, staring at you is a monster made entirely of hands. It's almost mesmerizing to look at, but then you see its badge, which it holds. <?MONSTER>Security<?END>. It begins to move through the line with impressive speed. You are two layers ahead of it. You are seven layers away from the ferris wheel."]
+            [["key-ferris-collected"], "You enter the ferris wheel line. Ahead of you is the <?ROOM>Plaza<?END>. There is no trace of <?MONSTER>Security<?END> or <?MONSTER>Blackjack-jack<?END> who took it. "],
+            [[], "You enter the line to the ferris wheel and see in front of you a large rectangular space, with ropes dividing it into a zigzag pattern for the line. You <?ACTION>jump<?END> the <?INTERACT>rope<?END> a few times, then turn to look behind you. Just standing there, staring at you is a monster made entirely of hands. It's almost mesmerizing to look at, but then you see its badge, which it holds. <?MONSTER>Security<?END>. It begins to move through the line with impressive speed. You are two layers ahead of it. You are seven layers away from the ferris wheel. "]
         ],
         "examine": [
-            [[["line-ferris-distance", 1]], "You are six layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 2]], "You are five layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 3]], "You are four layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 4]], "You are three layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 5]], "You are two layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [[["line-ferris-distance", 6]], "You are one layer away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer."],
-            [["comp-reached"], "You make it to the ferris wheel. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>."]
+            [[["line-ferris-distance", 1]], "You are six layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 2]], "You are five layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 3]], "You are four layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 4]], "You are three layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 5]], "You are two layers away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [[["line-ferris-distance", 6]], "You are one layer away from the ferris wheel. You can <?ACTION>jump<?END> the <?INTERACT>rope<?END> to get closer. "],
+            [["comp-reached"], "You make it to the ferris wheel. You realize you're gonna need to get in the <?ROOM>compartment<?END> to escape <?MONSTER>Security<?END>. "]
         ]
     },
     "neighbors": [
@@ -22,7 +22,7 @@
             "name": "Plaza",
             "aliases": ["plaza", "main"],
             "dialog": {
-                "accessible-text": "The way to the <?ROOM>Plaza<?END> is clear. It's time to go.",
+                "accessible-text": "The way to the <?ROOM>Plaza<?END> is clear. It's time to go. ",
                 "inaccessible-text": ""
             },
             "requiredFlags": {
@@ -34,7 +34,7 @@
             "name": "Wheel Compartment",
             "aliases": ["compartment", "ferris wheel", "ferris", "wheel", "wheel compartment", "cabin"],
             "dialog": {
-                "accessible-text": "The compartment is just ahead of you.",
+                "accessible-text": "The compartment is just ahead of you. ",
                 "inaccessible-text": ""
             },
             "actions": {

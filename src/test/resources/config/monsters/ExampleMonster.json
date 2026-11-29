@@ -3,9 +3,9 @@
     "name": "Example Monster",
     "aliases": ["monster"],
     "dialog": {
-        "examine": "It's an example monster.",
-        "talk": "  \"YEHEHEHEHEHH I AM AN EXAMPLE TROLL!!!!! I WILL TELL YOU   A RIDDLE ... NEXT TIME!!!!!\"",
-        "in-room": "There's an Example Monster in the room with you."
+        "examine": "It's an example monster. ",
+        "talk": "  \"YEHEHEHEHEHH I AM AN EXAMPLE TROLL!!!!! I WILL TELL YOU   A RIDDLE ... NEXT TIME!!!!!\" ",
+        "in-room": "There's an Example Monster in the room with you. "
     },
     "actions": {
         "talk": [

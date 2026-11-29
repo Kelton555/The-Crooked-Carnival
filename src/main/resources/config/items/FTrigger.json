@@ -5,14 +5,14 @@
     "dialog": {
         "inRoom": "",
         "use-succeed": [
-            [[["boss-attack", 4]], "As you are about to pull the <?INTERACT>trigger<?END>, you see <?MONSTER>Security<?END> swing a mass of hands at you, destroying the <?ROOM>compartment<?END> with you inside."],
-            [[["boss-phase", 1]], "You strike the center of <?MONSTER>Security<?END> and a thousand hands explode outwards. You see it growing hands to strengthen its connection on the right, but on the left there's a clear weak link."],
-            [[["boss-phase", 2]], "You strike the left of <?MONSTER>Security<?END> and its entire left side falls apart completely. All that's left is <?MONSTER>Security<?END>'s right side."],
-            [[["boss-phase", 3]], "You strike the right of <?MONSTER>Security<?END> and it completely falls apart. One hand lands on the ground and begins to skitter away, but it is caught in a jar by <?MONSTER>Blackjack-jack<?END>. He chuckles to himself and runs off with his new prize. The inside of the compartment shifts back to its original state. \"Well done,\" the <?MONSTER>Ferris Wheel<?END> says. \"Now I believe you came for this.\" The <?ITEM>circular key<?END> appears on the seat."]
+            [[["boss-attack", 4]], "As you are about to pull the <?INTERACT>trigger<?END>, you see <?MONSTER>Security<?END> swing a mass of hands at you, destroying the <?ROOM>compartment<?END> with you inside. "],
+            [[["boss-phase", 1]], "You strike the center of <?MONSTER>Security<?END> and a thousand hands explode outwards. You see it growing hands to strengthen its connection on the right, but on the left there's a clear weak link. "],
+            [[["boss-phase", 2]], "You strike the left of <?MONSTER>Security<?END> and its entire left side falls apart completely. All that's left is <?MONSTER>Security<?END>'s right side. "],
+            [[["boss-phase", 3]], "You strike the right of <?MONSTER>Security<?END> and it completely falls apart. One hand lands on the ground and begins to skitter away, but it is caught in a jar by <?MONSTER>Blackjack-jack<?END>. He chuckles to himself and runs off with his new prize. The inside of the compartment shifts back to its original state. \"Well done,\" the <?MONSTER>Ferris Wheel<?END> says. \"Now I believe you came for this.\" The <?ITEM>circular key<?END> appears on the seat. "]
         ],
         "use-fail": [
-            [[["boss-attack", 4]], "As you are about to pull the <?INTERACT>trigger<?END>, you see <?MONSTER>Security<?END> swing a mass of hands at you, destroying the <?ROOM>compartment<?END> with you inside."],
-            [[], "You pull the trigger, but you missed <?MONSTER>Security<?END>. Aim with the <?INTERACT>left<?END> and <?INTERACT>right<?END> switches!"]
+            [[["boss-attack", 4]], "As you are about to pull the <?INTERACT>trigger<?END>, you see <?MONSTER>Security<?END> swing a mass of hands at you, destroying the <?ROOM>compartment<?END> with you inside. "],
+            [[], "You pull the trigger, but you missed <?MONSTER>Security<?END>. Aim with the <?INTERACT>left<?END> and <?INTERACT>right<?END> switches! "]
         ]
     },
     "customActionAliases": {

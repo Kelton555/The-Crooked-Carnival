@@ -5,12 +5,12 @@
     "dialog": {
         "inRoom": "",
         "use-succeed": [
-            [[["boss-attack", 4]], "As you rotate the wheel to the left, <?MONSTER>Security<?END> hurls a mass of hands at the compartment, destroying it with you inside."],
-            [["on-right"], "You rotate the ferris wheel to the right. You are now on the right side."],
-            [["on-center"], "You rotate the ferris wheel to the right. You are now at the center."]
+            [[["boss-attack", 4]], "As you rotate the wheel to the left, <?MONSTER>Security<?END> hurls a mass of hands at the compartment, destroying it with you inside. "],
+            [["on-right"], "You rotate the ferris wheel to the right. You are now on the right side. "],
+            [["on-center"], "You rotate the ferris wheel to the right. You are now at the center. "]
         ],
-        "use-fail": "You cannot rotate the ferris wheel to the right any further.",
-        "examine": "You take a good look at the <?INTERACT>right switch<?END>. It probably doesn't rotates the ferris wheel to the left."
+        "use-fail": "You cannot rotate the ferris wheel to the right any further. ",
+        "examine": "You take a good look at the <?INTERACT>right switch<?END>. It probably doesn't rotates the ferris wheel to the left. "
     },
     "customActionAliases": {
         "use": ["pull"]

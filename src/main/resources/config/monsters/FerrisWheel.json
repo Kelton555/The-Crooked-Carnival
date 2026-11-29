@@ -5,18 +5,18 @@
     "dialog": {
         "inRoom": "",
         "examine": [
-            [["first-ferris-talk"], "You search the compartment for a face to talk to, but you don't find anything. You place your hand on the wall and feel a very slight vibration as if the entire compartment is breathing."],
-            [["post-battle", "!key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom, though the door is still locked. The <?ITEM>Circular Key<?END> sits on the seat next to you."],
-            [["post-battle", "key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom and the <?ROOM>door<?END> is unlocked. You can leave now."],
-            [["on-center"], "As you look through the window, you see that you are in the center. You could go <?INTERACT>left<?END> or <?INTERACT>right<?END> from here."],
-            [["on-left"], "As you look through the window, you see that you are on the left side. You could go <?INTERACT>right<?END> from here."],
-            [["on-right"], "As you look through the window, you see that you are on the right side. You could go <?INTERACT>left<?END> from here."]
+            [["first-ferris-talk"], "You search the compartment for a face to talk to, but you don't find anything. You place your hand on the wall and feel a very slight vibration as if the entire compartment is breathing. "],
+            [["post-battle", "!key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom, though the door is still locked. The <?ITEM>Circular Key<?END> sits on the seat next to you. "],
+            [["post-battle", "key-ferris-collected"], "The Ferris Wheel is now back to its original state. The <?ROOM>Compartment<?END> is at the bottom and the <?ROOM>door<?END> is unlocked. You can leave now. "],
+            [["on-center"], "As you look through the window, you see that you are in the center. You could go <?INTERACT>left<?END> or <?INTERACT>right<?END> from here. "],
+            [["on-left"], "As you look through the window, you see that you are on the left side. You could go <?INTERACT>right<?END> from here. "],
+            [["on-right"], "As you look through the window, you see that you are on the right side. You could go <?INTERACT>left<?END> from here. "]
         ],
         "talk": [
-            [["first-ferris-talk"], "You ask \"why are you helping me?\" It responds. \"I was you once. We all were. I've seen this game more times than I can count. No one has made it as far as you have. At this point, I want you to do what we could not. Escape this place.\" You look out the window and see <?MONSTER>Security<?END>, but much larger than it was before. New hands emerge from the mass of hands until it's up to the same height as you. \"It's time,\" the wheel says. \"I'm going to transform into something you can use to fight this. If you need help with how to work it, <?ACTION>ask<?END> me."],
-            [["during-battle"], "\"<?ACTION>Pull<?END> the <?ITEM>left<?END> lever to move to the left. <?ACTION>Pull<?END> the <?ITEM>right<?END> lever to move to the right. <?ACTION>Pull<?END> the <?ITEM>trigger<?END> to fire. To find where to aim, <?ACTION>examine<?END> Security for possible weak points. If you take too long to make your attack by missing the shot or moving too many times, it will attack and I will not be able to withstand it.\""],
-            [["post-battle", "!key-ferris-collected"], "\"The path is now open,\" the <?MONSTER>Ferris Wheel<?END> says. \"Take the key and escape from this place.\""],
-            [["post-battle", "key-ferris-collected"], "You open your mouth as if to speak to the <?MONSTER>Ferris Wheel<?END>, but you decide not to say anything."]
+            [["first-ferris-talk"], "You ask \"why are you helping me?\" It responds. \"I was you once. We all were. I've seen this game more times than I can count. No one has made it as far as you have. At this point, I want you to do what we could not. Escape this place.\" You look out the window and see <?MONSTER>Security<?END>, but much larger than it was before. New hands emerge from the mass of hands until it's up to the same height as you. \"It's time,\" the wheel says. \"I'm going to transform into something you can use to fight this. If you need help with how to work it, <?ACTION>ask<?END> me. "],
+            [["during-battle"], "\"<?ACTION>Pull<?END> the <?ITEM>left<?END> lever to move to the left. <?ACTION>Pull<?END> the <?ITEM>right<?END> lever to move to the right. <?ACTION>Pull<?END> the <?ITEM>trigger<?END> to fire. To find where to aim, <?ACTION>examine<?END> Security for possible weak points. If you take too long to make your attack by missing the shot or moving too many times, it will attack and I will not be able to withstand it.\" "],
+            [["post-battle", "!key-ferris-collected"], "\"The path is now open,\" the <?MONSTER>Ferris Wheel<?END> says. \"Take the key and escape from this place.\" "],
+            [["post-battle", "key-ferris-collected"], "You open your mouth as if to speak to the <?MONSTER>Ferris Wheel<?END>, but you decide not to say anything. "]
         ]
     },
     "actions": {
